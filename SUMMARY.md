@@ -1,8 +1,5 @@
 # Summary: verifying clap_builder with Verus
 
-For Prof. Yao. Every number is copied from a file in this repository (listed at the end). "Not recorded" means that no file here
-states it. "Claude ⇒ gold" asks whether Claude's contract gives everything the human ("gold") contract asks for.
-
 ## 1. Overview
 
 The crate is `clap_builder` 4.6.10, the implementation behind the Rust command-line parser `clap`. Following the 9-step workflow, a human wrote
@@ -154,24 +151,7 @@ A debug panic for `ArgAction::Count` with `num_args`: not recorded in ISSUES.md 
 ## 8. Open questions for discussion
 
 1. Should the three issues, and the endless loop on group cycles, be reported to clap? Whether any has been reported: not recorded.
-2. How should the script changes be presented, given that Claude modified the tools that check its own work? Do they need an independent review?
-3. How should a publication frame the result: the verified crate, the workflow, or what the human specification caught? How should it state the
-   unverified part and the trusted base?
-4. Which side is right in each case of GAPS.md, section 2 (step 7)? In particular, is a `debug_assert!` a precondition?
-5. Should the gap for `aliases` and similar functions be closed at the cost of another code change?
-6. Should `env`, `unstable-ext` and `string` be verified too?
-
-The project's "For the human" list is not in this repository, so its open items are not recorded here.
-
-## Sources
-
-- `README.md`: model and effort, trusted base by kind (step 3)
-- `VERIFICATION.md`: versions, step 3 results, code changes, limitations, the rerun in the final layout
-- `verus/VERIFICATION.md`: step 2 results and trusted base
-- `GAPS.md`: comparison totals, groups of failures, evidence
-- `spec_amendment_diff/amendment_summary.md`: value kinds, examples, reference-defect cases
-- `code_change_detection/changes_report.md`: entries by category, approvals
-- `ISSUES.md`: issues
-- `SCRIPT_CHANGES.md`: script changes
-
-Read without taking a number from them: `verus_fixed/AMENDMENTS.md`, `verus/ISSUES.md`, `code_change_detection/approved_changes.json`.
+2. How should the script changes be presented, given that Claude modified the tools that check its own work? 
+3. Which side is right in each case of GAPS.md, section 2 (step 7)? In particular, is a `debug_assert!` a precondition?
+4. Should the gap for `aliases` and similar functions be closed at the cost of another code change?
+5. Should `env`, `unstable-ext` and `string` be verified too?
