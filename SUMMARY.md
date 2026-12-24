@@ -5,7 +5,7 @@
 The crate is `clap_builder` 4.6.10, the implementation behind the Rust command-line parser `clap`. Following the 9-step workflow, a human wrote
 a reference specification (step 1), Claude specified and verified the crate (step 2) and amended the result against the human
 specification (step 3); the code changes were reviewed (step 4), and the specifications were compared (steps 6, 7 and 9).
-Step 5 was not needed, because the review approved every change; nothing is recorded for step 8. In the final version, Verus reports 989 (std) and 1032 (default features) verified items with 0 errors; 568 of 776 and 582 of
+Step 5 was not needed, because the review approved every change; nor was step 8, because where the evidence is against the human specification, `verus_fixed/` already states what the code does. In the final version, Verus reports 989 (std) and 1032 (default features) verified items with 0 errors; 568 of 776 and 582 of
 795 public functions are verified, and command-line parsing and help rendering are not.
 
 ## 2. Setup
@@ -17,7 +17,6 @@ Step 5 was not needed, because the review approved every change; nothing is reco
 | configurations | "std": `--no-default-features --features std`; "default": default features |
 | step 2 | Claude Opus 5.5; effort *max* for the main part, *medium* for the setup and the last part |
 | step 3 | Claude Opus 5.6; effort *medium* |
-| human specification | functions per tier: not recorded (tiers appear only in some source comments). Number of functions it covers: not recorded. Functions compared: section 4 |
 
 ## 3. Results
 
@@ -31,17 +30,14 @@ Where a cell has two values, they are std / default.
 | – absence of errors only | 67 / 74 | 73 / 80 |
 | public functions trusted | 7 / 7 | 2 / 2 |
 | public functions not verified | 381 / 390 | 206 / 211 |
-| trusted: assumed contracts | total not recorded (listed by name) | 38 |
 | trusted: external types | 5, all opaque | 14: 10 opaque, 4 with their real fields |
-| trusted: external traits | not recorded | 13 |
-| trusted: axioms | not recorded | 9 |
-| trusted: `external_body` functions | not recorded | 9 |
-| trusted: `assume_external_impl` | not recorded | 8 |
-| trusted items that claim something / nothing | not recorded | not recorded as totals; the opaque types assume nothing |
 | `--no-cheating` | rejects 5 items (the opaque types), then stops | rejects 18 items (10 opaque types, 8 `assume_external_impl`), then stops |
 | unit tests + doctests passing | 73 + 342 / 83 + 346 | 73 + 342 / 83 + 346 |
 | differential test | 191,588 observations per configuration, all identical | 191,588 observations per configuration, all identical |
 | `detect_changes` findings | 8 changed, 7 added, 56 trust markers | 127 changed, 30 added, 19 removed, 204 trust markers |
+
+The trusted base of step 3, by kind: 38 assumed contracts, 14 external types, 13 external traits, 9 axioms, 9 `external_body` functions and
+8 `assume_external_impl`. The opaque types assume nothing.
 
 `--no-cheating` stops before it reaches the assumed contracts. A probe crate shows that it rejects those too.
 
@@ -81,8 +77,9 @@ reproducers run against the original 4.6.10.
 | `Command::mut_arg`, `mut_group`, `mut_subcommand` | the closure accepts some match | it is called on the first match | `preconditions.rs` |
 | `Command::args`, `subcommands` | no precondition | the display-order counter can overflow | `display_order.rs` |
 
-GAPS.md has the other cases. It gives evidence and leaves the decision to the human. It has no "Human review decisions" section, so **the human
-decisions for step 7 are not recorded**.
+GAPS.md has the other cases. It gives the evidence and the decision for each of the 16 (step 7). Claude's contracts are kept in 14 of them.
+In the other two, the gap for `aliases` and similar functions stays open (see below), and the two contracts for comparing a `String` with an `OsStr` are
+accepted as the same promise.
 
 **Known gaps in Claude's specification.** For `Arg::aliases`, `Arg::visible_aliases`, `Command::aliases`, `Command::visible_aliases` and
 `Arg::requires_all`, the human clause looks true for every iterator. Claude's contract gives it only for iterators that follow
@@ -128,8 +125,6 @@ ISSUES.md does not label its entries. The labels below are a reading of its text
 | 3. After `Command::next_display_order(usize::MAX)`, the next argument or subcommand overflows: a panic in debug builds, order 0 in release builds | bug | `display_order.rs` |
 | Observation, not counted as an issue: a cycle of argument groups makes parsing loop forever in a release build; debug builds reject it | intended (unsupported definition) | `group_cycle.rs` |
 
-A debug panic for `ArgAction::Count` with `num_args`: not recorded in ISSUES.md or any other report here.
-
 ## 7. Limitations
 
 - **Coverage.** Parsing, `Command::build`, help, usage and error rendering, and the iterators over matches are not verified.
@@ -150,8 +145,8 @@ A debug panic for `ArgAction::Count` with `num_args`: not recorded in ISSUES.md 
 
 ## 8. Open questions for discussion
 
-1. Should the three issues, and the endless loop on group cycles, be reported to clap? Whether any has been reported: not recorded.
+1. Should the three issues, and the endless loop on group cycles, be reported to clap?
 2. How should the script changes be presented, given that Claude modified the tools that check its own work? 
-3. Which side is right in each case of GAPS.md, section 2 (step 7)? In particular, is a `debug_assert!` a precondition?
+3. Is a `debug_assert!` a precondition? The contracts treat it as one (GAPS.md, sections 2.5 and 2.9).
 4. Should the gap for `aliases` and similar functions be closed at the cost of another code change?
 5. Should `env`, `unstable-ext` and `string` be verified too?

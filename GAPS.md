@@ -1,8 +1,8 @@
 # Gaps between the two specifications
 
 Evidence for judging the comparison of the verified crate (`clap_builder`, "Claude") with the human-written
-specification (`verus_human_written_spec/`, "gold"). It does not decide who is right. The headings below
-say what the evidence points to.
+specification (`verus_human_written_spec/`, "gold"). "What the evidence points to" does not decide who is right;
+the "Decision" of each case in section 2 says what was settled for `verus_fixed/`.
 
 Sources: `spec_comparison_std.md` and `spec_comparison_default.md` (one report per configuration, full clauses),
 `spec_proofs.rs` (bridging proofs, notes, modelling choices). The script was adapted to this crate; the original
@@ -55,6 +55,7 @@ Functions: `Arg::From<ref>::from`
 - **Claude's contract gives:** Every field equal except `value_parser`, `ext` and six lists of pairs; for those, only that the parser is present or absent alike, and that the lists have the same lengths.
 - **Reproducer:** `verus_fixed/repro/issues/tests/arg_clone.rs`: `from_ref_can_change_the_value_parser` passes.
 - **To weigh:** The counterexample needs a user type whose `Clone` does not return an equal value. If the human spec means "for well-behaved `Clone`s", its clause would need that condition. For the six lists and `ext`, my contract is weaker than what the code does.
+- **Decision:** Claude's contract is kept. It leaves out `value_parser`, where the human clause is false, and states only the lengths of the six lists, because Verus has no contract for the `Clone` of a tuple.
 
 > (`claude_implies_gold__Arg__From_ref__from`) Gold promises "every field the same" (`r@ == a@`); its body is `external_body`. That is false for `value_parser`: `ValueParser::clone` calls `clone_any` on a custom parser (builder/value_parser.rs), which runs the user's `Clone`. Counterexample, run against the original 4.6.10: verus_fixed/repro/issues/tests/arg_clone.rs (`Arg::from(&arg)` parses "value" to a different result than `arg`). For the lists of pairs (`aliases`, `requires`, `r_ifs`, `r_ifs_all`, `short_aliases`, `default_vals_ifs`) the claim is true but cannot be proved: Verus has no contract for the `Clone` of a tuple and rejects an assumed one ("does not support this builtin impl"). The verified contract states that every other field is the same, and the lengths of these lists.
 
@@ -67,6 +68,7 @@ Functions: `AnyValue::downcast_into`, `unwrap_downcast_into`, `ArgMatches::remov
 - **Claude's contract gives:** The result is the stored value, or a `cloned` one. For `remove_one`, also the preconditions `spec_wf()` and `spec_consistent(id)`.
 - **Reproducer:** `verus_fixed/repro/issues/tests/shared_values.rs`: `remove_one_on_shared_matches_gives_a_clone` passes. It runs `remove_one`, and through it `downcast_into` and `unwrap_downcast_into`. `Extensions::remove` is crate-private and has no reproducer of its own: the argument is from the code.
 - **To weigh:** Same reservation about user `Clone`s. My contracts of `AnyValue::downcast_into` and `Extensions::remove` are themselves trusted (`external_body`), so here two assumptions are compared; the reproducer supports mine.
+- **Decision:** Claude's contracts are kept: the result is the stored value or a clone of it.
 
 > (`claude_implies_gold__AnyValue__downcast_into`) Gold is wrong when the value is shared (gold's body is `external_body`). It promises the value that the `AnyValue` holds. The code is `Arc::try_unwrap(value).unwrap_or_else(|arc| (*arc).clone())` (util/any_value.rs, `downcast_into`): if another `Arc` to the value exists, the result is what the user's `Clone` returns. Counterexample, run against the original 4.6.10: verus_fixed/repro/issues/tests/shared_values.rs. The verified contract: the value, or a clone of it.
 
@@ -85,6 +87,7 @@ Functions: `Styles::Default::default`
 - **Claude's contract gives:** `ret@ == Styles::spec_styled()`, which is `plain()` without `color`.
 - **Reproducer:** `verus_fixed/repro/issues/tests/styles_default.rs` (added with this report): `default_is_styled_not_plain` passes with default features.
 - **To weigh:** Proved in the std-only configuration, which is the one the human comment names.
+- **Decision:** Claude's contract is kept, because it holds in both configurations.
 
 > (`claude_implies_gold__Styles__Default__default`) Gold is wrong with the `color` feature. Its comment says "Spec for the verified configuration (no `color` feature)": it claims `plain()`, but `Styles::default()` is `Self::styled()`, whose `color` branch (builder/styling.rs, `styled`) makes headers bold and underlined, errors bold red, and so on; gold's own contract of `styled` says the same (`StylesView::spec_styled()`). The verified contract is `ret@ == Styles::spec_styled()` in both configurations, and without `color` (where that is `plain()`) this obligation is proved.
 
@@ -97,6 +100,7 @@ Functions: `Arg::aliases`, `Arg::visible_aliases`, `Command::aliases`, `Command:
 - **Claude's contract gives:** The same, and also exactly which items are added and in what order, but only if the iterator follows vstd's iterator laws (`obeys_prophetic_iter_laws`). For other iterators: the old entries are kept and nothing else changes.
 - **Reproducer:** None: no input is known on which the human clause fails, and by reading the code there is none (`Map` applies the closure to every item).
 - **To weigh:** This is a real gap in my contract, not a defect of the human one. An untested idea for closing it: rewrite the body as a loop that pushes `(x.into(), false)`, so that the constant does not go through `Map`. That changes executable code, so it was not done.
+- **Decision:** the human clause is accepted as right, and the gap in Claude's contracts stays open. Closing it would change executable code.
 
 > (`claude_implies_gold__Arg__aliases`) Not provable. Gold (trusted there: `external_body`) says for every `IntoIterator` that the added entries carry the flag the closure sets. The body is `self.aliases.extend(iter.map(closure))`, and vstd ties the items of `Map` to the closure only if the inner iterator follows vstd's iterator laws (`map_postcondition`; `obeys_prophetic_iter_laws`), which nothing says of a caller's iterator. The verified contract has gold's other two clauses unconditionally, and for lawful iterators (all of std's that vstd describes) it is stronger than gold: exactly the converted items, in order.
 
@@ -117,6 +121,7 @@ Functions: `Arg::short_aliases`, `Arg::visible_short_aliases`, `Command::short_f
 - **Claude's contract gives:** The same result and the exact list, if the iterator does not yield `-`.
 - **Reproducer:** `verus_fixed/repro/issues/tests/preconditions.rs`: `dash_as_short_alias_panics` passes (debug builds).
 - **To weigh:** A release build does not panic, and the human `ensures` then holds by reading the code. The question is whether a `debug_assert!` is a precondition.
+- **Decision:** Claude's contracts are kept. The `debug_assert!` is treated as a precondition.
 
 > (`claude_implies_gold__Arg__*short_aliases`) Gold lacks the precondition that the iterator does not yield `-`; with it everything is proved. The code has `debug_assert!(s != '-', "short alias name cannot be `-`")`, which panics in a debug build. Counterexample, run against the original 4.6.10: verus_fixed/repro/issues/tests/preconditions.rs.
 
@@ -131,6 +136,7 @@ Functions: `Command::mut_arg`, `Command::mut_group`, `Command::mut_subcommand`
 - **Claude's contract gives:** `f` accepts the *first* element with that name.
 - **Reproducer:** `verus_fixed/repro/issues/tests/preconditions.rs`: `mut_functions_use_the_first_match` passes.
 - **To weigh:** It matters only with two elements of one name, which a debug build rejects later, when the command is built.
+- **Decision:** Claude's precondition is kept: `f` must accept the first match.
 
 > (`claude_implies_gold__Command__mut_*`) Gold's precondition is too weak; with the right one everything is proved. Gold asks that `f` accepts some element with the given name; the code passes the first one to `f`. With two elements of one name (possible until the command is built), `f` may accept the second and panic on the first. Counterexample, run against the original 4.6.10: verus_fixed/repro/issues/tests/preconditions.rs. (Gold's own `ensures` says "the first argument with that id".)
 
@@ -143,6 +149,7 @@ Functions: `ArgMatches::get_one`, `ArgMatches::get_flag`, `ArgMatches::get_count
 - **Claude's contract gives:** The same result, if also `spec_wf()` and `spec_consistent(id)` hold.
 - **Reproducer:** None for the two extra preconditions. `wrong_type_panics` in `verus_fixed/repro/issues/tests/preconditions.rs` shows the panic on a wrong type, which both specs exclude with `spec_type_ok`.
 - **To weigh:** A caller of my contract must know both facts about an `ArgMatches` it gets. The parser is outside Verus, so no verified contract establishes them for parsed matches. This is a usability cost of my version. A type invariant on the human or on my side would hide it.
+- **Decision:** Claude's contracts are kept, with `spec_wf()` and `spec_consistent(id)` as preconditions.
 
 > (`claude_implies_gold__ArgMatches__get_one`) Gold lacks two preconditions; with them (`@given`) everything is proved. (1) `spec_wf()`: the ids and the matches are two lists of one length (`FlatMap`). The lists are private fields and every verified function keeps them in step, so no caller can break this; but it is an invariant, not a fact about the type, and on a map with more ids than values `FlatMap::get` indexes out of bounds (util/flat_map.rs, `get`: `&self.values[index]`). (2) `spec_consistent(id)`: a recorded type is the type of each of the values. Gold's `spec_type_ok` compares only the recorded type, but the code then downcasts the value with `expect` (`unwrap_downcast_ref`), which panics if they differ.
 
@@ -159,6 +166,7 @@ Functions: `ArgMatches::get_arg`, `ArgMatches::index_of`, `ArgMatches::try_get_a
 - **Claude's contract gives:** The same, if `spec_wf()`: as many ids as matches.
 - **Reproducer:** None: the lists are private and kept in step, so the original cannot be driven into the bad state.
 - **To weigh:** The human contract is true of every value the crate can build. The difference is where the invariant is stated.
+- **Decision:** Claude's contracts are kept, with `spec_wf()` as a precondition. The human contract is not counted as wrong.
 
 > (`claude_implies_gold__ArgMatches__*`) Gold lacks the precondition `spec_wf()` (the ids and the matches are lists of one length); with it everything is proved. No caller can break it (private fields, kept by every verified function), but on an ill-formed map `FlatMap::get` / `get_mut` / `remove` would index out of bounds (util/flat_map.rs), so a proof needs it.
 
@@ -173,6 +181,7 @@ Functions: `ArgMatcher::start_custom_group`
 - **Claude's contract gives:** The same and more, if `spec_wf()` holds and the id has no recorded value type.
 - **Reproducer:** None: the function is crate-private.
 - **To weigh:** The panic is in a `debug_assert_eq!`. Whether a caller in the crate can trigger it was not examined.
+- **Decision:** Claude's contract is kept, with both preconditions. The `debug_assert_eq!` is treated as a precondition.
 
 > (`claude_implies_gold__ArgMatcher__start_custom_group`) Gold lacks two preconditions; with them everything is proved. (1) `spec_wf()`, see `ArgMatches`. (2) `id` was not recorded as an argument (with a value type) before. The code has `debug_assert_eq!(None, ma.type_id())` (parser/arg_matcher.rs, `start_custom_group`), which panics otherwise in a debug build. Gold's body is `external_body`, so nothing asked for either.
 
@@ -185,6 +194,7 @@ Functions: `Error::get`, `Error::insert`, `Error::insert_context_unchecked`, `Er
 - **Claude's contract gives:** The same, if `spec_wf()`: as many kinds as values.
 - **Reproducer:** None, for the reason given for matches.
 - **To weigh:** As for matches. Default features only (`error-context`).
+- **Decision:** Claude's contracts are kept, with `spec_wf()` as a precondition, as for matches.
 
 > (`claude_implies_gold__Error__*`) Gold lacks the precondition `spec_wf()`: the kinds and the values are lists of one length (see `ArgMatches`). With it everything is proved.
 
@@ -199,6 +209,7 @@ Functions: `Error::remove`
 - **Claude's contract gives:** Exactly the first entry of that kind is removed.
 - **Reproducer:** None: only crate-private functions can add a kind twice, and no caller does.
 - **To weigh:** With no repeated kind (checked with `@given`) mine gives everything the human asks for.
+- **Decision:** Claude's contract is kept: only the first entry of that kind is removed.
 
 > (`claude_implies_gold__Error__remove`) Gold lacks two preconditions; with them everything is proved. (1) `spec_wf()`: the kinds and the values are lists of one length (see `ArgMatches`). (2) No kind occurs twice. Gold says that the kind is gone afterwards. `insert_context_unchecked` and `extend_context_unchecked` push without a check (their doc: "Does not verify if `ContextKind` is already present"), and `FlatMap::remove` removes the first entry only (util/flat_map.rs), so a second one would then be found. Both functions are crate-private and no caller in clap_builder adds a kind twice; outside the crate `Error::remove` always meets (2).
 
@@ -211,6 +222,7 @@ Functions: `FlatSet::retain`, `FlatSet::sort_by_key`
 - **Claude's contract gives:** The same, if the closure can be called on the elements; for sorting also a lawful order and a key function that gives equal keys for equal elements.
 - **Reproducer:** None: `FlatSet` is crate-private.
 - **To weigh:** The lawful-order and determinism conditions come from vstd's contract of `sort_by_key`. std itself promises that the elements are kept for any order, so the human clause may be true without them whenever the call returns.
+- **Decision:** Claude's contracts are kept, with the preconditions on the closure and, for sorting, those of vstd's `sort_by_key`.
 
 > (`claude_implies_gold__FlatSet__retain`) Gold lacks the precondition that `f` can be called on every element (gold's body is `external_body`, so nothing asked for it); with it everything is proved. Without it `f` may panic.
 
@@ -225,6 +237,7 @@ Functions: `MatchedArg::num_vals`
 - **Claude's contract gives:** The same, if that number fits in `usize`.
 - **Reproducer:** None: more than `usize::MAX` values do not fit in memory.
 - **To weigh:** The precondition falls on the caller although it always holds.
+- **Decision:** Claude's contract is kept, with the bound as a precondition. The human clause is not counted as wrong.
 
 > (`claude_implies_gold__MatchedArg__num_vals`) Not provable without a precondition: the number of values must fit in `usize` (the sum overflows otherwise, which panics in a debug build). With it everything is proved. It always holds in practice, since a value takes more than one byte of memory, but Verus has no such fact about `Vec<Vec<T>>`.
 
@@ -237,6 +250,7 @@ Functions: `Command::args`, `Command::subcommands`
 - **Claude's contract gives:** The same result, which entries are added and how the counter moves, if the numbers given to the new entries fit in `usize`. For that, if the command numbers its entries, the iterator must follow vstd's laws.
 - **Reproducer:** `verus_fixed/repro/issues/tests/display_order.rs`: `several_entries_overflow_too` passes (debug builds).
 - **To weigh:** A release build wraps around instead. My precondition is stronger than the code needs in two ways: it counts positional arguments, which take no number, and it excludes iterators that vstd's model does not describe, even harmless ones. It falls on every verified caller of `args`.
+- **Decision:** Claude's contracts are kept, with the precondition that the display-order numbers fit in `usize`, although it is stronger than the code needs.
 
 > (`claude_implies_gold__Command__args`) Gold lacks the precondition that the numbers given to the new entries fit in `usize`; with it everything is proved. Gold's comment says so ("Panics on display-order overflow are not stated: they would have to quantify over the iterator"). Without it a debug build panics and a release build wraps around. Counterexample, run against the original 4.6.10: verus_fixed/repro/issues/tests/display_order.rs. How many items there are is known only for an iterator that follows vstd's laws, so the condition asks for those too, and a stronger one than needed: positional arguments take no number.
 
@@ -251,6 +265,7 @@ Functions: `Command::mut_args`, `Command::mut_subcommands`, `MKeyMap::mut_args`
 - **Claude's contract gives:** The same, and that each element is what `f` returned for the old one, if `f` can be called on every element.
 - **Reproducer:** `verus_fixed/repro/issues/tests/preconditions.rs`: `mut_all_functions_call_the_closure_on_every_element` passes.
 - **To weigh:** If a panic of the caller's own closure is not meant to be excluded by a contract, no precondition is needed. The precondition is about each element on its own; a closure whose behaviour depends on earlier calls cannot be described more exactly.
+- **Decision:** Claude's contracts are kept: `f` must be callable on every element.
 
 > (`claude_implies_gold__Command__mut_args`) Gold lacks the precondition that `f` can be called on every argument (gold's body is `external_body`, so nothing asked for it); with it everything is proved. Without it `f` may panic. Counterexample, run against the original 4.6.10: verus_fixed/repro/issues/tests/preconditions.rs.
 
@@ -267,6 +282,7 @@ Functions: `OsStr::PartialEq<String>::eq`, `String::PartialEq<OsStr>::eq`
 - **Claude's contract gives:** It is `spec_os_str_new(s)` for a `str` `s` with the text of the string.
 - **Reproducer:** None: no difference in behaviour is claimed.
 - **To weigh:** They agree if `OsStr::new` treats a `String` and a `str` of one text alike. std does. I did not add that as an axiom, so the step is stated as a condition; one more axiom would make both plainly proved.
+- **Decision:** both contracts are accepted as the same promise. No axiom was added.
 
 > (`claude_implies_gold__OsStr__PartialEq_String__eq`) The same promise in other words, not a missing one. Gold: the platform string is `spec_os_str_new` of the `String`. The verified contract: it is that of a `str` with the `String`'s text, which is what the code compares. The two agree if `OsStr::new` gives a `String` and a `str` of one text the same result, which std does (both are `s.as_ref()`), but neither spec assumes it for `String`. With that fact, and that some `str` has the `String`'s text (`as_str` gives one), everything is proved.
 

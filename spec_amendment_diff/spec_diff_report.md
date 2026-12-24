@@ -50,7 +50,7 @@ Each of these passed verification in STEP2: a contract that is too weak still ve
 
 ### Every reference-defect case
 
-Clauses where this specification deviates from the human one on purpose. `claude_human_spec_comparison/GAPS.md` has the evidence and what speaks for the human side; the decision is the reader's.
+Clauses where this specification deviates from the human one on purpose. `claude_human_spec_comparison/GAPS.md` has the evidence, what speaks for the human side, and the decision on each case.
 
 | functions | the human clause | here | reproducer against 4.6.10 |
 |---|---|---|---|

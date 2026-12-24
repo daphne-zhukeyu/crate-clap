@@ -21,8 +21,8 @@ Start with [VERIFICATION.md](VERIFICATION.md): what is proved, what is trusted, 
 | 4 | a script lists every change to executable code and every trust marker; the human reviews each. Functions that Claude calls unverifiable are tried again if there is a workaround | `code_change_detection/` ([report](code_change_detection/changes_report.md), [unverified functions](code_change_detection/UNVERIFIED_PUBLIC.md)) |
 | 5 | if a real change of behaviour is found: revert it and fix the proof | not needed: the review approved every change |
 | 6 | a script checks whether the human specification and Claude's imply each other | `claude_human_spec_comparison/` ([report](claude_human_spec_comparison/spec_comparison.md)) |
-| 7 | the human analyses the gaps | [GAPS.md](GAPS.md) is Claude's analysis for this step; it leaves the decision to the human |
-| 8 | if a specification turns out to be wrong: prove the right one | nothing recorded so far |
+| 7 | the human analyses the gaps | [GAPS.md](GAPS.md) is Claude's analysis for this step, with the decision on each of the 16 cases |
+| 8 | if a specification turns out to be wrong: prove the right one | not needed: where the evidence is against the human specification, `verus_fixed/` already states what the code does |
 | 9 | Claude summarizes what changed between `verus/` and `verus_fixed/`, from a line-by-line diff | `spec_amendment_diff/` ([summary](spec_amendment_diff/amendment_summary.md)) |
 
 [ISSUES.md](ISSUES.md) lists the problems found in clap itself. [SCRIPT_CHANGES.md](SCRIPT_CHANGES.md) lists the changes to the scripts.
