@@ -61,7 +61,7 @@ not have, and 5 cases where the solver gave up or a precondition is in other ter
 
 - The view of `Arg` left out the extension map, which holds the value hint. "Nothing else changes" therefore said nothing about it.
 - `Arg::default_value` and `value_name` said that something is stored, not what.
-- Functions that take an iterator (`Arg::default_values`, `Command::aliases`) said only that the old entries stay, not what is added.
+- `Arg::aliases` and `Command::aliases` said only that the old entries stay. They left out that every added alias is a hidden one.
 - `Command::get_bin_name_fallback` left the result open when no binary name is set.
 - `ArgMatches`, `Error` and `ValueParser` had no verified contract at all.
 

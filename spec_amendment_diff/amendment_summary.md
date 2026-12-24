@@ -37,7 +37,7 @@ Each of these passed verification in STEP2: a contract that is too weak still ve
 
 1. **`ArgView` left out the extension map of `Arg`** (`ext`, which holds the value hint; also the fields of the feature `env`). So "nothing else changes" in the builder functions said nothing about it. `CommandView` left its opaque part open: `Command::new` did not say that a new command has no extensions and is not built.
 2. **Stored values were not described.** `Arg::default_value`, `default_missing_value`, `value_name` and `default_value_if` said that something is stored, not what.
-3. **Functions that take an iterator** (`Arg::aliases`, `default_values`, `value_names`, `requires_all`, `Command::aliases`, ...) only said that the old entries stay. They now say which entries are added, for a lawful iterator.
+3. **Functions that add entries from an iterator** (`Arg::aliases`, `requires_all`, `Command::aliases`, ...) only said that the old entries stay. The human contract also gives the flag or predicate of every added entry. They now give it for a lawful iterator, and also say which entries are added, which the human contract does not.
 4. **Results were left open in the default case**: `Command::get_bin_name_fallback` without a binary name, `Arg::is_takes_value_set` without `num_args`, `Arg::get_help_heading`, `Arg::raw`.
 5. **Whole areas had no verified contract**: `ArgMatches` and `ArgMatcher`, `Error` and its context, `FlatMap`, `FlatSet`, `ChildGraph`, `ValueParser`, the text functions of `StyledStr`, `Styles`, and the conversions and comparisons of `OsStr`.
 
