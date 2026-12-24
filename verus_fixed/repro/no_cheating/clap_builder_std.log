@@ -1,0 +1,194 @@
+    Checking vstd v0.0.0-2026-12-06-0432
+    Checking clap_builder v4.6.10 (<workspace>/clap_builder)
+warning: unnecessary qualification
+   --> clap_builder/src/parser/matches/arg_matches.rs:841:76
+    |
+841 | ...   && (old(self).spec_first_value::<T>(id@) == Some(v) || vstd::pervasive::cloned(old(self).spec_first_value::<T>(id@)->0, v)),
+    |                                                              ^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: requested on the command line with `-W unused-qualifications`
+help: remove the unnecessary path segments
+    |
+841 -                     && (old(self).spec_first_value::<T>(id@) == Some(v) || vstd::pervasive::cloned(old(self).spec_first_value::<T>(id@)->0, v)),
+841 +                     && (old(self).spec_first_value::<T>(id@) == Some(v) || cloned(old(self).spec_first_value::<T>(id@)->0, v)),
+    |
+
+warning: unnecessary qualification
+    --> clap_builder/src/parser/matches/arg_matches.rs:1753:76
+     |
+1753 | ...   && (old(self).spec_first_value::<T>(id@) == Some(v) || vstd::pervasive::cloned(old(self).spec_first_value::<T>(id@)->0, v)),
+     |                                                              ^^^^^^^^^^^^^^^^^^^^^^^
+     |
+help: remove the unnecessary path segments
+     |
+1753 -                     && (old(self).spec_first_value::<T>(id@) == Some(v) || vstd::pervasive::cloned(old(self).spec_first_value::<T>(id@)->0, v)),
+1753 +                     && (old(self).spec_first_value::<T>(id@) == Some(v) || cloned(old(self).spec_first_value::<T>(id@)->0, v)),
+     |
+
+warning: unnecessary qualification
+    --> clap_builder/src/parser/matches/arg_matches.rs:2642:66
+     |
+2642 | ...   crate::trusted::spec_any_get::<T>(value) == Some(ret) || vstd::pervasive::cloned(crate::trusted::spec_any_get::<T>(value)->0...
+     |                                                                ^^^^^^^^^^^^^^^^^^^^^^^
+     |
+help: remove the unnecessary path segments
+     |
+2642 -         crate::trusted::spec_any_get::<T>(value) == Some(ret) || vstd::pervasive::cloned(crate::trusted::spec_any_get::<T>(value)->0, ret),
+2642 +         crate::trusted::spec_any_get::<T>(value) == Some(ret) || cloned(crate::trusted::spec_any_get::<T>(value)->0, ret),
+     |
+
+warning: unnecessary qualification
+  --> clap_builder/src/parser/matches/matched_arg.rs:95:60
+   |
+95 |     pub open spec fn spec_has_raw(m: MatchedArgView, raw: &std::ffi::OsStr) -> bool {
+   |                                                            ^^^^^^^^^^^^^^^
+   |
+help: remove the unnecessary path segments
+   |
+95 -     pub open spec fn spec_has_raw(m: MatchedArgView, raw: &std::ffi::OsStr) -> bool {
+95 +     pub open spec fn spec_has_raw(m: MatchedArgView, raw: &OsStr) -> bool {
+   |
+
+error: `external_type_specification` cannot be used with `external_body` in untrusted code
+   --> clap_builder/src/trusted.rs:130:1
+    |
+130 | pub struct ExStdOsStr(std::ffi::OsStr);
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `external_type_specification` cannot be used with `external_body` in untrusted code
+   --> clap_builder/src/trusted.rs:136:1
+    |
+136 | pub struct ExStdOsString(std::ffi::OsString);
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `external_type_specification` cannot be used with `external_body` in untrusted code
+   --> clap_builder/src/trusted.rs:143:1
+    |
+143 | pub struct ExIoError(std::io::Error);
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `external_type_specification` cannot be used with `external_body` in untrusted code
+   --> clap_builder/src/trusted.rs:213:1
+    |
+213 | pub struct ExPath(std::path::Path);
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `external_type_specification` cannot be used with `external_body` in untrusted code
+   --> clap_builder/src/trusted.rs:219:1
+    |
+219 | pub struct ExPathBuf(std::path::PathBuf);
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `external_type_specification` cannot be used with `external_body` in untrusted code
+   --> clap_builder/src/trusted.rs:264:1
+    |
+264 | pub(crate) struct ExExtensions(crate::builder::Extensions);
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `external_type_specification` cannot be used with `external_body` in untrusted code
+   --> clap_builder/src/trusted.rs:285:1
+    |
+285 | pub(crate) struct ExAnyValue(crate::util::AnyValue);
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `external_type_specification` cannot be used with `external_body` in untrusted code
+   --> clap_builder/src/trusted.rs:290:1
+    |
+290 | pub struct ExAnyValueId(crate::util::AnyValueId);
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `external_type_specification` cannot be used with `external_body` in untrusted code
+   --> clap_builder/src/trusted.rs:533:1
+    |
+533 | pub(crate) struct ExDeferred(crate::builder::Deferred);
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `external_type_specification` cannot be used with `external_body` in untrusted code
+   --> clap_builder/src/trusted.rs:541:1
+    |
+541 | pub struct ExStyle(anstyle::Style);
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `#[verifier::assume_external_impl]` not allowed with `--no-cheating`
+   --> clap_builder/src/trusted.rs:700:5
+    |
+700 | /     impl PartialOrdSpecImpl for crate::parser::ValueSource {
+701 | |         open spec fn obeys_partial_cmp_spec() -> bool {
+702 | |             true
+...   |
+708 | |     }
+    | |_____^
+
+error: `#[verifier::assume_external_impl]` not allowed with `--no-cheating`
+   --> clap_builder/src/trusted.rs:711:5
+    |
+711 | /     impl OrdSpecImpl for crate::parser::ValueSource {
+712 | |         open spec fn obeys_cmp_spec() -> bool {
+713 | |             true
+...   |
+719 | |     }
+    | |_____^
+
+error: `#[verifier::assume_external_impl]` not allowed with `--no-cheating`
+   --> clap_builder/src/trusted.rs:724:5
+    |
+724 | /     impl vstd::std_specs::cmp::PartialEqSpecImpl for crate::util::AnyValueId {
+725 | |         open spec fn obeys_eq_spec() -> bool {
+726 | |             true
+...   |
+732 | |     }
+    | |_____^
+
+error: `#[verifier::assume_external_impl]` not allowed with `--no-cheating`
+   --> clap_builder/src/trusted.rs:836:5
+    |
+836 | /     impl AsRefSpecImpl<str> for str {
+837 | |         open spec fn obeys_as_ref_spec() -> bool {
+838 | |             true
+...   |
+844 | |     }
+    | |_____^
+
+error: `#[verifier::assume_external_impl]` not allowed with `--no-cheating`
+   --> clap_builder/src/trusted.rs:848:5
+    |
+848 | /     impl AsRefSpecImpl<std::ffi::OsStr> for std::ffi::OsStr {
+849 | |         open spec fn obeys_as_ref_spec() -> bool {
+850 | |             true
+...   |
+856 | |     }
+    | |_____^
+
+error: `#[verifier::assume_external_impl]` not allowed with `--no-cheating`
+   --> clap_builder/src/trusted.rs:860:5
+    |
+860 | /     impl<T: ?Sized, A: std::alloc::Allocator> AsRefSpecImpl<T> for Box<T, A> {
+861 | |         open spec fn obeys_as_ref_spec() -> bool {
+862 | |             true
+...   |
+868 | |     }
+    | |_____^
+
+error: `#[verifier::assume_external_impl]` not allowed with `--no-cheating`
+   --> clap_builder/src/trusted.rs:871:5
+    |
+871 | /     impl AsRefSpecImpl<std::ffi::OsStr> for str {
+872 | |         open spec fn obeys_as_ref_spec() -> bool {
+873 | |             true
+...   |
+879 | |     }
+    | |_____^
+
+error: `#[verifier::assume_external_impl]` not allowed with `--no-cheating`
+   --> clap_builder/src/trusted.rs:883:5
+    |
+883 | /     impl<'a, T: ?Sized + AsRef<U>, U: ?Sized> AsRefSpecImpl<U> for &'a T {
+884 | |         open spec fn obeys_as_ref_spec() -> bool {
+885 | |             <T as AsRefSpec<U>>::obeys_as_ref_spec()
+...   |
+891 | |     }
+    | |_____^
+
+warning: `clap_builder` (lib) generated 4 warnings
+error: could not compile `clap_builder` (lib) due to 18 previous errors; 4 warnings emitted
+exit 101

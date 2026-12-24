@@ -1,0 +1,85 @@
+# Why each public function that is not verified is left out. One rule per line:
+# file regex <TAB> impl regex <TAB> name regex <TAB> reason. All three regexes must match the
+# whole field (Python re.fullmatch); the first matching rule gives the reason. classify.py
+# reports any unverified public function that no rule matches.
+#
+# --- derives that Verus does not verify --------------------------------------------------------
+.*	impl (Hash|Ord|PartialOrd) for .*	hash|cmp|partial_cmp	derived Hash/Ord/PartialOrd: Verus ignores these derives (automatic_derive.rs, `Ignore`); string ordering and hashing are not specified by vstd
+builder/command.rs	impl Clone for Command	clone	derived Clone of a recursive type (`subcommands: Vec<Command>`): Verus rejects it as possibly non-terminating, so it is excluded with `external_derive(Clone)`
+builder/command.rs	impl Debug for Command	fmt	derived Debug of a recursive type (`subcommands: Vec<Command>`): excluded with `external_derive(Debug)` like Clone; it is also std formatting
+# --- std formatting ----------------------------------------------------------------------------
+.*	impl (Display|Debug) for .*	fmt	std formatting: `core::fmt::Formatter` and `write!` are not modelled by vstd
+# --- builder/os_str.rs: OsStr wraps a std `&'static OsStr` ---------------------------------------
+builder/os_str.rs	.*	.*	`OsStr` holds a std `&'static std::ffi::OsStr`, a platform string vstd does not model; the type is opaque in trusted.rs (only `From<&'static str>` is given a trusted specification)
+# --- builder/str.rs, util/id.rs ----------------------------------------------------------------
+builder/str.rs	impl AsRef for Str	as_ref	`AsRef<OsStr>`/`AsRef<Path>`: std `OsStr` and `Path` are not modelled by vstd
+builder/str.rs	impl From for (std::ffi::OsString|std::path::PathBuf|Vec)	from	conversion into `OsString`/`PathBuf`/`Vec<u8>`: std `OsString`, `Path` and `str::as_bytes().to_vec()` are not modelled by vstd
+builder/str.rs	impl PartialEq for (Str|std::ffi::OsStr|&std::ffi::OsStr)	eq	comparison with std `OsStr`, which vstd does not model
+.*	impl Default for (Id|StyledStr|ColorChoice|ValueHint)	default	derived Default: Verus ignores this derive
+# --- builder/styled_str.rs ---------------------------------------------------------------------
+builder/styled_str.rs	impl Default for &StyledStr	default	returns a reference to a `static` (Verus does not support statics of this kind)
+builder/styled_str.rs	impl From for StyledStr	from	`From<Cow<'static, str>>`: vstd does not model `Cow`
+builder/styled_str.rs	impl Write for StyledStr	write_str|write_char	vstd has no specification of the `core::fmt::Write` trait
+# --- builder/styling.rs ------------------------------------------------------------------------
+builder/styling.rs	impl Styles	styled	builds styles with `anstyle`'s builder methods and color enums (`AnsiColor`, `Effects`), which are not modelled
+builder/styling.rs	impl Default for (Styles|&Styles)	default	calls `Styles::styled` (see there); `&Styles` also returns a reference to a `static`
+# --- builder/range.rs, resettable.rs, value_hint.rs, possible_value.rs ------------------------
+builder/value_hint.rs	impl FromStr for ValueHint	from_str	matches on `str::to_ascii_lowercase()` contents, which vstd does not specify
+builder/possible_value.rs	impl PossibleValue	aliases	extends a `Vec` from a generic `IntoIterator` through a closure (`map(Into::into)`)
+builder/possible_value.rs	impl PossibleValue	get_name_and_aliases	returns an iterator chain built with `iter::once`, `chain`, `map` (adapters vstd does not specify)
+builder/possible_value.rs	impl PossibleValue	matches	`eq_ignore_ascii_case` and iterator adapters with closures (`any`), not specified by vstd
+# --- builder/arg_group.rs ----------------------------------------------------------------------
+builder/arg_group.rs	impl ArgGroup	args|requires_all|conflicts_with_all	`for` loop over a generic `IntoIterator`: Verus's loop needs the iterator to obey vstd's iterator laws, which a generic `IntoIterator` does not promise
+# --- builder/arg.rs ----------------------------------------------------------------------------
+builder/arg.rs	impl Arg	short_aliases|visible_short_aliases|default_value_ifs|default_values_ifs|default_value_ifs_os	`for` loop over a generic `IntoIterator` (no vstd iterator laws for it)
+builder/arg.rs	impl Arg	value_hint|get_value_hint	the value hint lives in the extensions map (`Arc<dyn Any>` keyed by `TypeId`; trait objects are not supported, `Extensions` is opaque)
+builder/arg.rs	impl Arg	get_visible_short_aliases|get_all_short_aliases|get_short_and_visible_aliases|get_visible_aliases|get_all_aliases|get_long_and_visible_aliases|get_aliases	iterator adapters with closures (`filter_map`, `map`, `copied`, `collect`), which vstd does not specify
+builder/arg.rs	impl Arg	get_possible_values	calls `ValueParser::possible_values` (a `Box<dyn AnyValueParser>` method; `ValueParser` is opaque)
+builder/arg.rs	impl Arg	get_value_parser	returns a reference to a local `static` default `ValueParser` (statics of this kind and `ValueParser` are not supported/opaque)
+# --- builder/command.rs ------------------------------------------------------------------------
+builder/command.rs	impl Command	args|groups|subcommands	`for` loop over a generic `IntoIterator` (no vstd iterator laws for it)
+builder/command.rs	impl Command	short_flag_aliases|long_flag_aliases|visible_short_flag_aliases|visible_long_flag_aliases	`for` loop over a generic `IntoIterator` (no vstd iterator laws for it)
+builder/command.rs	impl Command	mut_arg|mut_group|mut_subcommand	takes a caller closure `FnOnce(T) -> T` and finds the item with closures over `&mut` (Verus knows nothing about a caller's closure; `Vec::iter_mut().find` with a closure is not specified)
+builder/command.rs	impl Command	mut_args|mut_subcommands	`Vec::drain` and a caller closure `FnMut(T) -> T` applied in a loop (not specified by vstd)
+builder/command.rs	impl Command	defer	takes a function pointer `fn(Command) -> Command` (Verus does not support function-pointer types; stored as the opaque `Deferred`)
+builder/command.rs	impl Command	styles|term_width|max_term_width|get_styles	reads/writes the extensions map (`Arc<dyn Any>` keyed by `TypeId`; `Extensions` is opaque)
+builder/command.rs	impl Command	get_external_subcommand_value_parser	returns a reference to a local `static` default `ValueParser` when unset (not supported) or the opaque `ValueParser`
+builder/command.rs	impl Command	get_arg_conflicts_with	a `for` loop with lookups (`find`, `find_group`, closures), recursion through `get_global_arg_conflicts_with` over subcommands, and `Vec::extend` from a closure-mapped iterator
+builder/command.rs	impl Command	find_subcommand|find_subcommand_mut	iterator adapters with closures (`find`, `iter_mut`) over subcommands and `OsStr` comparison
+builder/command.rs	impl Command	get_positionals|get_opts	iterator adapter with a closure (`filter`) over the argument iterator; vstd does not specify `filter`
+builder/command.rs	impl Command	build|debug_assert	runs the whole build process (`_build_self`: calls the deferred function pointer, propagates settings recursively, builds the key cache, runs `debug_asserts`), far beyond the verified builder subset
+builder/command.rs	impl Command	error	formats an error with usage rendering (`Usage`, `StyledStr` formatting, `Error::raw`)
+builder/command.rs	impl Command	get_matches|get_matches_mut|get_matches_from|try_get_matches|try_get_matches_from|try_get_matches_from_mut	the parser: reads `std::env::args_os`, `OsString`s, `clap_lex`, and builds `ArgMatches` with `Arc<dyn Any>` values; on error prints and calls `std::process::exit`
+builder/command.rs	impl Command	print_help|print_long_help|render_help|render_long_help|render_usage|render_version|render_long_version	help/usage/version rendering: template parsing, text wrapping, `anstream`/`std::io` output, string formatting
+builder/command.rs	impl From for Command	from	`From<&Command>` clones, and `Command`'s Clone is excluded (recursive type, see `clone`)
+builder/command.rs	impl Index for Command	index	`Index<&Id>` looks the argument up with a closure (`find`) and panics on a missing id: the panic can't be a precondition of a trait method
+# --- builder/value_parser.rs -------------------------------------------------------------------
+builder/value_parser.rs	impl (Clone|Debug) for ValueParser	clone|fmt	`ValueParser` holds a `Box<dyn AnyValueParser>` (trait objects are not supported; the type is opaque in trusted.rs); cloning goes through `clone_any`
+builder/value_parser.rs	impl ValueParser	.*	`ValueParser` holds a `Box<dyn AnyValueParser>` (trait objects are not supported; the type is opaque in trusted.rs, so its values cannot be built or inspected in verified code)
+builder/value_parser.rs	impl From for ValueParser	from	builds a `ValueParser` (a `Box<dyn AnyValueParser>`; trait objects are not supported, opaque in trusted.rs)
+builder/value_parser.rs	impl ValueParserFactory for .*	value_parser	returns a `ValueParser` or a parser for a std type (`OsString`, `PathBuf`, `Box`, `Arc`, `Wrapping`, `Saturating`, integer `TryFrom`) that the value-parser machinery boxes as `dyn AnyValueParser`
+builder/value_parser.rs	trait (TypedValueParser|ValueParserFactory)	.*	trait methods without a body or with a default body that parses `std::ffi::OsStr` input, builds `Error`s and maps with caller closures; the traits are implemented by users, so no specification is imposed on them
+builder/value_parser.rs	impl TypedValueParser for .*	.*	parsing: converts `std::ffi::OsStr` input (not modelled by vstd), builds `Error`s with rendered context, uses `str::parse`/`eq_ignore_ascii_case`/iterator adapters
+builder/value_parser.rs	impl (Clone|Debug|Default) for (EnumValueParser|MapValueParser|TryMapValueParser|PossibleValuesParser|UnknownArgumentValueParser|RangedI64ValueParser|RangedU64ValueParser)	.*	the type is not a Verus datatype: generic over a user `ValueEnum`, closures (`MapValueParser`/`TryMapValueParser`), `std::ops::Bound` pairs and `TryFrom` bounds (ranged parsers), or holds `StyledStr` suggestions built with closures; its derives and `Default` are not verified
+builder/value_parser.rs	impl (EnumValueParser|PossibleValuesParser|RangedI64ValueParser|RangedU64ValueParser)	new|range	generic constructors: `RangeBounds` (`start_bound().cloned()` on a generic range), a user `ValueEnum`, or `Into<PossibleValuesParser>` from a generic iterator
+builder/value_parser.rs	impl From for (PossibleValuesParser|RangedI64ValueParser|RangedU64ValueParser)	from	built from a generic iterator (`into_iter().map(Into::into).collect()`) or a generic `RangeBounds` (`start_bound().cloned()`)
+builder/value_parser.rs	impl UnknownArgumentValueParser	suggest_arg|suggest|and_suggest	builds `StyledStr` suggestions and an `Option<Str>` argument; the type is not a Verus datatype (see its derives); `and_suggest` pushes onto a `Vec<StyledStr>` through `Into`
+# --- error/ -------------------------------------------------------------------------------------
+error/mod.rs	impl Error	.*	`Error` holds a boxed `ErrorInner` with an optional `Box<dyn std::error::Error>` source, a `FlatMap` of context, a `Message` and styles; its methods format and render messages (`anstream`, `std::io`, `std::process::exit` for `exit`); trait objects are not supported by Verus
+error/mod.rs	impl From for Error	from	`From<std::io::Error>`/`From<std::fmt::Error>`: boxes the source as `Box<dyn std::error::Error>` (trait objects are not supported)
+error/mod.rs	impl Error for Error	source	returns the `Box<dyn std::error::Error>` source (trait objects are not supported)
+error/format.rs	.*	format_error	formats an error message: `StyledStr` writing, `std::fmt`, suggestions and context rendering
+error/context.rs	.*	.*	std formatting (see `Display`)
+# --- parser/ -----------------------------------------------------------------------------------
+parser/error.rs	impl (Clone|Debug) for MatchesError	clone|fmt	`MatchesError::Downcast` holds `AnyValueId`s (`TypeId`), which Verus does not model; derived impls of a type without `#[verus_verify]`
+parser/matches/arg_matches.rs	impl ArgMatches	.*	`ArgMatches` stores parsed values as `AnyValue` (`Arc<dyn Any + Send + Sync>`, downcast by `TypeId`) and raw `OsString`s in a `FlatMap<Id, MatchedArg>`; in debug builds every lookup also checks the id against `valid_args` and panics for an unknown id (`verify_arg`), which a precondition could only state with a model of the parser's output
+parser/matches/arg_matches.rs	impl (Clone|Debug|Default|PartialEq) for ArgMatches	.*	`ArgMatches` holds `AnyValue`s (`Arc<dyn Any>`) and `OsString`s (see the methods)
+parser/matches/arg_matches.rs	impl (Clone|Debug|Default|Iterator|DoubleEndedIterator) for (Values|ValuesRef|RawValues)	.*	iterator types wrapping `Map<Flatten<..>, fn(..) -> ..>`: a function-pointer type (not supported by Verus) over `AnyValue` (`Arc<dyn Any>`) or `OsString` values
+parser/matches/arg_matches.rs	impl (Clone|Debug|Default|Iterator|DoubleEndedIterator) for (IdsRef|Indices)	.*	not attempted: these iterators (over a `slice::Iter<Id>` and a `Cloned<slice::Iter<usize>>`) are only created by `ArgMatches::ids`/`indices_of`, which are not verified; `Cloned` and `size_hint` are not specified by vstd
+# --- util/color.rs -----------------------------------------------------------------------------
+util/color.rs	impl ColorChoice	possible_values	iterator adapter with a closure (`filter_map`) over `value_variants`
+util/color.rs	impl FromStr for ColorChoice	from_str	a `for` loop over `value_variants`, `PossibleValue::matches` (closures) and `format!`
+util/color.rs	impl ValueEnum for ColorChoice	.*	implements the crate trait `ValueEnum` (its methods build `PossibleValue`s for the derive API; the trait's default methods use iterators and closures)
+# --- derive.rs: the traits the `clap_derive` macros implement ---------------------------------
+derive.rs	trait .*	.*	a trait the `#[derive(Parser/Args/Subcommand/ValueEnum)]` macros implement for user types: required methods have no body, provided methods parse `std::env::args_os` and call `Command::get_matches*`/`ArgMatches` (not verified, see command.rs and arg_matches.rs) or exit the process
+derive.rs	impl .* for (Box|\(\)|std::convert::Infallible)	.*	forwarding impls of the derive traits for `Box<T>`, `()` and `Infallible`: they call the wrapped type's trait methods (traits implemented by users, with no specification) or the parser (`Command::get_matches*`, `ArgMatches`), which is not verified; the impls for `()` and `Infallible` are trivial but belong to these unspecified traits

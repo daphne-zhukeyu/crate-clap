@@ -1,0 +1,13 @@
+# Reproducers for ISSUES.md, run against the UNTOUCHED original crate (git worktree at v4.6.10).
+# Each test asserts the original's actual behaviour; the test's doc comment says what the
+# documentation promises instead.
+[package]
+name = "clap_issues"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dev-dependencies]
+clap_builder = { path = "../../../clap-v4.6.10-orig/clap_builder" }
+
+[workspace]

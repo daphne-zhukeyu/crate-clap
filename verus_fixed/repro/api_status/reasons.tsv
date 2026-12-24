@@ -1,0 +1,50 @@
+# Why each public function that is not verified is left out. One rule per line:
+# file regex <TAB> impl regex <TAB> name regex <TAB> reason. All three regexes must match the
+# whole field (Python re.fullmatch); the first matching rule gives the reason. classify.py
+# reports any unverified public function that no rule matches.
+#
+# --- derives that Verus does not verify --------------------------------------------------------
+.*	impl (Hash|Ord|PartialOrd) for .*	hash|cmp|partial_cmp	derived Hash/Ord/PartialOrd: Verus ignores these derives, and vstd specifies neither string ordering nor hashing (`ValueSource`'s order is assumed in trusted.rs, because verified code compares sources)
+builder/command.rs	impl Clone for Command	clone	derived Clone of a recursive type (`subcommands: Vec<Command>`): Verus rejects it as possibly non-terminating, so it is excluded with `external_derive(Clone)`
+builder/command.rs	impl Debug for Command	fmt	derived Debug of a recursive type (`subcommands: Vec<Command>`): excluded with `external_derive(Debug)` like Clone; it is also std formatting
+# --- std formatting ----------------------------------------------------------------------------
+.*	impl (Display|Debug) for .*	fmt	std formatting: `core::fmt::Formatter` is not modelled by vstd
+.*	impl Default for (OsStr|ColorChoice|ArgMatches)	default	derived Default: Verus ignores this derive, and no verified code calls it
+# --- builder/os_str.rs, str.rs, styled_str.rs --------------------------------------------------
+builder/(os_str|str).rs	impl From for std::path::PathBuf	from	`PathBuf` is opaque (only its conversion from `OsString` is declared, without promises): there is nothing to state about the result
+builder/(os_str|str).rs	impl AsRef for (OsStr|Str)	as_ref	`AsRef<Path>` (`Path::new`: `Path` is opaque) and, for `Str`, `AsRef<std::ffi::OsStr>`: not attempted (`(**self).as_ref()` could be verified like `OsStr: AsRef<std::ffi::OsStr>`)
+builder/styled_str.rs	impl From for StyledStr	from	`From<Cow<'static, str>>`: vstd does not model `Cow`
+builder/possible_value.rs	impl PossibleValue	get_name_and_aliases	returns `iter::once(..).chain(..)`: `Chain` has no contract in vstd (`matches`, its only caller here, is verified with a loop instead)
+# --- builder/arg.rs, command.rs ------------------------------------------------------------------
+builder/arg.rs	impl Arg	get_possible_values	collects the `Box<dyn Iterator>` that `ValueParser::possible_values` returns: a trait object without a contract
+builder/command.rs	impl Command	defer	takes a function pointer `fn(Command) -> Command`: Verus does not support function-pointer types (stored as the opaque `Deferred`)
+builder/command.rs	impl Command	get_arg_conflicts_with	recursion over the subcommands and `Chain`/`flat_map` (in `get_global_arg_conflicts_with`), without contracts in vstd; it panics for a conflict with an unknown id
+builder/command.rs	impl Command	build|debug_assert	run the whole build process (`_build_self`): it calls the deferred function pointer, recurses over the subcommands and runs `debug_asserts`
+builder/command.rs	impl Command	error	renders the usage and formats the error (`Error::format`)
+builder/command.rs	impl Command	get_matches|get_matches_mut|get_matches_from|try_get_matches|try_get_matches_from|try_get_matches_from_mut	the parser: `std::env::args_os`, `clap_lex`, `dyn` value parsers; the first ones print and exit the process on an error
+builder/command.rs	impl Command	print_help|print_long_help|render_help|render_long_help|render_usage|render_version|render_long_version	help, usage and version rendering: templates, text wrapping, formatting, output
+builder/command.rs	impl From for Command	from	`From<&Command>` clones, and `Command`'s Clone is excluded (recursive type, see `clone`)
+# --- builder/value_parser.rs -------------------------------------------------------------------
+builder/value_parser.rs	impl Clone for ValueParser	clone	`AnyValueParser::clone_any` returns a `Box<dyn AnyValueParser>`: Verus rejects a trait whose methods mention its own trait object (cyclic)
+builder/value_parser.rs	impl ValueParser	possible_values	returns a `Box<dyn Iterator>`: a trait object without a contract
+builder/value_parser.rs	impl ValueParserFactory for .*	value_parser	`Box`/`Arc`/`Wrapping`/`Saturating` map the inner type's parser through a function pointer (`MapValueParser<_, fn(T) -> Self>`): Verus does not support function-pointer types
+builder/value_parser.rs	trait (TypedValueParser|ValueParserFactory)	.*	a trait that users implement: no specification is imposed on them
+builder/value_parser.rs	impl TypedValueParser for .*	parse_ref|parse_ref_|parse	parsing: `OsStr::to_str`, `str::parse`, errors with rendered usage (`Usage`, `ToString`), or a user's closure or parser
+builder/value_parser.rs	impl TypedValueParser for .*	possible_values	returns a `Box<dyn Iterator>`: a trait object without a contract
+builder/value_parser.rs	impl (Clone|Debug|Default) for .*	.*	derived for a type that is generic over a user's type or closure, or holds `Bound`s (vstd specifies neither): excluded from verification
+builder/value_parser.rs	impl EnumValueParser	new	the type is a `PhantomData` over a user's `ValueEnum`; not attempted: its other methods are all outside
+# --- error/ -------------------------------------------------------------------------------------
+error/mod.rs	impl Error	format	builds the command and renders its usage (`Command::_build_self`, `render_usage_`)
+error/mod.rs	impl Error	context	an iterator over `FlatMap::iter`, whose type implements `Iterator` in this crate without a contract
+error/mod.rs	impl Error	exit|print|render	printing and rendering (`exit` ends the process); `render` calls the formatter, whose trait method takes an `Error<Self>` (Verus rejects the cycle)
+error/mod.rs	impl Error for Error	source	returns the source as `&dyn std::error::Error`: a trait object
+error/format.rs	.*	format_error	formats the message: styles, `write!`, suggestions; the trait method takes an `Error<Self>`, which Verus rejects as a cycle (the functions it calls to write the context are verified)
+# --- parser/ -----------------------------------------------------------------------------------
+parser/matches/arg_matches.rs	impl ArgMatches	.*	returns one of this crate's iterator types over `Flatten`, `Cloned` or `Map` with a function pointer, without contracts in vstd
+parser/matches/arg_matches.rs	impl (Clone|Debug|Default|Iterator|DoubleEndedIterator) for (Values|ValuesRef|RawValues)	.*	an iterator type over `Map<Flatten<..>, fn(..) -> ..>`: Verus does not support function-pointer types
+parser/matches/arg_matches.rs	impl (Clone|Debug|Default|Iterator|DoubleEndedIterator) for (IdsRef|Indices)	.*	not attempted: iterators that only `ids` and `indices_of` create, which are outside too; `Cloned`, `size_hint` and `next_back` have no contract in vstd
+# --- util/color.rs, derive.rs --------------------------------------------------------------------
+util/color.rs	impl ColorChoice	possible_values	not attempted: `filter_map` over `ValueEnum::value_variants`, a trait users implement (no contract)
+util/color.rs	impl FromStr for ColorChoice	from_str	a loop over `value_variants` (no contract, see `possible_values`) and `format!` for the error
+derive.rs	trait .*	.*	a trait that the derive macros implement for user types: required methods have no body, provided methods parse the command line or exit the process
+derive.rs	impl .* for Box	.*	forwards to the wrapped type's trait method (implemented by users, no contract)

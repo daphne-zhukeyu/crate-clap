@@ -1,0 +1,18 @@
+# Differential test of the annotated clap_builder against the UNTOUCHED original (git worktree
+# at v4.6.10). This package is the runner: it builds the two observers (`orig/`, `annotated/`:
+# the same source, `observer/`, built against each crate), runs them on the same generated
+# inputs (command definitions as builder-call sequences, argument vectors) and checks that
+# every observation (construction and build panics, getters, Debug output, help, usage and
+# version output, parse results, errors) is identical.
+#
+#   cargo run                              # --no-default-features --features std
+#   cargo run -- --default-config          # default features
+#   cargo run -- [--default-config] N SEED # N command definitions (default 10000), seed
+[package]
+name = "difftest"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+exclude = ["orig", "annotated"]

@@ -1,0 +1,15 @@
+[package]
+name = "no_cheating_probe"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+vstd = { version = "=0.0.0-2026-12-06-0432", default-features = false, features = ["std"] }
+
+[package.metadata.verus]
+verify = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(verus_keep_ghost)'] }
+
+[workspace]

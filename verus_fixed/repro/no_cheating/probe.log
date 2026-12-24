@@ -1,0 +1,15 @@
+    Checking vstd v0.0.0-2026-12-06-0432
+    Checking no_cheating_probe v0.1.0 (<workspace>/repro/no_cheating/probe)
+error: `external_body`/`assume_specification` not allowed with `--no-cheating`
+  --> src/lib.rs:13:1
+   |
+13 | pub uninterp spec fn u() -> int;
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `external_body`/`assume_specification` not allowed with `--no-cheating`
+  --> src/lib.rs:16:1
+   |
+16 | pub assume_specification<T>[ bool::then_some ](b: bool, t: T) -> (ret: Option<T>)
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: could not compile `no_cheating_probe` (lib) due to 2 previous errors

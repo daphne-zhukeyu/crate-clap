@@ -1,0 +1,9 @@
+# Tests of the std functions whose contracts `clap_builder/src/trusted.rs` assumes: each assumed
+# contract, written as executable code, is compared with std on many texts.
+[package]
+name = "std_assumptions"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]

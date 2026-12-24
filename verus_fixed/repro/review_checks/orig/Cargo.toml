@@ -1,0 +1,16 @@
+# observe.rs built against the orig clap_builder (its own workspace: Cargo cannot lock two `clap_builder` 4.6.10)
+[package]
+name = "review-checks-orig"
+version = "0.0.0"
+edition = "2024"
+publish = false
+autobins = false
+
+[[bin]]
+name = "observe-orig"
+path = "../observe.rs"
+
+[dependencies]
+clap_builder = { path = "../../../../clap-v4.6.10-orig/clap_builder", default-features = false, features = ["std", "help", "usage", "error-context"] }
+
+[workspace]

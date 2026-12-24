@@ -1,0 +1,3042 @@
+[
+ {
+  "key": "imports",
+  "status": "changed",
+  "fingerprint": "1a0afd21dc1d9809",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Import change: `use vstd::prelude::*;` in the crate root and the verified modules brings the attribute macros into scope; they erase all ghost code. No name it adds is one the crate uses, and the crate builds without warnings; no executable code changes."
+ },
+ {
+  "key": "builder::str::inner::impl :: core :: clone :: Clone for Inner :: fn clone",
+  "status": "removed",
+  "fingerprint": "d452a14556a7d68b",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the crate-private `Inner` of `Str`/`OsStr` (a `&'static` reference, without the `string` feature) has a handwritten `Clone` instead of the derived one, because Verus gives a derived `Clone` no exact contract. This entry is the derived impl that it replaces."
+ },
+ {
+  "key": "builder::str::inner::impl Clone for Inner :: fn clone",
+  "status": "added",
+  "fingerprint": "9c89dcc9df9d08ae",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the crate-private `Inner` of `Str`/`OsStr` (a `&'static` reference, without the `string` feature) has a handwritten `Clone` instead of the derived one, because Verus gives a derived `Clone` no exact contract. It copies the reference, which is what the derived one does."
+ },
+ {
+  "key": "fn bound_cloned",
+  "status": "added",
+  "fingerprint": "2bb07965ef2db3f3",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change (added, private): `Bound::cloned` written out (std's three-arm `match`) for `Copy` types, because it has no contract in vstd. Used by the ranged value parsers. Same definition as std's. Compared directly with the original over about 21,000 combinations: `repro/review_checks/` (identical)."
+ },
+ {
+  "key": "fn bounds_contain_i64",
+  "status": "added",
+  "fingerprint": "a5d3cc7241cf93ab",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change (added, private): std's `RangeBounds::contains` written out for a pair of bounds, because it has no contract in vstd. Used only in the ranged value parsers' `range` assertions. Same definition as std's. Compared directly with the original over about 21,000 combinations: `repro/review_checks/` (identical)."
+ },
+ {
+  "key": "fn bounds_contain_u64",
+  "status": "added",
+  "fingerprint": "5a877de0dd1f1391",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change (added, private): std's `RangeBounds::contains` written out for a pair of bounds, because it has no contract in vstd. Used only in the ranged value parsers' `range` assertions. Same definition as std's. Compared directly with the original over about 21,000 combinations: `repro/review_checks/` (identical)."
+ },
+ {
+  "key": "fn get_user_help_flag",
+  "status": "changed",
+  "fingerprint": "972dc68f0b59d6a6",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: `opt.or_else(|| ..)` becomes a `match` with the same two cases, because the proof needs to know which one was taken. This is the definition of `or_else`. Checked by the differential test (error output: identical)."
+ },
+ {
+  "key": "impl :: core :: clone :: Clone for Deferred",
+  "status": "added",
+  "fingerprint": "9086058a2506547c",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change (added, crate-private): A derived impl (`Clone`/`Copy`) of the new private newtype. `Deferred` wraps the function pointer of `Command::defer`, whose type Verus rejects (see `struct Command`). It behaves like the pointer; the differential test compares commands with and without `defer`."
+ },
+ {
+  "key": "impl :: core :: clone :: Clone for Deferred :: fn clone",
+  "status": "added",
+  "fingerprint": "223ce22c29f141f4",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change (added, crate-private): A derived impl (`Clone`/`Copy`) of the new private newtype. `Deferred` wraps the function pointer of `Command::defer`, whose type Verus rejects (see `struct Command`). It behaves like the pointer; the differential test compares commands with and without `defer`."
+ },
+ {
+  "key": "impl :: core :: clone :: Clone for Inner",
+  "status": "removed",
+  "fingerprint": "979fe18cde664112",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the crate-private `Inner` of `Str`/`OsStr` (a `&'static` reference, without the `string` feature) has a handwritten `Clone` instead of the derived one, because Verus gives a derived `Clone` no exact contract. This entry is the derived impl that it replaces."
+ },
+ {
+  "key": "impl :: core :: clone :: Clone for Inner :: fn clone",
+  "status": "removed",
+  "fingerprint": "d452a14556a7d68b",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the crate-private `Inner` of `Str`/`OsStr` (a `&'static` reference, without the `string` feature) has a handwritten `Clone` instead of the derived one, because Verus gives a derived `Clone` no exact contract. This entry is the derived impl that it replaces."
+ },
+ {
+  "key": "impl :: core :: clone :: TrivialClone for Deferred",
+  "status": "added",
+  "fingerprint": "de05c8fa0feb6d0f",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change (added, crate-private): A derived impl (`Clone`/`Copy`) of the new private newtype. `Deferred` wraps the function pointer of `Command::defer`, whose type Verus rejects (see `struct Command`). It behaves like the pointer; the differential test compares commands with and without `defer`."
+ },
+ {
+  "key": "impl :: core :: marker :: Copy for Deferred",
+  "status": "added",
+  "fingerprint": "46c209fdff414366",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change (added, crate-private): A derived impl (`Clone`/`Copy`) of the new private newtype. `Deferred` wraps the function pointer of `Command::defer`, whose type Verus rejects (see `struct Command`). It behaves like the pointer; the differential test compares commands with and without `defer`."
+ },
+ {
+  "key": "impl Arg :: fn _build",
+  "status": "changed",
+  "fingerprint": "659f1b72621d8927",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Ghost-only leftover: an empty statement (`;`) that an erased proof block leaves at the start of the body. No executable code differs."
+ },
+ {
+  "key": "impl Arg :: fn aliases",
+  "status": "changed",
+  "fingerprint": "5206a150ac21e2ca",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the iterator chain is split into named steps and its closure gets a declared result type, because the proof has to name the iterators. The same adapters are applied in the same order to the same items. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Arg :: fn default_missing_values_os",
+  "status": "changed",
+  "fingerprint": "ad9e9a1e717a5f3e",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the iterator chain is split into named steps and its closure gets a declared result type, because the proof has to name the iterators. The same adapters are applied in the same order to the same items. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Arg :: fn default_value_if",
+  "status": "changed",
+  "fingerprint": "a5f36f2ab4f4b552",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Arg :: fn default_value_ifs",
+  "status": "changed",
+  "fingerprint": "b3d940890ef0aa91",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the `for` loop over a caller's iterator is written as `while let Some(x) = items.next()`. Verus's `for` needs an iterator that follows vstd's laws, which a caller's need not. This is what `for` expands to. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Arg :: fn default_values",
+  "status": "changed",
+  "fingerprint": "62f60fa676c3a593",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the iterator chain is split into named steps and its closure gets a declared result type, because the proof has to name the iterators. The same adapters are applied in the same order to the same items. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Arg :: fn default_values_ifs",
+  "status": "changed",
+  "fingerprint": "4a0c633a79395b60",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the `for` loop over a caller's iterator is written as `while let Some(x) = items.next()`. Verus's `for` needs an iterator that follows vstd's laws, which a caller's need not. This is what `for` expands to. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Arg :: fn get_aliases",
+  "status": "changed",
+  "fingerprint": "5ec73515304a4fea",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: `filter_map` (which has no contract in vstd) becomes `filter` with the same condition followed by `map` with the same mapping. Both halves of the old closure are free of side effects, so the same items come out in the same order. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Arg :: fn get_all_aliases",
+  "status": "changed",
+  "fingerprint": "8683152b1388657a",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the iterator chain is split into named steps and its closure gets a declared result type, because the proof has to name the iterators. The same adapters are applied in the same order to the same items. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Arg :: fn get_all_short_aliases",
+  "status": "changed",
+  "fingerprint": "05b292985804e660",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: `map(|(s, _)| s).copied()` becomes `map(|e| e.0)`, since `copied` has no contract in vstd; it copies the same `char`s in the same order. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Arg :: fn get_help_heading",
+  "status": "changed",
+  "fingerprint": "7e8e903b39cece32",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Arg :: fn get_value_hint",
+  "status": "changed",
+  "fingerprint": "3d6166e31dd19a13",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Arg :: fn get_visible_aliases",
+  "status": "changed",
+  "fingerprint": "b95fc138c1524d64",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: `filter_map` (which has no contract in vstd) becomes `filter` with the same condition followed by `map` with the same mapping. Both halves of the old closure are free of side effects, so the same items come out in the same order. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Arg :: fn get_visible_short_aliases",
+  "status": "changed",
+  "fingerprint": "6932153107294be3",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: `filter_map` (which has no contract in vstd) becomes `filter` with the same condition followed by `map` with the same mapping. Both halves of the old closure are free of side effects, so the same items come out in the same order. `copied()` (no contract either) becomes copying the `char` in the closure. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Arg :: fn is_takes_value_set",
+  "status": "changed",
+  "fingerprint": "bffddb627b6eb3b5",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Arg :: fn raw",
+  "status": "changed",
+  "fingerprint": "745b3588adf7bd2c",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Arg :: fn requires_all",
+  "status": "changed",
+  "fingerprint": "3f1d038412658a85",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the iterator chain is split into named steps and its closure gets a declared result type, because the proof has to name the iterators. The same adapters are applied in the same order to the same items. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Arg :: fn requires_ifs",
+  "status": "changed",
+  "fingerprint": "89255b1fd0af7672",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the iterator chain is split into named steps and its closure gets a declared result type, because the proof has to name the iterators. The same adapters are applied in the same order to the same items. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Arg :: fn value_names",
+  "status": "changed",
+  "fingerprint": "3e8fe014c13cbb54",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the iterator chain is split into named steps and its closure gets a declared result type, because the proof has to name the iterators. The same adapters are applied in the same order to the same items. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Arg :: fn visible_aliases",
+  "status": "changed",
+  "fingerprint": "032210c130fefd39",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the iterator chain is split into named steps and its closure gets a declared result type, because the proof has to name the iterators. The same adapters are applied in the same order to the same items. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl ArgAction :: fn default_value_parser",
+  "status": "changed",
+  "fingerprint": "2d012ab0f14d3b9f",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: `value_parser!(u8).into()` becomes `ValueParser::from(<u8 as ValueParserFactory>::value_parser())`. Verus does not support the macro's auto-ref dispatch; for `u8`, which implements `ValueParserFactory`, the macro resolves to exactly this call. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl ArgGroup :: fn args",
+  "status": "changed",
+  "fingerprint": "6ffe9e080e030c1d",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the `for` loop over a caller's iterator is written as `while let Some(x) = items.next()`. Verus's `for` needs an iterator that follows vstd's laws, which a caller's need not. This is what `for` expands to. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl ArgGroup :: fn conflicts_with_all",
+  "status": "changed",
+  "fingerprint": "a0fd9d4fd7732f69",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the `for` loop over a caller's iterator is written as `while let Some(x) = items.next()`. Verus's `for` needs an iterator that follows vstd's laws, which a caller's need not. This is what `for` expands to. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl ArgGroup :: fn requires_all",
+  "status": "changed",
+  "fingerprint": "c26646dc10ba4991",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the `for` loop over a caller's iterator is written as `while let Some(x) = items.next()`. Verus's `for` needs an iterator that follows vstd's laws, which a caller's need not. This is what `for` expands to. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl ArgMatcher :: fn check_explicit",
+  "status": "changed",
+  "fingerprint": "04276199ebd6e0c2",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl ArgMatcher :: fn contains",
+  "status": "changed",
+  "fingerprint": "0d4540f3f68fba75",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the result is named by a `let` before it is returned or used, because the proof block after the call has to refer to it. Same calls in the same order. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl ArgMatcher :: fn get",
+  "status": "changed",
+  "fingerprint": "3e8fe903ef37e19f",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the result is named by a `let` before it is returned or used, because the proof block after the call has to refer to it. Same calls in the same order. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl ArgMatcher :: fn get_mut",
+  "status": "changed",
+  "fingerprint": "e2fe8c03ac6fd370",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the result is named by a `let` before it is returned or used, because the proof block after the call has to refer to it. Same calls in the same order. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl ArgMatcher :: fn needs_more_vals",
+  "status": "changed",
+  "fingerprint": "a3c4664bf7786fe1",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl ArgMatcher :: fn new",
+  "status": "changed",
+  "fingerprint": "fd695abdbf9c2444",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change (debug builds only: the fields are `cfg(debug_assertions)`): `args.chain(groups).collect()` and `map(..).collect()` become loops that push the same clones in the same order, because `Chain` has no contract in vstd; the struct is bound to a name for the proof. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl ArgMatcher :: fn pending_arg_id",
+  "status": "changed",
+  "fingerprint": "9b371a4ed0d382e2",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl ArgMatcher :: fn remove",
+  "status": "changed",
+  "fingerprint": "babebd7b3257d443",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the result is named by a `let` before it is returned or used, because the proof block after the call has to refer to it. Same calls in the same order. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl ArgMatcher :: fn start_custom_group",
+  "status": "changed",
+  "fingerprint": "a23ab85318f11d0d",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the map entry is named by a `let` before it is returned or used, because the proof block after the call has to refer to it. Same calls in the same order. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl ArgMatches :: fn args_present",
+  "status": "changed",
+  "fingerprint": "1e97df229ef1d2c4",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. The iterator and the result are named for the proof. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl ArgMatches :: fn get_arg",
+  "status": "changed",
+  "fingerprint": "241df65453eca531",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. The result of the lookup is named for the proof. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl ArgMatches :: fn get_count",
+  "status": "changed",
+  "fingerprint": "07aeefb8ba1ad121",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl ArgMatches :: fn get_flag",
+  "status": "changed",
+  "fingerprint": "4c25eca7f6f3542e",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl ArgMatches :: fn get_subcommand",
+  "status": "changed",
+  "fingerprint": "97b0225b85a9b93c",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. `sc.name == name` (`String == str`) becomes `sc.name.as_str() == name` (`str == str`): the comparison of `String` with `str` compares the same bytes. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl ArgMatches :: fn is_valid_subcommand",
+  "status": "changed",
+  "fingerprint": "44a257e09d423f01",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl ArgMatches :: fn remove_subcommand",
+  "status": "changed",
+  "fingerprint": "0df93609a8e4044b",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl ArgMatches :: fn subcommand",
+  "status": "changed",
+  "fingerprint": "7e7f4b933ae748b2",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl ArgMatches :: fn subcommand_matches",
+  "status": "changed",
+  "fingerprint": "6b58959649e14246",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl ArgMatches :: fn subcommand_name",
+  "status": "changed",
+  "fingerprint": "156fe848e93d5432",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl ArgMatches :: fn try_clear_id",
+  "status": "changed",
+  "fingerprint": "6a39c111be82db07",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the result of the map operation is named by a `let` before it is returned or used, because the proof block after the call has to refer to it. Same calls in the same order. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl ArgMatches :: fn try_get_arg",
+  "status": "changed",
+  "fingerprint": "9da58a4457c9f9cc",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the result of the map operation is named by a `let` before it is returned or used, because the proof block after the call has to refer to it. Same calls in the same order. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl ArgMatches :: fn try_get_one",
+  "status": "changed",
+  "fingerprint": "f3c89af7e4fef057",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: `a.first()` is evaluated before the `match` instead of in its scrutinee, with a typed closure, and `opt.map(Some).expect(m)` becomes `Some(opt.expect(m))` (a tuple-variant constructor as a function value has no contract). Same value, and `expect` panics with the same message in the same case. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl ArgMatches :: fn try_remove_arg_t",
+  "status": "changed",
+  "fingerprint": "71af76bdf5934e74",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the result of the map operation is named by a `let` before it is returned or used, because the proof block after the call has to refer to it. Same calls in the same order. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl ArgMatches :: fn try_remove_one",
+  "status": "changed",
+  "fingerprint": "94aa406cb4fbac2f",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: `values.into_vals_flatten().map(unwrap_downcast_into).next()` becomes a `match` on the new `into_first()`, because `Flatten` has no contract in vstd. Only the first value is taken and downcast, as with the lazy iterator; the rest is dropped. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl ArgMatches :: fn verify_arg",
+  "status": "changed",
+  "fingerprint": "8c7952159aa11537",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl ChildGraph :: fn contains",
+  "status": "changed",
+  "fingerprint": "ebf511232c3b8e13",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. The iterator and the result are named for the proof. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl ChildGraph :: fn insert",
+  "status": "changed",
+  "fingerprint": "58c661bd282f328d",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: `position(..).unwrap_or_else(|| {..})` becomes a `match` with the same two cases, because the fallback closure captures `&mut self`, for which Verus has no contract. This is the definition of `unwrap_or_else`. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl ChildGraph :: fn with_capacity",
+  "status": "changed",
+  "fingerprint": "ec1f0538281c17c0",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the result is named by a `let` before it is returned or used, because the proof block after the call has to refer to it. Same calls in the same order. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl Clone for Inner",
+  "status": "added",
+  "fingerprint": "227962b68eaab333",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the crate-private `Inner` of `Str`/`OsStr` (a `&'static` reference, without the `string` feature) has a handwritten `Clone` instead of the derived one, because Verus gives a derived `Clone` no exact contract. It copies the reference, which is what the derived one does."
+ },
+ {
+  "key": "impl Clone for Inner :: fn clone",
+  "status": "added",
+  "fingerprint": "9c89dcc9df9d08ae",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the crate-private `Inner` of `Str`/`OsStr` (a `&'static` reference, without the `string` feature) has a handwritten `Clone` instead of the derived one, because Verus gives a derived `Clone` no exact contract. It copies the reference, which is what the derived one does."
+ },
+ {
+  "key": "impl Command :: fn _build_self",
+  "status": "changed",
+  "fingerprint": "2411746d2edbfac2",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: calls `(deferred.0)(..)` instead of `(deferred)(..)`, since the function pointer now sits in the newtype `Deferred` (see `struct Command`). The same function is called at the same point with the same argument. The differential test covers commands with `defer`."
+ },
+ {
+  "key": "impl Command :: fn aliases",
+  "status": "changed",
+  "fingerprint": "3058e9425f39e3f4",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the iterator chain is split into named steps and its closure gets a declared result type, because the proof has to name the iterators. The same adapters are applied in the same order to the same items. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Command :: fn aliases_to",
+  "status": "changed",
+  "fingerprint": "89b09083882bbce4",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. The iterator and the result are named for the proof. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl Command :: fn arg_internal",
+  "status": "changed",
+  "fingerprint": "907331b741cf30ad",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Command :: fn defer",
+  "status": "changed",
+  "fingerprint": "8bf6e15847c6dcbc",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: stores `Deferred(deferred)` instead of `deferred` (see `struct Command`). Same pointer, same public signature. The differential test covers commands with `defer`."
+ },
+ {
+  "key": "impl Command :: fn find",
+  "status": "changed",
+  "fingerprint": "cc143d386642c214",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. The iterator and the result are named for the proof. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl Command :: fn find_group",
+  "status": "changed",
+  "fingerprint": "757553a3a8a66c64",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. The iterator and the result are named for the proof. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl Command :: fn find_long_subcmd",
+  "status": "changed",
+  "fingerprint": "8d5bc3d7e8e2838e",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. The iterator and the result are named for the proof. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl Command :: fn find_short_subcmd",
+  "status": "changed",
+  "fingerprint": "e915a0af7f5b59c2",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. The iterator and the result are named for the proof. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl Command :: fn find_subcommand",
+  "status": "changed",
+  "fingerprint": "9739f9eff7400a17",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. The iterator and the result are named for the proof. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl Command :: fn find_subcommand_mut",
+  "status": "changed",
+  "fingerprint": "447f2da0fa752c35",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. The iterator and the result are named for the proof. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl Command :: fn get_all_aliases",
+  "status": "changed",
+  "fingerprint": "42f6fad49fc49d39",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the iterator chain is split into named steps and its closure gets a declared result type, because the proof has to name the iterators. The same adapters are applied in the same order to the same items. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Command :: fn get_all_long_flag_aliases",
+  "status": "changed",
+  "fingerprint": "d22a3c7b9eee1ff4",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the iterator chain is split into named steps and its closure gets a declared result type, because the proof has to name the iterators. The same adapters are applied in the same order to the same items. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Command :: fn get_all_short_flag_aliases",
+  "status": "changed",
+  "fingerprint": "87fb582ea18d90f1",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the iterator chain is split into named steps and its closure gets a declared result type, because the proof has to name the iterators. The same adapters are applied in the same order to the same items. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Command :: fn get_bin_name_fallback",
+  "status": "changed",
+  "fingerprint": "1bf67f6995acde25",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Command :: fn get_name_and_visible_aliases",
+  "status": "changed",
+  "fingerprint": "dcc4fb27e2ae9a17",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the iterator of the aliases is named by a `let` before it is returned or used, because the proof block after the call has to refer to it. Same calls in the same order. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Command :: fn get_positionals",
+  "status": "changed",
+  "fingerprint": "e9ab549b6769b183",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the iterator chain is split into named steps and its closure gets a declared result type, because the proof has to name the iterators. The same adapters are applied in the same order to the same items. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Command :: fn get_visible_aliases",
+  "status": "changed",
+  "fingerprint": "fde53ef9cb7c9da5",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the iterator chain is split into named steps and its closure gets a declared result type, because the proof has to name the iterators. The same adapters are applied in the same order to the same items. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Command :: fn groups",
+  "status": "changed",
+  "fingerprint": "110f92e89a7b26b2",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the `for` loop over a caller's iterator is written as `while let Some(x) = items.next()`. Verus's `for` needs an iterator that follows vstd's laws, which a caller's need not. This is what `for` expands to. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Command :: fn has_positionals",
+  "status": "changed",
+  "fingerprint": "7fa2a741ebc1db34",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the iterator and its first item is named by a `let` before it is returned or used, because the proof block after the call has to refer to it. Same calls in the same order. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl Command :: fn long_flag_aliases",
+  "status": "changed",
+  "fingerprint": "b853a0368719292e",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the `for` loop over a caller's iterator is written as `while let Some(x) = items.next()`. Verus's `for` needs an iterator that follows vstd's laws, which a caller's need not. This is what `for` expands to. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Command :: fn long_flag_aliases_to",
+  "status": "changed",
+  "fingerprint": "b67c22d00c94b7b4",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. The iterator and the result are named for the proof. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl Command :: fn mut_arg",
+  "status": "changed",
+  "fingerprint": "ecc58220d164206e",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. The panic message and the case in which it is raised are the same. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Command :: fn mut_group",
+  "status": "changed",
+  "fingerprint": "09bc8cd6b3a98396",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. The search is named before use, and `g.get_id() == id` (`&Id == &str`) becomes `*g.get_id() == id`, the same comparison one reference further in. The panic message and the case in which it is raised are the same. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Command :: fn mut_subcommand",
+  "status": "changed",
+  "fingerprint": "49f7ffc59dd129cd",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. The iterator is named for the proof. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Command :: fn short_flag_aliases_to",
+  "status": "changed",
+  "fingerprint": "ea1b17891839b6f2",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. The iterator and the result are named for the proof. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl Command :: fn unroll_args_in_group",
+  "status": "changed",
+  "fingerprint": "c8e3576219d5ab24",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the inline `self.groups.iter().find(|grp| grp.id == *g)` becomes a call to the existing `self.find_group(g)`, whose body is the same expression; this reuses its verified contract. The `expect` and its message are the same. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl Command :: fn visible_aliases",
+  "status": "changed",
+  "fingerprint": "dd28598fa3e2383c",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the iterator chain is split into named steps and its closure gets a declared result type, because the proof has to name the iterators. The same adapters are applied in the same order to the same items. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Command :: fn visible_long_flag_aliases",
+  "status": "changed",
+  "fingerprint": "93f5ad2d7b06f009",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the `for` loop over a caller's iterator is written as `while let Some(x) = items.next()`. Verus's `for` needs an iterator that follows vstd's laws, which a caller's need not. This is what `for` expands to. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Escape :: fn needs_escaping",
+  "status": "changed",
+  "fingerprint": "c546743003218973",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: `contains(char::is_whitespace)` becomes `chars().any(|c| c.is_whitespace())`, because a function used as a `Pattern` has no contract. std defines such a pattern as matching a character for which the function is true. It decides whether values are quoted in help and errors. Compared directly with the original: `repro/review_checks/` (identical)."
+ },
+ {
+  "key": "impl FlatMap :: fn extend_unchecked",
+  "status": "changed",
+  "fingerprint": "0be693389532caad",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the `for` loop over a caller's iterator is written as `while let Some(x) = items.next()`. Verus's `for` needs an iterator that follows vstd's laws, which a caller's need not. This is what `for` expands to. The `impl IntoIterator` parameter becomes a named type parameter so that the contract can name it (crate-private, same generic function). Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl FlatMap :: fn remove",
+  "status": "changed",
+  "fingerprint": "2c101ce86e7147c1",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. The tuple pattern moves from the parameter into the body. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl FlatMap :: fn remove_entry",
+  "status": "changed",
+  "fingerprint": "47abd1d83d8e7e34",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. The iterator and the search result are named for the proof. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl From for RangedI64ValueParser :: fn from",
+  "status": "changed",
+  "fingerprint": "18a7114789a3b23c",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: `Bound::cloned()` becomes the new `bound_cloned`, because it has no contract in vstd. It is std's three-arm `match`, for a `Copy` type. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl From for RangedU64ValueParser :: fn from",
+  "status": "changed",
+  "fingerprint": "18a7114789a3b23c",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: `Bound::cloned()` becomes the new `bound_cloned`, because it has no contract in vstd. It is std's three-arm `match`, for a `Copy` type. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl FromStr for ValueHint :: fn from_str",
+  "status": "changed",
+  "fingerprint": "219ebd8a867a198d",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the `match` on string literals becomes a chain of `==` comparisons with the same texts in the same order, and the same error otherwise, because Verus does not support string patterns. A string pattern is defined by `==`. Compared directly with the original: `repro/review_checks/` (identical)."
+ },
+ {
+  "key": "impl MKeyMap :: fn contains",
+  "status": "changed",
+  "fingerprint": "15f8df95daf60f75",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl MKeyMap :: fn get",
+  "status": "changed",
+  "fingerprint": "70dcb9f2dfab7f1f",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. The search is named for the proof, and `&k.key == key` becomes `k.key == *key`, the same comparison one reference further in. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl MKeyMap :: fn remove_by_name",
+  "status": "changed",
+  "fingerprint": "40bf2d6e5fe4b1e8",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: `position(..).map(|i| self.args.remove(i))` becomes a `match`, because the closure captures `&mut self.args`; `arg.id == name` reads the field through its getter `get_id()`. This is the definition of `Option::map`. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl MatchedArg :: fn check_explicit",
+  "status": "changed",
+  "fingerprint": "3504b6f8d0882e7d",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: `Flatten` has no contract in vstd, so the iterator over all groups becomes nested loops over the groups and their values: the same comparisons in the same order, stopping at the first match as `any` does. The first closure gets a declared result type. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl MatchedArg :: fn first",
+  "status": "changed",
+  "fingerprint": "4234fcedf27b7edb",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: `Flatten` has no contract in vstd, so the iterator over all groups becomes nested loops over the groups and their values: returns the first value of the first group that has one, as `flatten().next()` does. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl MatchedArg :: fn infer_type_id",
+  "status": "changed",
+  "fingerprint": "f6a94e4eec90c109",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: `Flatten` has no contract in vstd, so the iterator over all groups becomes nested loops over the groups and their values: the recorded type if there is one, else the first differing type, else `expected`, as the old `or_else(..find..).unwrap_or(expected)`. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl MatchedArg :: fn into_first",
+  "status": "added",
+  "fingerprint": "e38711eb7e6346ec",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change (added, crate-private): returns the first value of the first non-empty group, i.e. `into_vals_flatten().next()` without `Flatten`, which has no contract in vstd. Used only by `ArgMatches::try_remove_one`. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl MatchedArg :: fn new_arg",
+  "status": "changed",
+  "fingerprint": "da8321917e9fb327",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the new struct is named by a `let` before it is returned or used, because the proof block after the call has to refer to it. Same calls in the same order. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl MatchedArg :: fn new_external",
+  "status": "changed",
+  "fingerprint": "05e939f65bdd686f",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the new struct is named by a `let` before it is returned or used, because the proof block after the call has to refer to it. Same calls in the same order. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl MatchedArg :: fn new_group",
+  "status": "changed",
+  "fingerprint": "27e2e118260707f4",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the new struct is named by a `let` before it is returned or used, because the proof block after the call has to refer to it. Same calls in the same order. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl MatchedArg :: fn num_vals",
+  "status": "changed",
+  "fingerprint": "c60682415829852b",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: `map(len).sum()` becomes a loop that adds the lengths, because `Sum` has no contract in vstd. Same additions in the same order, with the same overflow behaviour (panic in debug, wrap in release). Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl MatchedArg :: fn num_vals_last_group",
+  "status": "changed",
+  "fingerprint": "b5011c061a9b8918",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl PossibleValue :: fn aliases",
+  "status": "changed",
+  "fingerprint": "2e7660682a56127e",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the iterator chain is split into named steps and its closure gets a declared result type, because the proof has to name the iterators. The same adapters are applied in the same order to the same items. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl PossibleValue :: fn matches",
+  "status": "changed",
+  "fingerprint": "dd7e2c9ffe0d8db2",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: `get_name_and_aliases().any(..)` (a `Chain`, which has no contract in vstd) becomes a test of the name followed by a loop over the aliases, with the same comparison (`ignore_case` is tested inside it). Same order, stops at the first match. Compared directly with the original: `repro/review_checks/` (identical)."
+ },
+ {
+  "key": "impl RangedI64ValueParser :: fn range",
+  "status": "changed",
+  "fingerprint": "53a94667e2d0447f",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: `Bound::cloned()` becomes the new `bound_cloned`, because it has no contract in vstd. `self.bounds.contains(..)` becomes `bounds_contain_i64(..)`, std's `RangeBounds::contains` written out for a pair of bounds (also without a contract). The assertions, their conditions and messages are the same. Same definition as std's. Compared directly with the original over about 21,000 combinations: `repro/review_checks/` (identical)."
+ },
+ {
+  "key": "impl RangedU64ValueParser :: fn range",
+  "status": "changed",
+  "fingerprint": "c8b7b9d5947516a5",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: `Bound::cloned()` becomes the new `bound_cloned`, because it has no contract in vstd. `self.bounds.contains(..)` becomes `bounds_contain_u64(..)`, std's `RangeBounds::contains` written out for a pair of bounds (also without a contract). The assertions, their conditions and messages are the same. Same definition as std's. Compared directly with the original over about 21,000 combinations: `repro/review_checks/` (identical)."
+ },
+ {
+  "key": "impl StyledStr :: fn trim_start_lines",
+  "status": "changed",
+  "fingerprint": "ee68aad8915af08f",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the result of `find` is named by a `let` before it is returned or used, because the proof block after the call has to refer to it. Same calls in the same order. Compared directly with the original through `help_template`: `repro/review_checks/` (identical)."
+ },
+ {
+  "key": "impl TypedValueParser for PathBufValueParser :: fn parse",
+  "status": "changed",
+  "fingerprint": "56ef184f79dc2ccf",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: `arg.map(ToString::to_string)` becomes a closure that calls `a.to_string()`, and both closures get types, because a trait method used as a function value has no contract. Only the error for an empty path uses it. Compared directly with the original: `repro/review_checks/` (identical)."
+ },
+ {
+  "key": "impl ValueParser :: fn type_id",
+  "status": "changed",
+  "fingerprint": "948b0b7ab45ae323",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the call through `&dyn AnyValueParser` becomes a `match` whose arms return `AnyValueId::of::<T>()` for the built-in parsers, which is what their `type_id` (`AnyValueId::of::<Self::Value>()`) returns, and the call itself for a custom parser. A trait object's method has no contract. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl fmt :: Debug for Deferred",
+  "status": "added",
+  "fingerprint": "52429488458401e0",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change (added, crate-private): Its handwritten `Debug` forwards to the pointer's with the same formatter, so `Command`'s `Debug` output is the same. `Deferred` wraps the function pointer of `Command::defer`, whose type Verus rejects (see `struct Command`). It behaves like the pointer; the differential test compares commands with and without `defer`."
+ },
+ {
+  "key": "impl fmt :: Debug for Deferred :: fn fmt",
+  "status": "added",
+  "fingerprint": "a8720f8d252685c4",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change (added, crate-private): Its handwritten `Debug` forwards to the pointer's with the same formatter, so `Command`'s `Debug` output is the same. `Deferred` wraps the function pointer of `Command::defer`, whose type Verus rejects (see `struct Command`). It behaves like the pointer; the differential test compares commands with and without `defer`."
+ },
+ {
+  "key": "struct Command",
+  "status": "changed",
+  "fingerprint": "a1475fad27a29287",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change (type): the private field `deferred` holds `Option<Deferred>`, a newtype around the same `fn(Command) -> Command`, because Verus rejects function-pointer types and could not verify any method of `Command` otherwise. Size, niche, auto traits and `Debug` output are the same (`check_auto_traits` test; `Debug` compared in the differential test)."
+ },
+ {
+  "key": "struct Deferred",
+  "status": "added",
+  "fingerprint": "b02573e4630feae5",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change (added, crate-private): The new private newtype. `Deferred` wraps the function pointer of `Command::defer`, whose type Verus rejects (see `struct Command`). It behaves like the pointer; the differential test compares commands with and without `defer`."
+ },
+ {
+  "key": "imports",
+  "status": "changed",
+  "fingerprint": "5c7cddef1d6cbe2d",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Import change: `use vstd::prelude::*;` in the crate root and the verified modules brings the attribute macros into scope; they erase all ghost code. No name it adds is one the crate uses, and the crate builds without warnings; no executable code changes."
+ },
+ {
+  "key": "impl Command :: fn _build_self",
+  "status": "changed",
+  "fingerprint": "7e387f7447317674",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: calls `(deferred.0)(..)` instead of `(deferred)(..)`, since the function pointer now sits in the newtype `Deferred` (see `struct Command`). The same function is called at the same point with the same argument. The differential test covers commands with `defer`."
+ },
+ {
+  "key": "impl Command :: fn get_max_term_width",
+  "status": "changed",
+  "fingerprint": "7d3e46926155d9c1",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Command :: fn get_term_width",
+  "status": "changed",
+  "fingerprint": "5ea0ac17ffe1ee60",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Command :: fn get_usage_name_fallback",
+  "status": "changed",
+  "fingerprint": "55626f19074f6c9b",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. Checked by the crate's tests and the differential test (command building, getters, Debug, parsing, rendering: identical)."
+ },
+ {
+  "key": "impl Command :: fn has_visible_subcommands",
+  "status": "changed",
+  "fingerprint": "8892f57bdacc55c9",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: closures get parameter and result types (and a block body). Verus needs a declared result to attach the closure's contract, which is erased in a normal build. The types are the inferred ones and the body is the same expression. The iterator and the result are named for the proof. Checked by the crate's tests and the differential test (160,000 parsed argument vectors: identical)."
+ },
+ {
+  "key": "impl Error :: fn insert",
+  "status": "changed",
+  "fingerprint": "a6527f367d0a64c1",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the result is named by a `let` before it is returned or used, because the proof block after the call has to refer to it. Same calls in the same order. Checked by the crate's tests and the differential test (error output: identical)."
+ },
+ {
+  "key": "impl Error :: fn remove",
+  "status": "changed",
+  "fingerprint": "c59d1ecdc14e6fd7",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the result is named by a `let` before it is returned or used, because the proof block after the call has to refer to it. Same calls in the same order. Checked by the crate's tests and the differential test (error output: identical)."
+ },
+ {
+  "key": "struct Command",
+  "status": "changed",
+  "fingerprint": "1e6d99551d9fa3a3",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change (type): the private field `deferred` holds `Option<Deferred>`, a newtype around the same `fn(Command) -> Command`, because Verus rejects function-pointer types and could not verify any method of `Command` otherwise. Size, niche, auto traits and `Debug` output are the same (`check_auto_traits` test; `Debug` compared in the differential test)."
+ },
+ {
+  "key": "file Cargo.toml",
+  "status": "changed",
+  "fingerprint": "e5744807827e32b6",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Cargo change: the `vstd` dependency (for the macros) and `[package.metadata.verus] verify = true` (read only by `cargo verus`). Features and all other dependencies are the same."
+ },
+ {
+  "key": "trust src/builder/app_settings.rs: #[cfg(verus_keep_ghost)] impl vstd::std_specs::ops::BitOrSpecImpl for AppFlags {",
+  "status": "trust marker",
+  "fingerprint": "28d9c3b63faad4bd",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a specification-only impl that says what the trait impl returns; it exists only under Verus, and Verus checks the impl's body against it."
+ },
+ {
+  "key": "trust src/builder/arg.rs: #[cfg(verus_keep_ghost)] use vstd::std_specs::iter::IteratorSpec;",
+  "status": "trust marker",
+  "fingerprint": "749807dcc747a1ad",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "trust src/builder/arg.rs: #[cfg(verus_keep_ghost)] pub ghost struct ArgView {",
+  "status": "trust marker",
+  "fingerprint": "506a8c9220036230",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a ghost type (the model that the contracts describe); it exists only under Verus."
+ },
+ {
+  "key": "trust src/builder/arg.rs: #[cfg(verus_keep_ghost)] pub ghost struct ArgHidden {",
+  "status": "trust marker",
+  "fingerprint": "9bc515e20d674c2f",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a ghost type (the model that the contracts describe); it exists only under Verus."
+ },
+ {
+  "key": "trust src/builder/arg.rs: #[cfg(verus_keep_ghost)] // `verus!` would keep an empty impl of a ghost-only type impl ArgHidden {",
+  "status": "trust marker",
+  "fingerprint": "8b07ef626b638c58",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: specification functions or lemmas (proved by Verus) that exist only under Verus."
+ },
+ {
+  "key": "trust src/builder/arg.rs: #[cfg(verus_keep_ghost)] // `verus!` would keep an empty impl of a ghost-only type impl ArgView {",
+  "status": "trust marker",
+  "fingerprint": "e91fc539495cbd10",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: specification functions or lemmas (proved by Verus) that exist only under Verus."
+ },
+ {
+  "key": "trust src/builder/arg.rs: #[cfg_attr(verus_keep_ghost, verifier::exec_allows_no_decreases_clause)] requires",
+  "status": "trust marker",
+  "fingerprint": "5f87ca1073d9810c",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Verification marker: termination is not proved here (`short_aliases`, `visible_short_aliases`, `default_value_ifs` and `default_values_ifs`). The loops end when a caller's iterator does, which may be never, as upstream. Everything else about these functions is proved."
+ },
+ {
+  "key": "trust src/builder/arg.rs: #[cfg_attr(verus_keep_ghost, verus_spec(it => invariant",
+  "status": "trust marker",
+  "fingerprint": "88892b30482de5b6",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a loop invariant, which Verus checks. The attribute exists only under Verus."
+ },
+ {
+  "key": "trust src/builder/arg.rs: #[cfg_attr(verus_keep_ghost, verifier::exec_allows_no_decreases_clause)] ensures",
+  "status": "trust marker",
+  "fingerprint": "139270675a55207a",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Verification marker: termination is not proved here (`short_aliases`, `visible_short_aliases`, `default_value_ifs` and `default_values_ifs`). The loops end when a caller's iterator does, which may be never, as upstream. Everything else about these functions is proved."
+ },
+ {
+  "key": "trust src/builder/arg.rs: #[cfg_attr(verus_keep_ghost, verus_spec( invariant",
+  "status": "trust marker",
+  "fingerprint": "287429bd33df03ff",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a loop invariant, which Verus checks. The attribute exists only under Verus."
+ },
+ {
+  "key": "trust src/builder/arg.rs: #[cfg(verus_keep_ghost)] mod spec_impls {",
+  "status": "trust marker",
+  "fingerprint": "2c3f84f73bb68cd9",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a module that exists only under Verus and says what this file's trait impls (`From`, `PartialEq`, ...) return. Verus checks the impls' bodies against it."
+ },
+ {
+  "key": "trust src/builder/arg_group.rs: #[cfg(verus_keep_ghost)] pub ghost struct ArgGroupView {",
+  "status": "trust marker",
+  "fingerprint": "4e307169bdb4a76f",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a ghost type (the model that the contracts describe); it exists only under Verus."
+ },
+ {
+  "key": "trust src/builder/arg_group.rs: #[cfg_attr(verus_keep_ghost, verifier::exec_allows_no_decreases_clause)] ensures",
+  "status": "trust marker",
+  "fingerprint": "bbabeb1aacd3d1af",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Verification marker: termination is not proved here (`args`, `requires_all`, `conflicts_with_all`). The loops end when a caller's iterator does, which may be never, as upstream. Everything else about these functions is proved."
+ },
+ {
+  "key": "trust src/builder/arg_group.rs: #[cfg_attr(verus_keep_ghost, verus_spec( invariant",
+  "status": "trust marker",
+  "fingerprint": "c1fec47191293ee1",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a loop invariant, which Verus checks. The attribute exists only under Verus."
+ },
+ {
+  "key": "trust src/builder/arg_group.rs: #[cfg(verus_keep_ghost)] mod spec_impls {",
+  "status": "trust marker",
+  "fingerprint": "fb4b96d3188e33a7",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a module that exists only under Verus and says what this file's trait impls (`From`, `PartialEq`, ...) return. Verus checks the impls' bodies against it."
+ },
+ {
+  "key": "trust src/builder/arg_predicate.rs: #[cfg(verus_keep_ghost)] mod spec_impls {",
+  "status": "trust marker",
+  "fingerprint": "890e0dd6135a28c2",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a module that exists only under Verus and says what this file's trait impls (`From`, `PartialEq`, ...) return. Verus checks the impls' bodies against it."
+ },
+ {
+  "key": "trust src/builder/arg_settings.rs: #[cfg(verus_keep_ghost)] impl vstd::std_specs::ops::BitOrSpecImpl for ArgFlags {",
+  "status": "trust marker",
+  "fingerprint": "2e536a43d8b3e602",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a specification-only impl that says what the trait impl returns; it exists only under Verus, and Verus checks the impl's body against it."
+ },
+ {
+  "key": "trust src/builder/command.rs: #[cfg(verus_keep_ghost)] use vstd::std_specs::iter::IteratorSpec;",
+  "status": "trust marker",
+  "fingerprint": "f6b07a74832d5495",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "trust src/builder/command.rs: #[cfg(verus_keep_ghost)] pub ghost struct CommandSettings {",
+  "status": "trust marker",
+  "fingerprint": "f7a391a251b6906d",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a ghost type (the model that the contracts describe); it exists only under Verus."
+ },
+ {
+  "key": "trust src/builder/command.rs: #[cfg(verus_keep_ghost)] pub ghost struct CommandView {",
+  "status": "trust marker",
+  "fingerprint": "90c971d6a95e9512",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a ghost type (the model that the contracts describe); it exists only under Verus."
+ },
+ {
+  "key": "trust src/builder/command.rs: #[cfg(verus_keep_ghost)] pub ghost struct CommandHidden {",
+  "status": "trust marker",
+  "fingerprint": "5107ac2de4022d93",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a ghost type (the model that the contracts describe); it exists only under Verus."
+ },
+ {
+  "key": "trust src/builder/command.rs: #[cfg(verus_keep_ghost)] // `verus!` would keep an empty impl of a ghost-only type impl CommandHidden {",
+  "status": "trust marker",
+  "fingerprint": "e5fc24f8e9b4d34b",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: specification functions or lemmas (proved by Verus) that exist only under Verus."
+ },
+ {
+  "key": "trust src/builder/command.rs: #[cfg(verus_keep_ghost)] // `verus!` would keep an empty impl of a ghost-only type impl CommandSettings {",
+  "status": "trust marker",
+  "fingerprint": "232377debc1a28ab",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: specification functions or lemmas (proved by Verus) that exist only under Verus."
+ },
+ {
+  "key": "trust src/builder/command.rs: #[cfg_attr(verus_keep_ghost, verifier::exec_allows_no_decreases_clause)] ensures",
+  "status": "trust marker",
+  "fingerprint": "00140b70c8999a56",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Verification marker: termination is not proved here (`groups`, the flag-alias setters and `unroll_args_in_group`). The loops end when a caller's iterator does, which may be never, as upstream; `unroll_args_in_group` does not end on a cycle of groups in a release build (ISSUES.md, Observation). Everything else about these functions is proved."
+ },
+ {
+  "key": "trust src/builder/command.rs: #[cfg_attr(verus_keep_ghost, verus_spec( invariant",
+  "status": "trust marker",
+  "fingerprint": "bff6716e9e5617b1",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a loop invariant, which Verus checks. The attribute exists only under Verus."
+ },
+ {
+  "key": "trust src/builder/command.rs: #[cfg_attr(verus_keep_ghost, verifier::exec_allows_no_decreases_clause)] requires",
+  "status": "trust marker",
+  "fingerprint": "408774470637b141",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Verification marker: termination is not proved here (`groups`, the flag-alias setters and `unroll_args_in_group`). The loops end when a caller's iterator does, which may be never, as upstream; `unroll_args_in_group` does not end on a cycle of groups in a release build (ISSUES.md, Observation). Everything else about these functions is proved."
+ },
+ {
+  "key": "trust src/builder/command.rs: #[cfg_attr(verus_keep_ghost, verus_spec(it => invariant",
+  "status": "trust marker",
+  "fingerprint": "d12570c12c935202",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a loop invariant, which Verus checks. The attribute exists only under Verus."
+ },
+ {
+  "key": "trust src/builder/command.rs: #[cfg(verus_keep_ghost)] impl<'a> vstd::std_specs::core::IndexSpecImpl<&'a Id> for Command {",
+  "status": "trust marker",
+  "fingerprint": "cfbe4ac0c4171590",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a specification-only impl that says what the trait impl returns; it exists only under Verus, and Verus checks the impl's body against it."
+ },
+ {
+  "key": "trust src/builder/command.rs: #[cfg(verus_keep_ghost)] mod spec_impls {",
+  "status": "trust marker",
+  "fingerprint": "d3498ebdc1788db8",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a module that exists only under Verus and says what this file's trait impls (`From`, `PartialEq`, ...) return. Verus checks the impls' bodies against it."
+ },
+ {
+  "key": "trust src/builder/ext.rs: #[cfg(verus_keep_ghost)] use crate::trusted::spec_ext_get;",
+  "status": "trust marker",
+  "fingerprint": "9743a0b49071a3d9",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "trust src/builder/ext.rs: #[verus_verify(external_body)] ensures",
+  "status": "trust marker",
+  "fingerprint": "0e039e656d9cf2da",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker (`external_body` on `Extensions::get`, `set`, `remove`): assumes that the map holds at most one value per type, that `set` stores and `get`/`remove` find the value of the type asked for, and that other types are untouched (`remove` may give a clone of a shared value). The bodies are upstream's; they go through `TypeId` and `Arc<dyn Any>`, which Verus does not support."
+ },
+ {
+  "key": "trust src/builder/mod.rs: #[cfg(verus_keep_ghost)] pub(crate) use app_settings::{AppFlags, AppSettings};",
+  "status": "trust marker",
+  "fingerprint": "fca7118c85e9dbaf",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "trust src/builder/mod.rs: #[cfg(verus_keep_ghost)] pub(crate) use command::Deferred;",
+  "status": "trust marker",
+  "fingerprint": "8b97b90778135684",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "trust src/builder/mod.rs: #[cfg(verus_keep_ghost)] pub(crate) use ext::Extensions;",
+  "status": "trust marker",
+  "fingerprint": "679c7d466e2e7752",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "trust src/builder/mod.rs: #[cfg(verus_keep_ghost)] // named by `trusted.rs` pub(crate) use ext::Extension;",
+  "status": "trust marker",
+  "fingerprint": "5bd988f58f2fef90",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "trust src/builder/os_str.rs: #[cfg(verus_keep_ghost)] mod spec_impls {",
+  "status": "trust marker",
+  "fingerprint": "4724dd667464f3a9",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a module that exists only under Verus and says what this file's trait impls (`From`, `PartialEq`, ...) return. Verus checks the impls' bodies against it."
+ },
+ {
+  "key": "trust src/builder/possible_value.rs: #[cfg(verus_keep_ghost)] use vstd::std_specs::iter::IteratorSpec;",
+  "status": "trust marker",
+  "fingerprint": "52453767beabcc67",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "trust src/builder/possible_value.rs: #[cfg_attr(verus_keep_ghost, verus_spec(it => invariant",
+  "status": "trust marker",
+  "fingerprint": "be9c0a95631f147e",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a loop invariant, which Verus checks. The attribute exists only under Verus."
+ },
+ {
+  "key": "trust src/builder/possible_value.rs: #[cfg(verus_keep_ghost)] mod spec_impls {",
+  "status": "trust marker",
+  "fingerprint": "5472a0b35f56a093",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a module that exists only under Verus and says what this file's trait impls (`From`, `PartialEq`, ...) return. Verus checks the impls' bodies against it."
+ },
+ {
+  "key": "trust src/builder/range.rs: #[cfg(verus_keep_ghost)] mod spec_impls {",
+  "status": "trust marker",
+  "fingerprint": "a564c58567e1313d",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a module that exists only under Verus and says what this file's trait impls (`From`, `PartialEq`, ...) return. Verus checks the impls' bodies against it."
+ },
+ {
+  "key": "trust src/builder/resettable.rs: #[cfg(verus_keep_ghost)] mod spec_impls {",
+  "status": "trust marker",
+  "fingerprint": "c258905db59b9b80",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a module that exists only under Verus and says what this file's trait impls (`From`, `PartialEq`, ...) return. Verus checks the impls' bodies against it."
+ },
+ {
+  "key": "trust src/builder/str.rs: #[cfg(verus_keep_ghost)] mod spec_impls {",
+  "status": "trust marker",
+  "fingerprint": "e1bd7685a93ba3f4",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a module that exists only under Verus and says what this file's trait impls (`From`, `PartialEq`, ...) return. Verus checks the impls' bodies against it."
+ },
+ {
+  "key": "trust src/builder/styled_str.rs: #[cfg_attr(verus_keep_ghost, verus_spec(ensures DEFAULT@ == Seq::<char>::empty()))] static DEFAULT: StyledStr = StyledStr::new();",
+  "status": "trust marker",
+  "fingerprint": "cbfd52135e4d8231",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: the contract of a `static`, which Verus checks against its initializer. The attribute exists only under Verus."
+ },
+ {
+  "key": "trust src/builder/styled_str.rs: #[cfg(verus_keep_ghost)] impl vstd::std_specs::convert::FromSpecImpl<String> for StyledStr {",
+  "status": "trust marker",
+  "fingerprint": "10fd8aa7fcd221f6",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a specification-only impl that says what the trait impl returns; it exists only under Verus, and Verus checks the impl's body against it."
+ },
+ {
+  "key": "trust src/builder/styled_str.rs: #[cfg(verus_keep_ghost)] mod spec_impls {",
+  "status": "trust marker",
+  "fingerprint": "3dbaafb462763cb9",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a module that exists only under Verus and says what this file's trait impls (`From`, `PartialEq`, ...) return. Verus checks the impls' bodies against it."
+ },
+ {
+  "key": "trust src/builder/styling.rs: #[cfg(verus_keep_ghost)] pub ghost struct StylesView {",
+  "status": "trust marker",
+  "fingerprint": "daaea052aa5de20b",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a ghost type (the model that the contracts describe); it exists only under Verus."
+ },
+ {
+  "key": "trust src/builder/styling.rs: #[cfg(verus_keep_ghost)] mod spec_impls {",
+  "status": "trust marker",
+  "fingerprint": "9d80824c02f5749c",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a module that exists only under Verus and says what this file's trait impls (`From`, `PartialEq`, ...) return. Verus checks the impls' bodies against it."
+ },
+ {
+  "key": "trust src/builder/value_hint.rs: #[cfg(verus_keep_ghost)] use crate::trusted::spec_to_ascii_lowercase;",
+  "status": "trust marker",
+  "fingerprint": "5b1f8b0c200d4802",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "trust src/builder/value_parser.rs: #[cfg(verus_keep_ghost)] use vstd::std_specs::range::RangeBoundsSpec;",
+  "status": "trust marker",
+  "fingerprint": "18a8a1a6f5c51b4c",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "trust src/builder/value_parser.rs: #[cfg(verus_keep_ghost)] pub ghost enum ValueParserKind {",
+  "status": "trust marker",
+  "fingerprint": "78b4a7865f32946f",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a ghost type (the model that the contracts describe); it exists only under Verus."
+ },
+ {
+  "key": "trust src/builder/value_parser.rs: #[cfg(verus_keep_ghost)] trait ExAnyValueParser: Send + Sync + 'static {",
+  "status": "trust marker",
+  "fingerprint": "0dbeb0ea7a8c9632",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: declares the crate's own parser trait with its methods' types, without promises, because users implement it or its methods are called through a trait object."
+ },
+ {
+  "key": "trust src/builder/value_parser.rs: #[cfg(verus_keep_ghost)] pub trait ExTypedValueParser: Clone + Send + Sync + 'static {",
+  "status": "trust marker",
+  "fingerprint": "8e660311de95d611",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: declares the crate's own parser trait with its methods' types, without promises, because users implement it or its methods are called through a trait object."
+ },
+ {
+  "key": "trust src/builder/value_parser.rs: #[cfg(verus_keep_ghost)] verus! {",
+  "status": "trust marker",
+  "fingerprint": "68d2b611a33d222c",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a block of ghost code that exists only under Verus; what it proves is checked."
+ },
+ {
+  "key": "trust src/error/context.rs: #[cfg(verus_keep_ghost)] mod spec_impls {",
+  "status": "trust marker",
+  "fingerprint": "2269a5d9ceecd1b9",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a module that exists only under Verus and says what this file's trait impls (`From`, `PartialEq`, ...) return. Verus checks the impls' bodies against it."
+ },
+ {
+  "key": "trust src/error/format.rs: #[cfg_attr(verus_keep_ghost, verus_spec(invariant old(styled)@.is_prefix_of(styled@)))] for v in values {",
+  "status": "trust marker",
+  "fingerprint": "ab79aa1233ae39e6",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a loop invariant, which Verus checks. The attribute exists only under Verus."
+ },
+ {
+  "key": "trust src/error/format.rs: #[cfg_attr(verus_keep_ghost, verus_spec(invariant old(styled)@.is_prefix_of(styled@)))] for v in invalid_arg {",
+  "status": "trust marker",
+  "fingerprint": "bfb6cff782698505",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a loop invariant, which Verus checks. The attribute exists only under Verus."
+ },
+ {
+  "key": "trust src/error/format.rs: #[cfg_attr(verus_keep_ghost, verus_spec(invariant old(styled)@.is_prefix_of(styled@)))] for (idx, val) in possible_values.iter().enumerate() {",
+  "status": "trust marker",
+  "fingerprint": "55f4f586ee2cf4fc",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a loop invariant, which Verus checks. The attribute exists only under Verus."
+ },
+ {
+  "key": "trust src/error/format.rs: #[cfg_attr(verus_keep_ghost, verus_spec(invariant old(styled)@.is_prefix_of(styled@)))] for (i, possible) in possibles.iter().enumerate() {",
+  "status": "trust marker",
+  "fingerprint": "c812fcaf028be3c9",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a loop invariant, which Verus checks. The attribute exists only under Verus."
+ },
+ {
+  "key": "trust src/error/mod.rs: #[cfg(verus_keep_ghost)] use crate::util::flat_map::{spec_borrows_eq_to, spec_eq_to, spec_is_first, spec_none_is};",
+  "status": "trust marker",
+  "fingerprint": "08cadd70ff8f5135",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "trust src/error/mod.rs: #[cfg(verus_keep_ghost)] impl vstd::std_specs::convert::FromSpecImpl<String> for Message {",
+  "status": "trust marker",
+  "fingerprint": "febd9d71cbdb614b",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a specification-only impl that says what the trait impl returns; it exists only under Verus, and Verus checks the impl's body against it."
+ },
+ {
+  "key": "trust src/error/mod.rs: #[cfg(verus_keep_ghost)] impl vstd::std_specs::convert::FromSpecImpl<StyledStr> for Message {",
+  "status": "trust marker",
+  "fingerprint": "4e753f83020d5e93",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a specification-only impl that says what the trait impl returns; it exists only under Verus, and Verus checks the impl's body against it."
+ },
+ {
+  "key": "trust src/error/mod.rs: #[cfg(verus_keep_ghost)] mod spec_impls {",
+  "status": "trust marker",
+  "fingerprint": "e6a00502c7999b7e",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a module that exists only under Verus and says what this file's trait impls (`From`, `PartialEq`, ...) return. Verus checks the impls' bodies against it."
+ },
+ {
+  "key": "trust src/lib.rs: #![cfg_attr(verus_keep_ghost, feature(sized_hierarchy, proc_macro_hygiene, pattern))]",
+  "status": "trust marker",
+  "fingerprint": "515a6d170b0db3b4",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: unstable features switched on only under Verus, for contracts that name std's unstable traits and for attributes on loops."
+ },
+ {
+  "key": "trust src/lib.rs: #![cfg_attr(not(verus_keep_ghost), forbid(unsafe_code))]",
+  "status": "trust marker",
+  "fingerprint": "7c4746d826823830",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: upstream's `forbid(unsafe_code)`, kept for every normal build."
+ },
+ {
+  "key": "trust src/lib.rs: #![cfg_attr(verus_keep_ghost, deny(unsafe_code))]",
+  "status": "trust marker",
+  "fingerprint": "3e5ee93d8a1e56f8",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: under Verus only, `forbid(unsafe_code)` becomes `deny`, so that `mod trusted` can allow it: `assume_specification` expands to an `unsafe fn`. No unsafe code is added to a normal build."
+ },
+ {
+  "key": "trust src/lib.rs: #[cfg(verus_keep_ghost)] mod iter_lemmas;",
+  "status": "trust marker",
+  "fingerprint": "ef69c69fc538cfbe",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a module of lemmas about iterators, all proved; it exists only under Verus."
+ },
+ {
+  "key": "trust src/lib.rs: #[cfg_attr(verus_keep_ghost, allow(unsafe_code))] mod trusted;",
+  "status": "trust marker",
+  "fingerprint": "e72d12e3865fafc6",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: declares the module with the assumptions (each has its own entry); it is empty in a normal build. `allow(unsafe_code)` applies only under Verus, where `assume_specification` expands to an `unsafe fn`."
+ },
+ {
+  "key": "trust src/mkeymap.rs: #[cfg(verus_keep_ghost)] use vstd::std_specs::iter::IteratorSpec;",
+  "status": "trust marker",
+  "fingerprint": "62178cbd7a5ba930",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "trust src/mkeymap.rs: #[cfg(verus_keep_ghost)] // `verus!` would keep an empty impl impl Key {",
+  "status": "trust marker",
+  "fingerprint": "b19c91abaf3a83e4",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: specification functions or lemmas (proved by Verus) that exist only under Verus."
+ },
+ {
+  "key": "trust src/mkeymap.rs: #[cfg_attr(verus_keep_ghost, verus_spec(it => invariant",
+  "status": "trust marker",
+  "fingerprint": "c79cec260341134e",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a loop invariant, which Verus checks. The attribute exists only under Verus."
+ },
+ {
+  "key": "trust src/mkeymap.rs: #[cfg(verus_keep_ghost)] impl<'a> vstd::std_specs::core::IndexSpecImpl<&'a KeyType> for MKeyMap {",
+  "status": "trust marker",
+  "fingerprint": "ee5668002d7c1079",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a specification-only impl that says what the trait impl returns; it exists only under Verus, and Verus checks the impl's body against it."
+ },
+ {
+  "key": "trust src/mkeymap.rs: #[cfg(verus_keep_ghost)] impl vstd::std_specs::cmp::PartialEqSpecImpl<usize> for KeyType {",
+  "status": "trust marker",
+  "fingerprint": "3b32664095e45f58",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a specification-only impl that says what the trait impl returns; it exists only under Verus, and Verus checks the impl's body against it."
+ },
+ {
+  "key": "trust src/mkeymap.rs: #[cfg(verus_keep_ghost)] impl vstd::std_specs::cmp::PartialEqSpecImpl<char> for KeyType {",
+  "status": "trust marker",
+  "fingerprint": "c7421003cd6c3b15",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a specification-only impl that says what the trait impl returns; it exists only under Verus, and Verus checks the impl's body against it."
+ },
+ {
+  "key": "trust src/mkeymap.rs: #[cfg(verus_keep_ghost)] impl<'a> vstd::std_specs::cmp::PartialEqSpecImpl<&'a str> for KeyType {",
+  "status": "trust marker",
+  "fingerprint": "6623d78d96d955b8",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a specification-only impl that says what the trait impl returns; it exists only under Verus, and Verus checks the impl's body against it."
+ },
+ {
+  "key": "trust src/mkeymap.rs: #[cfg(verus_keep_ghost)] impl vstd::std_specs::cmp::PartialEqSpecImpl<str> for KeyType {",
+  "status": "trust marker",
+  "fingerprint": "8f3506b0d36016a4",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a specification-only impl that says what the trait impl returns; it exists only under Verus, and Verus checks the impl's body against it."
+ },
+ {
+  "key": "trust src/mkeymap.rs: #[cfg(verus_keep_ghost)] impl vstd::std_specs::cmp::PartialEqSpecImpl<OsStr> for KeyType {",
+  "status": "trust marker",
+  "fingerprint": "b8689c340173dabc",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a specification-only impl that says what the trait impl returns; it exists only under Verus, and Verus checks the impl's body against it."
+ },
+ {
+  "key": "trust src/mkeymap.rs: #[cfg(verus_keep_ghost)] impl vstd::std_specs::cmp::PartialEqSpecImpl for KeyType {",
+  "status": "trust marker",
+  "fingerprint": "63d22f63ebacf8fe",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a specification-only impl that says what the trait impl returns; it exists only under Verus, and Verus checks the impl's body against it."
+ },
+ {
+  "key": "trust src/output/fmt.rs: #[cfg(verus_keep_ghost)] mod spec_impls {",
+  "status": "trust marker",
+  "fingerprint": "08b4ceba1ef9aaa0",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a module that exists only under Verus and says what this file's trait impls (`From`, `PartialEq`, ...) return. Verus checks the impls' bodies against it."
+ },
+ {
+  "key": "trust src/parser/arg_matcher.rs: #[cfg(verus_keep_ghost)] use crate::parser::matches::MatchedArgView;",
+  "status": "trust marker",
+  "fingerprint": "ec321f62bd9edad2",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "trust src/parser/arg_matcher.rs: #[cfg(verus_keep_ghost)] use crate::util::flat_map::{spec_borrows_eq_to, spec_eq_to, spec_is_first};",
+  "status": "trust marker",
+  "fingerprint": "e7005310acbdaab2",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "trust src/parser/arg_matcher.rs: #[cfg(verus_keep_ghost)] use vstd::std_specs::iter::IteratorSpec;",
+  "status": "trust marker",
+  "fingerprint": "3c4f6ca479e65d28",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "trust src/parser/arg_matcher.rs: #[cfg_attr(verus_keep_ghost, verus_spec(it => invariant",
+  "status": "trust marker",
+  "fingerprint": "a7c88f8dd5f341b0",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a loop invariant, which Verus checks. The attribute exists only under Verus."
+ },
+ {
+  "key": "trust src/parser/matches/arg_matches.rs: #[cfg(verus_keep_ghost)] use crate::parser::matches::matched_arg::MatchedArgView;",
+  "status": "trust marker",
+  "fingerprint": "3ecaf57c010ba6e6",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "trust src/parser/matches/arg_matches.rs: #[cfg(verus_keep_ghost)] use crate::util::flat_map::{spec_is_first, spec_none_is};",
+  "status": "trust marker",
+  "fingerprint": "1f0776ea94eaf2c9",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "trust src/parser/matches/arg_matches.rs: #[cfg(verus_keep_ghost)] use vstd::std_specs::iter::IteratorSpec;",
+  "status": "trust marker",
+  "fingerprint": "391326be3d6b433b",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "trust src/parser/matches/arg_matches.rs: #[cfg(verus_keep_ghost)] pub open spec fn spec_id_is(id: Seq<char>) -> spec_fn(Id) -> bool {",
+  "status": "trust marker",
+  "fingerprint": "344d58f114c326ac",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: specification functions or lemmas (proved by Verus) that exist only under Verus."
+ },
+ {
+  "key": "trust src/parser/matches/arg_matches.rs: #[cfg(verus_keep_ghost)] pub(crate) proof fn lemma_same_first<T>(s: Seq<T>, p: spec_fn(T) -> bool, q: spec_fn(T) -> bool)",
+  "status": "trust marker",
+  "fingerprint": "fcc920b29673fadd",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: specification functions or lemmas (proved by Verus) that exist only under Verus."
+ },
+ {
+  "key": "trust src/parser/matches/matched_arg.rs: #[cfg(verus_keep_ghost)] use vstd::std_specs::iter::IteratorSpec;",
+  "status": "trust marker",
+  "fingerprint": "6561af19c3fde59e",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "trust src/parser/matches/matched_arg.rs: #[cfg(verus_keep_ghost)] pub ghost struct MatchedArgView {",
+  "status": "trust marker",
+  "fingerprint": "66cc9dc8adfb42b9",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a ghost type (the model that the contracts describe); it exists only under Verus."
+ },
+ {
+  "key": "trust src/parser/matches/matched_arg.rs: #[cfg_attr(verus_keep_ghost, verus_spec(it => invariant",
+  "status": "trust marker",
+  "fingerprint": "92c22dcadb13f604",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a loop invariant, which Verus checks. The attribute exists only under Verus."
+ },
+ {
+  "key": "trust src/parser/matches/matched_arg.rs: #[cfg_attr(verus_keep_ghost, verus_spec(inner => invariant",
+  "status": "trust marker",
+  "fingerprint": "8e3daa3505047e89",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a loop invariant, which Verus checks. The attribute exists only under Verus."
+ },
+ {
+  "key": "trust src/parser/matches/mod.rs: #[cfg(verus_keep_ghost)] pub(crate) use matched_arg::MatchedArgView;",
+  "status": "trust marker",
+  "fingerprint": "3da7afd1eff5525e",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "trust src/parser/matches/value_source.rs: #[cfg(verus_keep_ghost)] mod spec_impls {",
+  "status": "trust marker",
+  "fingerprint": "8088b94a23bf4d14",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a module that exists only under Verus and says what this file's trait impls (`From`, `PartialEq`, ...) return. Verus checks the impls' bodies against it."
+ },
+ {
+  "key": "trust src/trusted.rs: #[cfg(verus_keep_ghost)] use vstd::std_specs::iter::IteratorSpec;",
+  "status": "trust marker",
+  "fingerprint": "b65f4ca491c5f287",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import that exists only under Verus."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification<Idx>[ core::ops::RangeInclusive::<Idx>::start ](",
+  "status": "trust marker",
+  "fingerprint": "d5a3f970e2b960a7",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that `RangeInclusive::start` returns the lower bound of the range (std's documentation). std's body is outside Verus and vstd has no contract for it."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification<Idx>[ core::ops::RangeInclusive::<Idx>::end ](",
+  "status": "trust marker",
+  "fingerprint": "4c1bef2cb7fda108",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that `RangeInclusive::end` returns the upper bound of the range (std's documentation). std's body is outside Verus and vstd has no contract for it."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification<T>[ bool::then_some ](b: bool, t: T) -> (ret: Option<T>)",
+  "status": "trust marker",
+  "fingerprint": "fb699063d501fe83",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes `if b { Some(t) } else { None }`, std's definition. vstd has no contract for it."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification<T, A: core::alloc::Allocator, I: IntoIterator<Item = T>>[ <Vec<",
+  "status": "trust marker",
+  "fingerprint": "9cd814b2f14cc0ad",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that `Vec::extend` keeps the old elements and, for an iterator that follows vstd's laws, appends exactly its items in order (std's documentation). vstd has no contract for it."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification<T, A: core::alloc::Allocator, F: FnMut(&T) -> bool>[ Vec::<T, A>::retain ](",
+  "status": "trust marker",
+  "fingerprint": "6c5c20ca56ce16a5",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that `Vec::retain` keeps exactly the elements that `f` accepts, in order, and that `f` can be called on each (std's documentation). vstd has no contract for it."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification<T: core::ops::Deref>[ Option::<T>::as_deref ](option: &Option<T>) -> (ret:",
+  "status": "trust marker",
+  "fingerprint": "e8959e7286cb22ad",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that the result is `Some` exactly when the option is, with what `Deref::deref` gives (std's definition). vstd has no contract for it."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification<T, F: FnOnce() -> T>[ Option::<T>::get_or_insert_with ](",
+  "status": "trust marker",
+  "fingerprint": "bd62251b8a74ace1",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that the value `f()` is stored if there was none, and that the contained value is returned; `f` must be callable then (std's definition). vstd has no contract for it."
+ },
+ {
+  "key": "trust src/trusted.rs: #[cfg(verus_keep_ghost)] // proxy types: `verus!` would keep them in normal builds pub struct ExStdOsStr(std::ffi::OsStr);",
+  "status": "trust marker",
+  "fingerprint": "534218f094cf93cc",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: declares std's `OsStr`: a platform string, without a model in vstd, as an opaque type. Nothing is assumed about its values; Verus just does not look at its fields. (This entry is the `cfg` that keeps the proxy type out of normal builds.)"
+ },
+ {
+  "key": "trust src/trusted.rs: #[verifier::external_body] pub struct ExStdOsStr(std::ffi::OsStr);",
+  "status": "trust marker",
+  "fingerprint": "145a74573ba847ae",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: declares std's `OsStr`: a platform string, without a model in vstd, as an opaque type. Nothing is assumed about its values; Verus just does not look at its fields."
+ },
+ {
+  "key": "trust src/trusted.rs: #[cfg(verus_keep_ghost)] pub struct ExStdOsString(std::ffi::OsString);",
+  "status": "trust marker",
+  "fingerprint": "afa9b1c1a43993c1",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: declares std's `OsStr`: a platform string, without a model in vstd, as an opaque type. Nothing is assumed about its values; Verus just does not look at its fields. (This entry is the `cfg` that keeps the proxy type out of normal builds.)"
+ },
+ {
+  "key": "trust src/trusted.rs: #[verifier::external_body] pub struct ExStdOsString(std::ffi::OsString);",
+  "status": "trust marker",
+  "fingerprint": "e59a17b0a305aa2d",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: declares std's `OsStr`: a platform string, without a model in vstd, as an opaque type. Nothing is assumed about its values; Verus just does not look at its fields."
+ },
+ {
+  "key": "trust src/trusted.rs: #[cfg(verus_keep_ghost)] pub struct ExIoError(std::io::Error);",
+  "status": "trust marker",
+  "fingerprint": "ff9e78ee12cf1a8a",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: declares `std::io::Error`: verified code only turns one into a `clap` error, as an opaque type. Nothing is assumed about its values; Verus just does not look at its fields. (This entry is the `cfg` that keeps the proxy type out of normal builds.)"
+ },
+ {
+  "key": "trust src/trusted.rs: #[verifier::external_body] pub struct ExIoError(std::io::Error);",
+  "status": "trust marker",
+  "fingerprint": "da6a1b76ee9ed452",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: declares `std::io::Error`: verified code only turns one into a `clap` error, as an opaque type. Nothing is assumed about its values; Verus just does not look at its fields."
+ },
+ {
+  "key": "trust src/trusted.rs: pub uninterp spec fn spec_os_str_new<S: ?Sized>(s: &S) -> &std::ffi::OsStr;",
+  "status": "trust marker",
+  "fingerprint": "fc6cd7ff5f96b3a0",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: only a name for the platform string that `OsStr::new(s)` returns. The assumption is that the result depends on the argument alone. Platform strings have no model in vstd."
+ },
+ {
+  "key": "trust src/trusted.rs: pub axiom fn axiom_os_str_new_text(a: &str, b: &str)",
+  "status": "trust marker",
+  "fingerprint": "2d140336f4a4c220",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that equal texts give equal platform strings (`OsStr::new` of a `str` is a view of its bytes). It cannot be proved because platform strings have no model."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification<S: AsRef<std::ffi::OsStr> + ?Sized>[ std::ffi::OsStr::new::<S> ](",
+  "status": "trust marker",
+  "fingerprint": "7ebc913e4c8e05c5",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that `OsStr::new` returns what `spec_os_str_new` names and cannot panic (std: `s.as_ref()`). std's body is outside Verus."
+ },
+ {
+  "key": "trust src/trusted.rs: pub axiom fn axiom_infallible_uninhabited(x: &std::convert::Infallible)",
+  "status": "trust marker",
+  "fingerprint": "653e7de5cb7dfe62",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that `Infallible` has no values. It is an enum without variants, but Verus has no fact about empty enums and rejects a `match` without arms."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification[ <std::ffi::OsStr as ToOwned>::to_owned ](s: &std::ffi::OsStr) -> (ret:",
+  "status": "trust marker",
+  "fingerprint": "f161de1cc18052d7",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that the new `OsString` holds the same platform string (std: \"Creates owned data from borrowed data\"). std's body is outside Verus."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification[ std::ffi::OsString::as_os_str ](s: &std::ffi::OsString) -> (ret:",
+  "status": "trust marker",
+  "fingerprint": "40b201cd2de9ddfc",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that `OsString::as_os_str` gives the platform string that the value owns (std's documentation). std's body is outside Verus."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification[ <std::ffi::OsString as std::ops::Deref>::deref ](s: &std::ffi::OsString) -> (ret:",
+  "status": "trust marker",
+  "fingerprint": "c841f0e321f0c2e7",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that dereferencing an `OsString` gives the platform string it owns (std's documentation). std's body is outside Verus."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification[ <std::ffi::OsString as From<String>>::from ](s: String) -> (ret:",
+  "status": "trust marker",
+  "fingerprint": "63c45afe597ecffd",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that the platform string is the one of the same text (std: the conversion does not copy or change it). std's body is outside Verus."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification[ <Vec<u8> as From<String>>::from ](s: String) -> (ret: Vec<u8>)",
+  "status": "trust marker",
+  "fingerprint": "1e2cff7bccf53904",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that the bytes are the UTF-8 encoding of the text (std: `String::into_bytes`). std's body is outside Verus."
+ },
+ {
+  "key": "trust src/trusted.rs: #[cfg(verus_keep_ghost)] pub struct ExPath(std::path::Path);",
+  "status": "trust marker",
+  "fingerprint": "18330c3178f85061",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: declares std's `Path`: has to be declared together with `PathBuf`, as an opaque type. Nothing is assumed about its values; Verus just does not look at its fields. (This entry is the `cfg` that keeps the proxy type out of normal builds.)"
+ },
+ {
+  "key": "trust src/trusted.rs: #[verifier::external_body] pub struct ExPath(std::path::Path);",
+  "status": "trust marker",
+  "fingerprint": "e71f621de64e22ba",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: declares std's `Path`: has to be declared together with `PathBuf`, as an opaque type. Nothing is assumed about its values; Verus just does not look at its fields."
+ },
+ {
+  "key": "trust src/trusted.rs: #[cfg(verus_keep_ghost)] pub struct ExPathBuf(std::path::PathBuf);",
+  "status": "trust marker",
+  "fingerprint": "32d30b672a67ce2d",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: declares std's `PathBuf`: verified code only names it, as an opaque type. Nothing is assumed about its values; Verus just does not look at its fields. (This entry is the `cfg` that keeps the proxy type out of normal builds.)"
+ },
+ {
+  "key": "trust src/trusted.rs: #[verifier::external_body] pub struct ExPathBuf(std::path::PathBuf);",
+  "status": "trust marker",
+  "fingerprint": "1bdae24ca24e206c",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: declares std's `PathBuf`: verified code only names it, as an opaque type. Nothing is assumed about its values; Verus just does not look at its fields."
+ },
+ {
+  "key": "trust src/trusted.rs: pub axiom fn axiom_os_str_eq(a: &std::ffi::OsStr, b: &std::ffi::OsStr)",
+  "status": "trust marker",
+  "fingerprint": "934a8b6e0fd054c5",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that `==` on `OsStr` holds exactly for equal platform strings (std compares the bytes). An axiom, because vstd's specification trait cannot be implemented for a foreign type here."
+ },
+ {
+  "key": "trust src/trusted.rs: pub axiom fn axiom_os_str_eq_str(a: &std::ffi::OsStr, s: &str)",
+  "status": "trust marker",
+  "fingerprint": "0b0da92fa8bbd0ad",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that comparing an `OsStr` with a `str` compares it with `OsStr::new` of the text (std's definition). An axiom, for the reason given for `axiom_os_str_eq`."
+ },
+ {
+  "key": "trust src/trusted.rs: pub uninterp spec fn spec_os_str_is_empty(s: &std::ffi::OsStr) -> bool;",
+  "status": "trust marker",
+  "fingerprint": "9c5b57478e1e0cab",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: only a name for whether a platform string is empty; nothing is assumed. Platform strings have no model in vstd."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification[ std::ffi::OsStr::is_empty ](s: &std::ffi::OsStr) -> (ret: bool)",
+  "status": "trust marker",
+  "fingerprint": "19056945883f263a",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes only that the result depends on the string alone (it is given a name). std's body is outside Verus."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification[ <std::path::PathBuf as From<std::ffi::OsString>>::from ](s: std::ffi::OsString) -> std::path::PathBuf;",
+  "status": "trust marker",
+  "fingerprint": "0a8b2706542f401b",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: no promise: only declares that verified code may call the conversion and that it cannot panic. `PathBuf` is opaque."
+ },
+ {
+  "key": "trust src/trusted.rs: pub uninterp spec fn spec_os_string_contents(o: &std::ffi::OsString) -> &std::ffi::OsStr;",
+  "status": "trust marker",
+  "fingerprint": "29db5ab60942ce10",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: only a name for the platform string that an `OsString` owns; nothing is assumed. Platform strings have no model in vstd."
+ },
+ {
+  "key": "trust src/trusted.rs: #[cfg(verus_keep_ghost)] // a proxy type: `verus!` would keep it in normal builds pub(crate) struct ExExtensions(crate::builder::Extensions);",
+  "status": "trust marker",
+  "fingerprint": "be0d0dda44140b9a",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: declares clap's `Extensions`: holds `Arc<dyn Any>` values, which Verus does not support, as an opaque type. Nothing is assumed about its values; Verus just does not look at its fields. (This entry is the `cfg` that keeps the proxy type out of normal builds.)"
+ },
+ {
+  "key": "trust src/trusted.rs: #[verifier::external_body] pub(crate) struct ExExtensions(crate::builder::Extensions);",
+  "status": "trust marker",
+  "fingerprint": "8db171f056ec7715",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: declares clap's `Extensions`: holds `Arc<dyn Any>` values, which Verus does not support, as an opaque type. Nothing is assumed about its values; Verus just does not look at its fields."
+ },
+ {
+  "key": "trust src/trusted.rs: pub(crate) uninterp spec fn spec_ext_get<T>(e: crate::builder::Extensions) -> Option<T>;",
+  "status": "trust marker",
+  "fingerprint": "3690fbd11ce6a4bf",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: only a name for the value of type `T` in an `Extensions` map. What is known about it comes from the contracts of `get`/`set`/`remove` (builder/ext.rs)."
+ },
+ {
+  "key": "trust src/trusted.rs: pub uninterp spec fn spec_ext_empty() -> crate::builder::Extensions;",
+  "status": "trust marker",
+  "fingerprint": "65a5efbb500f2cfb",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: only a name for the map that `Extensions::default()` gives."
+ },
+ {
+  "key": "trust src/trusted.rs: pub(crate) broadcast axiom fn axiom_ext_empty<T>()",
+  "status": "trust marker",
+  "fingerprint": "32abdcb12230bf6c",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that the default `Extensions` holds no value of any type (its map is empty). `Extensions` is opaque, because it holds `Arc<dyn Any>`."
+ },
+ {
+  "key": "trust src/trusted.rs: #[cfg(verus_keep_ghost)] pub(crate) struct ExAnyValue(crate::util::AnyValue);",
+  "status": "trust marker",
+  "fingerprint": "57f3b8a59ae5d287",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: declares clap's `AnyValue`: holds an `Arc<dyn Any>`, which Verus does not support, as an opaque type. Nothing is assumed about its values; Verus just does not look at its fields. (This entry is the `cfg` that keeps the proxy type out of normal builds.)"
+ },
+ {
+  "key": "trust src/trusted.rs: #[verifier::external_body] pub(crate) struct ExAnyValue(crate::util::AnyValue);",
+  "status": "trust marker",
+  "fingerprint": "3ada3b5d497bf3d7",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: declares clap's `AnyValue`: holds an `Arc<dyn Any>`, which Verus does not support, as an opaque type. Nothing is assumed about its values; Verus just does not look at its fields."
+ },
+ {
+  "key": "trust src/trusted.rs: #[cfg(verus_keep_ghost)] pub struct ExAnyValueId(crate::util::AnyValueId);",
+  "status": "trust marker",
+  "fingerprint": "6836d385659d2be4",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: declares clap's `AnyValueId`: holds a `TypeId`, which Verus does not support, as an opaque type. Nothing is assumed about its values; Verus just does not look at its fields. (This entry is the `cfg` that keeps the proxy type out of normal builds.)"
+ },
+ {
+  "key": "trust src/trusted.rs: #[verifier::external_body] pub struct ExAnyValueId(crate::util::AnyValueId);",
+  "status": "trust marker",
+  "fingerprint": "b5c368d0022bcf33",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: declares clap's `AnyValueId`: holds a `TypeId`, which Verus does not support, as an opaque type. Nothing is assumed about its values; Verus just does not look at its fields."
+ },
+ {
+  "key": "trust src/trusted.rs: pub uninterp spec fn spec_type_of<A: ?Sized>() -> crate::util::AnyValueId;",
+  "status": "trust marker",
+  "fingerprint": "0a218652acea88aa",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: only a name for the id of a type (`AnyValueId::of`). `TypeId` is not supported by Verus."
+ },
+ {
+  "key": "trust src/trusted.rs: pub uninterp spec fn spec_any_id(v: crate::util::AnyValue) -> crate::util::AnyValueId;",
+  "status": "trust marker",
+  "fingerprint": "b2ac92fcd01120da",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: only a name for the type id that an `AnyValue` records. `AnyValue` is opaque, because it holds an `Arc<dyn Any>`."
+ },
+ {
+  "key": "trust src/trusted.rs: pub uninterp spec fn spec_any_get<T>(v: crate::util::AnyValue) -> Option<T>;",
+  "status": "trust marker",
+  "fingerprint": "51e5835432292af1",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: only a name for the value that an `AnyValue` holds, read as a `T`. `AnyValue` is opaque, because it holds an `Arc<dyn Any>`."
+ },
+ {
+  "key": "trust src/trusted.rs: pub(crate) broadcast axiom fn axiom_any_get<T: 'static>(v: crate::util::AnyValue)",
+  "status": "trust marker",
+  "fingerprint": "dfc3b68dcce0a7af",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that an `AnyValue` holds a `T` exactly when the id it records is that of `T`: `AnyValue::new` records the id of what it stores, and different types have different `TypeId`s. Verus supports neither `dyn Any` nor `TypeId`."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification[ <crate::builder::Extensions as Default>::default ]() -> (ret:",
+  "status": "trust marker",
+  "fingerprint": "99993021d0d1e03c",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that the derived `Default` gives the empty map. Verus ignores derived `Default`s, and the type is opaque."
+ },
+ {
+  "key": "trust src/trusted.rs: pub uninterp spec fn spec_to_lowercase(s: Seq<char>) -> Seq<char>;",
+  "status": "trust marker",
+  "fingerprint": "ce64e37a5bdc1115",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: only a name for the lower-case form of a text (a function of the text). vstd has no Unicode tables."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification[ str::to_lowercase ](s: &str) -> (ret: String)",
+  "status": "trust marker",
+  "fingerprint": "141b985c136a2bb0",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that the result depends on the text alone. vstd has no Unicode tables, so nothing more is said."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification[ str::to_ascii_lowercase ](s: &str) -> (ret: String)",
+  "status": "trust marker",
+  "fingerprint": "0051610e342d11ea",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that exactly the ASCII letters are lowered (std's documentation; tested in `repro/std_assumptions/`). vstd has no contract for it."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification[ str::eq_ignore_ascii_case ](a: &str, b: &str) -> (ret: bool)",
+  "status": "trust marker",
+  "fingerprint": "6cc9314302c501c4",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes the comparison of the ASCII-lowered texts (std's documentation; tested in `repro/std_assumptions/`). vstd has no contract for it."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification[ str::trim_end ](s: &str) -> (ret: &str)",
+  "status": "trust marker",
+  "fingerprint": "500c9fc8a3b197e4",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that exactly the trailing white space is removed (std's documentation; tested in `repro/std_assumptions/`). vstd has no contract for it."
+ },
+ {
+  "key": "trust src/trusted.rs: pub broadcast axiom fn axiom_char_to_string(c: &char, s: String)",
+  "status": "trust marker",
+  "fingerprint": "95a76c16cc7911a6",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that `char::to_string` gives the text of that one character (std's `Display`; tested in `repro/std_assumptions/`). Formatting has no model in vstd."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification[ str::trim ](s: &str) -> (ret: &str)",
+  "status": "trust marker",
+  "fingerprint": "13a5ad7b0828fc82",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that exactly the leading and trailing white space is removed (std's documentation; tested in `repro/std_assumptions/`). vstd has no contract for it."
+ },
+ {
+  "key": "trust src/trusted.rs: #[cfg(verus_keep_ghost)] pub trait ExPattern: Sized {",
+  "status": "trust marker",
+  "fingerprint": "46e2e042cee71c1e",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: declares std's trait `Pattern` (the bound of `str::find` and `str::replace`), without promises."
+ },
+ {
+  "key": "trust src/trusted.rs: pub uninterp spec fn spec_pattern_text<P>(p: P) -> Option<Seq<char>>;",
+  "status": "trust marker",
+  "fingerprint": "4fc3b145e3c674be",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: only a name for the text that a search pattern stands for, if it stands for one."
+ },
+ {
+  "key": "trust src/trusted.rs: pub broadcast axiom fn axiom_pattern_char(c: char)",
+  "status": "trust marker",
+  "fingerprint": "8dfed0e6cddda3c5",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that a `char` used as a pattern matches that character (std's documentation). The matching is in std, outside Verus."
+ },
+ {
+  "key": "trust src/trusted.rs: pub broadcast axiom fn axiom_pattern_str(s: &str)",
+  "status": "trust marker",
+  "fingerprint": "de156c38ce034908",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that a `&str` used as a pattern matches its text (std's documentation). The matching is in std, outside Verus."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification<P: core::str::pattern::Pattern>[ str::replace::<P> ](s: &str, from: P, to: &str) -> (ret:",
+  "status": "trust marker",
+  "fingerprint": "0aa898c4c2c873ad",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that every occurrence of a nonempty text is replaced, from left to right (std's documentation; tested in `repro/std_assumptions/`). vstd has no contract for it."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification<P: core::str::pattern::Pattern>[ str::find::<P> ](s: &str, pat: P) -> (ret: Option<",
+  "status": "trust marker",
+  "fingerprint": "dcd50cfcd489dd43",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that the byte index of the first occurrence is returned, or `None` if there is none, and that a string has at most `isize::MAX` bytes (std's documentation; tested in `repro/std_assumptions/`). vstd has no contract for it."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification[ String::insert_str ](s: &mut String, idx: usize, string: &str)",
+  "status": "trust marker",
+  "fingerprint": "28ea35cf7f42285a",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes, for index 0 only, that the text is put in front (std's documentation; tested in `repro/std_assumptions/`). vstd has no contract for it."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification[ str::repeat ](s: &str, n: usize) -> (ret: String)",
+  "status": "trust marker",
+  "fingerprint": "66864c1d1962b336",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that the result is the text `n` times (std's documentation; tested in `repro/std_assumptions/`). vstd has no contract for it."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification[ std::ffi::OsStr::to_string_lossy ](s: &std::ffi::OsStr) -> std::borrow::Cow<'_, str>;",
+  "status": "trust marker",
+  "fingerprint": "90c6469b2af76096",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: no promise: only declares that verified code may call it and that it cannot panic. Platform strings have no model."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification[ <i64>::saturating_add ](x: i64, y: i64) -> (ret: i64)",
+  "status": "trust marker",
+  "fingerprint": "c5162801605e205b",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that the sum is clamped to the range of `i64` (std's documentation; tested in `repro/std_assumptions/`). vstd describes only the unsigned versions."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification[ <i64>::saturating_sub ](x: i64, y: i64) -> (ret: i64)",
+  "status": "trust marker",
+  "fingerprint": "0a788a958efef3c9",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that the difference is clamped to the range of `i64` (std's documentation; tested in `repro/std_assumptions/`). vstd describes only the unsigned versions."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification<K: AsRef<std::ffi::OsStr>>[ std::env::var_os::<K> ](key: K) -> Option<",
+  "status": "trust marker",
+  "fingerprint": "a3f7f7b32f7c98a7",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: no promise: only declares that verified code may read an environment variable. Its value depends on the environment. (std: it may panic for some invalid names; the names passed come from the caller, as upstream.)"
+ },
+ {
+  "key": "trust src/trusted.rs: #[cfg(verus_keep_ghost)] // a proxy type: `verus!` would keep it in normal builds pub(crate) struct ExDeferred(crate::builder::Deferred);",
+  "status": "trust marker",
+  "fingerprint": "1243021b10e6853f",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: declares `Deferred`: holds a function pointer, whose type Verus rejects, as an opaque type. Nothing is assumed about its values; Verus just does not look at its fields. (This entry is the `cfg` that keeps the proxy type out of normal builds.)"
+ },
+ {
+  "key": "trust src/trusted.rs: #[verifier::external_body] pub(crate) struct ExDeferred(crate::builder::Deferred);",
+  "status": "trust marker",
+  "fingerprint": "99ffe76db210c662",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: declares `Deferred`: holds a function pointer, whose type Verus rejects, as an opaque type. Nothing is assumed about its values; Verus just does not look at its fields."
+ },
+ {
+  "key": "trust src/trusted.rs: #[cfg(verus_keep_ghost)] // a proxy type: `verus!` would keep it in normal builds pub struct ExStyle(anstyle::Style);",
+  "status": "trust marker",
+  "fingerprint": "69959fbe4a29fe65",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: declares `anstyle::Style`: an external crate's type, as an opaque type. Nothing is assumed about its values; Verus just does not look at its fields. (This entry is the `cfg` that keeps the proxy type out of normal builds.)"
+ },
+ {
+  "key": "trust src/trusted.rs: #[verifier::external_body] pub struct ExStyle(anstyle::Style);",
+  "status": "trust marker",
+  "fingerprint": "8bddf5b109b58cc9",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: declares `anstyle::Style`: an external crate's type, as an opaque type. Nothing is assumed about its values; Verus just does not look at its fields."
+ },
+ {
+  "key": "trust src/trusted.rs: #[cfg(verus_keep_ghost)] pub struct ExColor(anstyle::Color);",
+  "status": "trust marker",
+  "fingerprint": "9432f287a15fea90",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: declares `anstyle::Color`, an external crate's type, with its real public fields. Nothing is assumed; the declaration exists only under Verus."
+ },
+ {
+  "key": "trust src/trusted.rs: #[cfg(verus_keep_ghost)] pub struct ExAnsiColor(anstyle::AnsiColor);",
+  "status": "trust marker",
+  "fingerprint": "79b27bab2aaaaadf",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: declares `anstyle::AnsiColor`, an external crate's type, with its real public fields. Nothing is assumed; the declaration exists only under Verus."
+ },
+ {
+  "key": "trust src/trusted.rs: #[cfg(verus_keep_ghost)] pub struct ExAnsi256Color(anstyle::Ansi256Color);",
+  "status": "trust marker",
+  "fingerprint": "5fea425075b67d5d",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: declares `anstyle::Ansi256Color`, an external crate's type, with its real public fields. Nothing is assumed; the declaration exists only under Verus."
+ },
+ {
+  "key": "trust src/trusted.rs: #[cfg(verus_keep_ghost)] pub struct ExRgbColor(anstyle::RgbColor);",
+  "status": "trust marker",
+  "fingerprint": "69f1f02059bc1e41",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: declares `anstyle::RgbColor`, an external crate's type, with its real public fields. Nothing is assumed; the declaration exists only under Verus."
+ },
+ {
+  "key": "trust src/trusted.rs: pub uninterp spec fn spec_style_bold(style: anstyle::Style) -> anstyle::Style;",
+  "status": "trust marker",
+  "fingerprint": "632e4edb16a4a9bb",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: only a name for `style.bold()`. `anstyle::Style` is an external crate's type and opaque."
+ },
+ {
+  "key": "trust src/trusted.rs: pub uninterp spec fn spec_style_underline(style: anstyle::Style) -> anstyle::Style;",
+  "status": "trust marker",
+  "fingerprint": "a984f057a26f27ed",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: only a name for `style.underline()`. `anstyle::Style` is an external crate's type and opaque."
+ },
+ {
+  "key": "trust src/trusted.rs: pub uninterp spec fn spec_style_fg_color(",
+  "status": "trust marker",
+  "fingerprint": "ac69d26836585977",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: only a name for `style.fg_color(color)`. `anstyle::Style` is an external crate's type and opaque."
+ },
+ {
+  "key": "trust src/trusted.rs: pub uninterp spec fn spec_style_new() -> anstyle::Style;",
+  "status": "trust marker",
+  "fingerprint": "1a9d572971cdd707",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: only a name for `Style::new()`. `anstyle::Style` is an external crate's type and opaque."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification[ anstyle::Style::new ]() -> (ret: anstyle::Style)",
+  "status": "trust marker",
+  "fingerprint": "1e481fbe86080347",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that `Style::new()` always returns the same value (a `const fn` without arguments). External crate."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification[ anstyle::Style::bold ](style: anstyle::Style) -> (ret: anstyle::Style)",
+  "status": "trust marker",
+  "fingerprint": "3663061ef1a12b2f",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that the result depends only on the style (a `const fn`). External crate."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification[ anstyle::Style::underline ](style: anstyle::Style) -> (ret:",
+  "status": "trust marker",
+  "fingerprint": "6734101a360f5e07",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that the result depends only on the style (a `const fn`). External crate."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification[ anstyle::Style::fg_color ](",
+  "status": "trust marker",
+  "fingerprint": "04487491d02c0d24",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that the result depends only on the style and the color (a `const fn`). External crate."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification[ <crate::builder::ValueRange as From<",
+  "status": "trust marker",
+  "fingerprint": "e3082ae94444e678",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that `From<Range>` and `From<RangeInclusive>` return the documented range when they return. The bodies call `ValueRange::raw`, whose `debug_assert!` would be a precondition, and a trait method cannot have one."
+ },
+ {
+  "key": "trust src/trusted.rs: pub(crate) assume_specification<T, I>[ crate::parser::features::suggestions::did_you_mean::<T, I> ](",
+  "status": "trust marker",
+  "fingerprint": "0baee05c9979d109",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: no promise: only declares that verified code may call it and that it cannot panic. It ranks similar texts with floating-point scores, which Verus does not support."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification[ <crate::builder::AppFlags as Default>::default ]() -> (ret:",
+  "status": "trust marker",
+  "fingerprint": "7e1da711df7a1b1f",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that the derived `Default` gives the set without any setting (the bits are 0). Verus ignores derived `Default`s."
+ },
+ {
+  "key": "trust src/trusted.rs: pub assume_specification[ <crate::mkeymap::MKeyMap as Default>::default ]() -> (ret:",
+  "status": "trust marker",
+  "fingerprint": "9605a00b3735d8f4",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: assumes that the derived `Default` gives a map without arguments and keys. Verus ignores derived `Default`s."
+ },
+ {
+  "key": "trust src/trusted.rs: #[cfg(verus_keep_ghost)] pub(crate) use traits::{AsRefSpec, AsRefSpecImpl, FmtWriteSpec, FmtWriteSpecImpl};",
+  "status": "trust marker",
+  "fingerprint": "5012bad341964d1a",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import that exists only under Verus."
+ },
+ {
+  "key": "trust src/trusted.rs: #[cfg(verus_keep_ghost)] mod traits {",
+  "status": "trust marker",
+  "fingerprint": "d93dc53ac8e3c5da",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker: a module that exists only under Verus. It declares foreign and user-implemented traits (`AsRef`, `fmt::Write`, `Any`, `std::error::Error`, `ValueEnum`, `ErrorFormatter`, ...) and assumes what 8 impls do: the 5 `as_ref` impls of std, `==` of `AnyValueId`, and the order of `ValueSource`. Those bodies are in std, use `TypeId`, or are derives that Verus ignores."
+ },
+ {
+  "key": "trust src/util/any_value.rs: #[cfg(verus_keep_ghost)] use crate::trusted::{spec_any_get, spec_any_id, spec_type_of};",
+  "status": "trust marker",
+  "fingerprint": "99e4260bd0105741",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "trust src/util/any_value.rs: #[verus_verify(external_body)] ensures",
+  "status": "trust marker",
+  "fingerprint": "8f4610a4e2f0065a",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker (`external_body` on `AnyValue::new`, `downcast_ref`, `downcast_into`): assumes that a value can be read back exactly as the type it was stored as, and that `downcast_into` gives it or a clone of it. The bodies are upstream's; `Arc<dyn Any>` is not supported by Verus."
+ },
+ {
+  "key": "trust src/util/any_value.rs: #[verus_verify(external_body)] pub(crate) fn type_id(&self) -> AnyValueId {",
+  "status": "trust marker",
+  "fingerprint": "541b6584bf1e8a5c",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker (`external_body` on `AnyValue::type_id`): assumes that it returns the recorded id. The body reads one field of a type that is opaque to Verus (`Arc<dyn Any>`, `TypeId`)."
+ },
+ {
+  "key": "trust src/util/any_value.rs: #[verus_verify(external_body)] pub(crate) fn of<A: ?Sized + 'static>() -> Self {",
+  "status": "trust marker",
+  "fingerprint": "85d44efd8e8538b9",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker (`external_body` on `AnyValueId::of`): assumes that the id depends on the type alone. The body calls `TypeId::of`, which Verus does not support."
+ },
+ {
+  "key": "trust src/util/escape.rs: #[verus_verify(external_body)] pub(crate) fn to_cow(&self) -> Cow<'s, str> {",
+  "status": "trust marker",
+  "fingerprint": "a6b0c69668410f68",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker (`external_body` on `Escape::to_cow`): no promise, only that it does not panic. The body uses `format!(\"{:?}\", ..)`, and formatting has no model in vstd."
+ },
+ {
+  "key": "trust src/util/flat_map.rs: #[cfg(verus_keep_ghost)] use vstd::std_specs::borrow::BorrowSpec;",
+  "status": "trust marker",
+  "fingerprint": "dc23535f136bd0d0",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "trust src/util/flat_map.rs: #[cfg(verus_keep_ghost)] use vstd::std_specs::cmp::PartialEqSpec;",
+  "status": "trust marker",
+  "fingerprint": "7cae65e7136aaa31",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "trust src/util/flat_map.rs: #[cfg(verus_keep_ghost)] use vstd::std_specs::iter::IteratorSpec;",
+  "status": "trust marker",
+  "fingerprint": "e0cf875739731d31",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "trust src/util/flat_map.rs: #[cfg_attr(verus_keep_ghost, verifier::loop_isolation(false))] requires",
+  "status": "trust marker",
+  "fingerprint": "db2feb6a9e268154",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a solver setting (the loop's proof may use the facts known before it). It exists only under Verus."
+ },
+ {
+  "key": "trust src/util/flat_map.rs: #[cfg_attr(verus_keep_ghost, verus_spec(it => invariant",
+  "status": "trust marker",
+  "fingerprint": "21441584b91a1280",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a loop invariant, which Verus checks. The attribute exists only under Verus."
+ },
+ {
+  "key": "trust src/util/flat_map.rs: #[cfg_attr(verus_keep_ghost, verifier::exec_allows_no_decreases_clause)] requires",
+  "status": "trust marker",
+  "fingerprint": "b4b291ca08b67816",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Verification marker: termination is not proved here (`extend_unchecked`). The loops end when a caller's iterator does, which may be never, as upstream. Everything else about these functions is proved."
+ },
+ {
+  "key": "trust src/util/flat_map.rs: #[cfg_attr(verus_keep_ghost, verus_spec( invariant",
+  "status": "trust marker",
+  "fingerprint": "fb3d61437857abd0",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a loop invariant, which Verus checks. The attribute exists only under Verus."
+ },
+ {
+  "key": "trust src/util/flat_set.rs: #[cfg(verus_keep_ghost)] use super::flat_map::{spec_borrows_eq_to, spec_eq_to, spec_none_is};",
+  "status": "trust marker",
+  "fingerprint": "fdb90092fd5b8092",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "trust src/util/flat_set.rs: #[cfg(verus_keep_ghost)] use vstd::std_specs::borrow::BorrowSpec;",
+  "status": "trust marker",
+  "fingerprint": "f9fc777aa4521bb7",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "trust src/util/flat_set.rs: #[cfg(verus_keep_ghost)] use vstd::std_specs::cmp::PartialEqSpec;",
+  "status": "trust marker",
+  "fingerprint": "d52350ab6d4abc3a",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "trust src/util/flat_set.rs: #[cfg(verus_keep_ghost)] use vstd::std_specs::iter::IteratorSpec;",
+  "status": "trust marker",
+  "fingerprint": "27ec95cc9f9a1580",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "trust src/util/flat_set.rs: #[cfg_attr(verus_keep_ghost, verus_spec(it => invariant",
+  "status": "trust marker",
+  "fingerprint": "970ebe59f16ac830",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a loop invariant, which Verus checks. The attribute exists only under Verus."
+ },
+ {
+  "key": "trust src/util/graph.rs: #[cfg(verus_keep_ghost)] use super::flat_map::{spec_eq_to, spec_is_first, spec_none_is};",
+  "status": "trust marker",
+  "fingerprint": "39c89d850c2aa31d",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "trust src/util/graph.rs: #[cfg(verus_keep_ghost)] use vstd::std_specs::cmp::PartialEqSpec;",
+  "status": "trust marker",
+  "fingerprint": "4bf5542db9a92180",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "trust src/util/graph.rs: #[cfg(verus_keep_ghost)] use vstd::std_specs::iter::IteratorSpec;",
+  "status": "trust marker",
+  "fingerprint": "29c529e5d6833596",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "trust src/util/id.rs: #[cfg(verus_keep_ghost)] mod spec_impls {",
+  "status": "trust marker",
+  "fingerprint": "bbe08f24d23b5ca6",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: a module that exists only under Verus and says what this file's trait impls (`From`, `PartialEq`, ...) return. Verus checks the impls' bodies against it."
+ },
+ {
+  "key": "trust src/util/str_to_bool.rs: #[cfg(verus_keep_ghost)] use crate::trusted::spec_to_lowercase;",
+  "status": "trust marker",
+  "fingerprint": "f67198e1be7d74ac",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, but nothing is assumed: an import or re-export that exists only under Verus (ghost code or `trusted.rs` needs the name)."
+ },
+ {
+  "key": "enum ValueHint",
+  "status": "changed",
+  "fingerprint": "528ccc0d9a8a56e4",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change (attribute only): the derive of `Default` and its helper attribute `#[default]` on `Unknown` are gone; a handwritten `Default` returns `Unknown`. Verus ignores the derive. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl :: core :: default :: Default for Arg",
+  "status": "removed",
+  "fingerprint": "d8e1d073270713ac",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the derived `Default` of `Arg`, replaced by a handwritten one because Verus ignores `#[derive(Default)]`. This entry is the derived impl; the `added` entry for `Arg` is its replacement, with the same body. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl :: core :: default :: Default for Arg :: fn default",
+  "status": "removed",
+  "fingerprint": "4c0431c3be6a10dc",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the derived `Default` of `Arg`, replaced by a handwritten one because Verus ignores `#[derive(Default)]`. This entry is the derived impl; the `added` entry for `Arg` is its replacement, with the same body. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl :: core :: default :: Default for ArgFlags",
+  "status": "removed",
+  "fingerprint": "ca2947512df4c01d",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the derived `Default` of `ArgFlags` (crate-private; needed because `Arg::default` uses it), replaced by a handwritten one because Verus ignores `#[derive(Default)]`. This entry is the derived impl; the `added` entry for `ArgFlags` is its replacement, with the same body. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl :: core :: default :: Default for ArgFlags :: fn default",
+  "status": "removed",
+  "fingerprint": "bad0e747b2f37860",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the derived `Default` of `ArgFlags` (crate-private; needed because `Arg::default` uses it), replaced by a handwritten one because Verus ignores `#[derive(Default)]`. This entry is the derived impl; the `added` entry for `ArgFlags` is its replacement, with the same body. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl :: core :: default :: Default for ArgGroup",
+  "status": "removed",
+  "fingerprint": "2bfba602e61be3fe",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the derived `Default` of `ArgGroup`, replaced by a handwritten one because Verus ignores `#[derive(Default)]`. This entry is the derived impl; the `added` entry for `ArgGroup` is its replacement, with the same body. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl :: core :: default :: Default for ArgGroup :: fn default",
+  "status": "removed",
+  "fingerprint": "ee957abed2a761dc",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the derived `Default` of `ArgGroup`, replaced by a handwritten one because Verus ignores `#[derive(Default)]`. This entry is the derived impl; the `added` entry for `ArgGroup` is its replacement, with the same body. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl :: core :: default :: Default for Id",
+  "status": "removed",
+  "fingerprint": "f2cc652fa10aa862",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the derived `Default` of `Id` (needed because `Arg` and `ArgGroup` contain an `Id`), replaced by a handwritten one because Verus ignores `#[derive(Default)]`. This entry is the derived impl; the `added` entry for `Id` is its replacement, with the same body. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl :: core :: default :: Default for Id :: fn default",
+  "status": "removed",
+  "fingerprint": "40403e23e9ff0fdc",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the derived `Default` of `Id` (needed because `Arg` and `ArgGroup` contain an `Id`), replaced by a handwritten one because Verus ignores `#[derive(Default)]`. This entry is the derived impl; the `added` entry for `Id` is its replacement, with the same body. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl :: core :: default :: Default for PossibleValue",
+  "status": "removed",
+  "fingerprint": "237448fa7d078a17",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the derived `Default` of `PossibleValue`, replaced by a handwritten one because Verus ignores `#[derive(Default)]`. This entry is the derived impl; the `added` entry for `PossibleValue` is its replacement, with the same body. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl :: core :: default :: Default for PossibleValue :: fn default",
+  "status": "removed",
+  "fingerprint": "cc5c57d4ae02b23d",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the derived `Default` of `PossibleValue`, replaced by a handwritten one because Verus ignores `#[derive(Default)]`. This entry is the derived impl; the `added` entry for `PossibleValue` is its replacement, with the same body. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl :: core :: default :: Default for Str",
+  "status": "removed",
+  "fingerprint": "fb7298b06feb4dc6",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the derived `Default` of `Str`, replaced by a handwritten one because Verus ignores `#[derive(Default)]`. This entry is the derived impl; the `added` entry for `Str` is its replacement, with the same body. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl :: core :: default :: Default for Str :: fn default",
+  "status": "removed",
+  "fingerprint": "8ef6be6a16751e08",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the derived `Default` of `Str`, replaced by a handwritten one because Verus ignores `#[derive(Default)]`. This entry is the derived impl; the `added` entry for `Str` is its replacement, with the same body. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl :: core :: default :: Default for StyledStr",
+  "status": "removed",
+  "fingerprint": "37b36c30a20ff566",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the derived `Default` of `StyledStr`, replaced by a handwritten one because Verus ignores `#[derive(Default)]`. This entry is the derived impl; the `added` entry for `StyledStr` is its replacement, with the same body. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl :: core :: default :: Default for StyledStr :: fn default",
+  "status": "removed",
+  "fingerprint": "0c3a58b8dd90c543",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the derived `Default` of `StyledStr`, replaced by a handwritten one because Verus ignores `#[derive(Default)]`. This entry is the derived impl; the `added` entry for `StyledStr` is its replacement, with the same body. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl :: core :: default :: Default for ValueHint",
+  "status": "removed",
+  "fingerprint": "269845cb50750b06",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the derived `Default` of `ValueHint`, replaced by a handwritten one because Verus ignores `#[derive(Default)]`. This entry is the derived impl; the `added` entry for `ValueHint` is its replacement, with the same body. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl :: core :: default :: Default for ValueHint :: fn default",
+  "status": "removed",
+  "fingerprint": "1da029ef13b3a2df",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the derived `Default` of `ValueHint`, replaced by a handwritten one because Verus ignores `#[derive(Default)]`. This entry is the derived impl; the `added` entry for `ValueHint` is its replacement, with the same body. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl Command :: fn args",
+  "status": "changed",
+  "fingerprint": "4a1d0707c4b3b78c",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the `for` loop is written as `while let Some(x) = items.next()` over `into_iter()`, because Verus's `for` needs an iterator that follows vstd's laws, which a caller's iterator need not. This is what `for` expands to: same calls of `next`, none after `None`; the iterator is dropped once. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl Command :: fn get_opts",
+  "status": "changed",
+  "fingerprint": "f8710816ba8fabb3",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the iterator and the result are named and the closure's parameter has a written type, so that the proof can refer to them, as in `get_positionals`. Same calls, same lazy iterator. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl Command :: fn mut_subcommands",
+  "status": "changed",
+  "fingerprint": "a6913c4ab1cbbea4",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the chain `into_iter().map(f).collect()` is split into named steps so that the proof can refer to them. Same calls in the same order. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl Command :: fn subcommands",
+  "status": "changed",
+  "fingerprint": "aa1acc9109f77425",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the `for` loop is written as `while let Some(x) = items.next()` over `into_iter()`, because Verus's `for` needs an iterator that follows vstd's laws, which a caller's iterator need not. This is what `for` expands to: same calls of `next`, none after `None`; the iterator is dropped once. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl Default for Arg",
+  "status": "added",
+  "fingerprint": "b3745931247e3f13",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: handwritten `Default` for `Arg`: one `Default::default()` per field, which is what the derive expands to. Verus ignores the derive, so its result had to be assumed; now it is proved. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl Default for Arg :: fn default",
+  "status": "added",
+  "fingerprint": "474e3685edae0b67",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: handwritten `Default` for `Arg`: one `Default::default()` per field, which is what the derive expands to. Verus ignores the derive, so its result had to be assumed; now it is proved. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl Default for ArgFlags",
+  "status": "added",
+  "fingerprint": "40efd6b991889fb9",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: handwritten `Default` for `ArgFlags` (crate-private; needed because `Arg::default` uses it): `Self(Default::default())`, which is what the derive expands to. Verus ignores the derive, so its result had to be assumed; now it is proved. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl Default for ArgFlags :: fn default",
+  "status": "added",
+  "fingerprint": "4600d04a1fa03d1c",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: handwritten `Default` for `ArgFlags` (crate-private; needed because `Arg::default` uses it): `Self(Default::default())`, which is what the derive expands to. Verus ignores the derive, so its result had to be assumed; now it is proved. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl Default for ArgGroup",
+  "status": "added",
+  "fingerprint": "3945ff032ca09086",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: handwritten `Default` for `ArgGroup`: one `Default::default()` per field, which is what the derive expands to. Verus ignores the derive, so its result had to be assumed; now it is proved. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl Default for ArgGroup :: fn default",
+  "status": "added",
+  "fingerprint": "61e2102143dc0e7d",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: handwritten `Default` for `ArgGroup`: one `Default::default()` per field, which is what the derive expands to. Verus ignores the derive, so its result had to be assumed; now it is proved. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl Default for Id",
+  "status": "added",
+  "fingerprint": "fdd11398ba6c5614",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: handwritten `Default` for `Id` (needed because `Arg` and `ArgGroup` contain an `Id`): `Self(Default::default())`, which is what the derive expands to. Verus ignores the derive, so its result had to be assumed; now it is proved. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl Default for Id :: fn default",
+  "status": "added",
+  "fingerprint": "4600d04a1fa03d1c",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: handwritten `Default` for `Id` (needed because `Arg` and `ArgGroup` contain an `Id`): `Self(Default::default())`, which is what the derive expands to. Verus ignores the derive, so its result had to be assumed; now it is proved. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl Default for PossibleValue",
+  "status": "added",
+  "fingerprint": "c010a875cb3d9230",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: handwritten `Default` for `PossibleValue`: one `Default::default()` per field, which is what the derive expands to. Verus ignores the derive, so its result had to be assumed; now it is proved. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl Default for PossibleValue :: fn default",
+  "status": "added",
+  "fingerprint": "319d3720c525704b",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: handwritten `Default` for `PossibleValue`: one `Default::default()` per field, which is what the derive expands to. Verus ignores the derive, so its result had to be assumed; now it is proved. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl Default for Str",
+  "status": "added",
+  "fingerprint": "8ac1f00d91cf3a21",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: handwritten `Default` for `Str`: `Default::default()` of its field, which is what the derive expands to. Verus ignores the derive, so its result had to be assumed; now it is proved. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl Default for Str :: fn default",
+  "status": "added",
+  "fingerprint": "a02af405f3448e19",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: handwritten `Default` for `Str`: `Default::default()` of its field, which is what the derive expands to. Verus ignores the derive, so its result had to be assumed; now it is proved. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl Default for StyledStr",
+  "status": "added",
+  "fingerprint": "98c9709704b98638",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: handwritten `Default` for `StyledStr`: `Self(Default::default())`, which is what the derive expands to. Verus ignores the derive, so its result had to be assumed; now it is proved. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl Default for StyledStr :: fn default",
+  "status": "added",
+  "fingerprint": "4600d04a1fa03d1c",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: handwritten `Default` for `StyledStr`: `Self(Default::default())`, which is what the derive expands to. Verus ignores the derive, so its result had to be assumed; now it is proved. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl Default for ValueHint",
+  "status": "added",
+  "fingerprint": "e4f8b5494fd24ab4",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: handwritten `Default` for `ValueHint`: `Self::Unknown`, the variant that was marked `#[default]`, which is what the derive expands to. Verus ignores the derive, so its result had to be assumed; now it is proved. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl Default for ValueHint :: fn default",
+  "status": "added",
+  "fingerprint": "9d5e606c1429078c",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: handwritten `Default` for `ValueHint`: `Self::Unknown`, the variant that was marked `#[default]`, which is what the derive expands to. Verus ignores the derive, so its result had to be assumed; now it is proved. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl From for PossibleValuesParser",
+  "status": "changed",
+  "fingerprint": "7027ccfc686c5938",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change (generics only): `impl<I, T> .. where I: IntoIterator<Item = T>, T: Into<PossibleValue>` is written `impl<I> .. where I: IntoIterator, I::Item: Into<PossibleValue>`: the same set of types. Verus rejects a parameter that occurs only in a bound (no trigger covers it). The crate, its doctests and the workspace compile unchanged."
+ },
+ {
+  "key": "impl From for PossibleValuesParser :: fn from",
+  "status": "changed",
+  "fingerprint": "0ae5de30af319514",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: the chain `into_iter().map(..).collect()` is split into named steps so that the proof can refer to the iterator and the closure, as in `Arg::value_names`. Same calls in the same order. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "impl MKeyMap :: fn mut_args",
+  "status": "changed",
+  "fingerprint": "095d36a4395ebb5c",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Exec change: `std::mem::take` becomes `Vec::new()` and `std::mem::swap` (the definition of `take`), and `drain(..)` on the taken vector becomes `into_iter()`, because vstd specifies neither `take` nor `drain`. The vector is a local that is dropped afterwards, so consuming it gives the same items in the same order. Behaviour identical: `repro/review_checks` compares it with the original (debug and release), and the unit tests, doctests and differential test pass."
+ },
+ {
+  "key": "trust src/builder/value_parser.rs: #[cfg(verus_keep_ghost)] impl<I> vstd::std_specs::convert::FromSpecImpl<I> for PossibleValuesParser",
+  "status": "trust marker",
+  "fingerprint": "3fd98886d2ffcffe",
+  "reviewer": "Daphne Keyu Zhu",
+  "note": "",
+  "agent_note": "Trust marker, nothing assumed: vstd's `FromSpecImpl` for `PossibleValuesParser::from` says only that vstd's functional form of the contract is not used (`obeys_from_spec` is false). The real contract is on `from` itself and is proved. Declaration needed because vstd's `From` contract refers to this trait."
+ }
+]

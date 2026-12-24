@@ -1,0 +1,21 @@
+# Observer built against the UNTOUCHED original clap_builder: the git worktree at tag v4.6.10,
+# outside this workspace, used in place (nothing is copied or edited).
+[package]
+name = "difftest-orig"
+version = "0.0.0"
+edition = "2024"
+publish = false
+autobins = false
+
+[[bin]]
+name = "observe-orig"
+path = "../observer/main.rs"
+
+[dependencies]
+clap_builder = { path = "../../../../clap-v4.6.10-orig/clap_builder", default-features = false, features = ["std"] }
+
+[features]
+default-config = ["clap_builder/default"]
+
+# Its own workspace: Cargo cannot lock two packages named `clap_builder` 4.6.10 in one graph.
+[workspace]

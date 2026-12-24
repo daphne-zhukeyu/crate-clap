@@ -1,0 +1,796 @@
+path	kind	impl	name	location	status	evidence (and, if not verified, why)	verus-json-check
+builder::ArgAction	trait-impl-method	impl Clone for ArgAction	clone	clap_builder/src/builder/action.rs:33	verified-nospec	derived Clone, verified as-is by Verus	
+builder::ArgAction	trait-impl-method	impl Debug for ArgAction	fmt	clap_builder/src/builder/action.rs:33	verified-nospec	derived Debug, verified as-is by Verus	
+builder::ArgAction	method	impl ArgAction	takes_values	clap_builder/src/builder/action.rs:388	verified-spec	#[verus_verify] impl	ok
+builder::Arg	trait-impl-method	impl Clone for Arg	clone	clap_builder/src/builder/arg.rs:63	verified-nospec	derived Clone, verified as-is by Verus	
+builder::Arg	trait-impl-method	impl Default for Arg	default	clap_builder/src/builder/arg.rs:102	verified-spec	#[verus_verify] impl	
+builder::Arg	method	impl Arg	new	clap_builder/src/builder/arg.rs:544	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	id	clap_builder/src/builder/arg.rs:557	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	short	clap_builder/src/builder/arg.rs:622	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	long	clap_builder/src/builder/arg.rs:677	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	alias	clap_builder/src/builder/arg.rs:712	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	short_alias	clap_builder/src/builder/arg.rs:755	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	aliases	clap_builder/src/builder/arg.rs:802	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	short_aliases	clap_builder/src/builder/arg.rs:852	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	visible_alias	clap_builder/src/builder/arg.rs:907	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	visible_short_alias	clap_builder/src/builder/arg.rs:949	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	visible_aliases	clap_builder/src/builder/arg.rs:994	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	visible_short_aliases	clap_builder/src/builder/arg.rs:1041	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	index	clap_builder/src/builder/arg.rs:1145	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	trailing_var_arg	clap_builder/src/builder/arg.rs:1187	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	last	clap_builder/src/builder/arg.rs:1297	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	required	clap_builder/src/builder/arg.rs:1364	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	requires	clap_builder/src/builder/arg.rs:1443	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	exclusive	clap_builder/src/builder/arg.rs:1488	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	global	clap_builder/src/builder/arg.rs:1537	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	action	clap_builder/src/builder/arg.rs:1634	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	value_parser	clap_builder/src/builder/arg.rs:1705	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	num_args	clap_builder/src/builder/arg.rs:1875	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	value_name	clap_builder/src/builder/arg.rs:1954	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	value_names	clap_builder/src/builder/arg.rs:2039	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	value_hint	clap_builder/src/builder/arg.rs:2099	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	ignore_case	clap_builder/src/builder/arg.rs:2176	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	allow_hyphen_values	clap_builder/src/builder/arg.rs:2253	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	allow_negative_numbers	clap_builder/src/builder/arg.rs:2288	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	require_equals	clap_builder/src/builder/arg.rs:2347	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	value_delimiter	clap_builder/src/builder/arg.rs:2416	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	value_terminator	clap_builder/src/builder/arg.rs:2488	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	raw	clap_builder/src/builder/arg.rs:2534	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	default_value	clap_builder/src/builder/arg.rs:2617	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	default_values	clap_builder/src/builder/arg.rs:2661	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	default_missing_value	clap_builder/src/builder/arg.rs:2803	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	default_missing_value_os	clap_builder/src/builder/arg.rs:2826	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	default_missing_values	clap_builder/src/builder/arg.rs:2848	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	default_missing_values_os	clap_builder/src/builder/arg.rs:2871	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	help	clap_builder/src/builder/arg.rs:3143	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	long_help	clap_builder/src/builder/arg.rs:3220	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	display_order	clap_builder/src/builder/arg.rs:3300	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	help_heading	clap_builder/src/builder/arg.rs:3321	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	next_line_help	clap_builder/src/builder/arg.rs:3378	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	hide	clap_builder/src/builder/arg.rs:3427	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	hide_possible_values	clap_builder/src/builder/arg.rs:3466	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	hide_default_value	clap_builder/src/builder/arg.rs:3503	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	hide_short_help	clap_builder/src/builder/arg.rs:3659	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	hide_long_help	clap_builder/src/builder/arg.rs:3745	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	group	clap_builder/src/builder/arg.rs:3803	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	groups	clap_builder/src/builder/arg.rs:3856	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	default_value_if	clap_builder/src/builder/arg.rs:3995	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	default_values_if	clap_builder/src/builder/arg.rs:4050	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	default_value_ifs	clap_builder/src/builder/arg.rs:4195	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	default_values_ifs	clap_builder/src/builder/arg.rs:4244	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	required_unless_present	clap_builder/src/builder/arg.rs:4377	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	required_unless_present_all	clap_builder/src/builder/arg.rs:4467	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	required_unless_present_any	clap_builder/src/builder/arg.rs:4558	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	required_if_eq	clap_builder/src/builder/arg.rs:4656	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	required_if_eq_any	clap_builder/src/builder/arg.rs:4744	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	required_if_eq_all	clap_builder/src/builder/arg.rs:4834	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	requires_if	clap_builder/src/builder/arg.rs:4910	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	requires_ifs	clap_builder/src/builder/arg.rs:4996	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	conflicts_with	clap_builder/src/builder/arg.rs:5121	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	conflicts_with_all	clap_builder/src/builder/arg.rs:5195	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	overrides_with	clap_builder/src/builder/arg.rs:5249	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	overrides_with_all	clap_builder/src/builder/arg.rs:5304	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	get_id	clap_builder/src/builder/arg.rs:5316	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	get_help	clap_builder/src/builder/arg.rs:5330	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	get_long_help	clap_builder/src/builder/arg.rs:5354	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	get_display_order	clap_builder/src/builder/arg.rs:5367	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	get_help_heading	clap_builder/src/builder/arg.rs:5380	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	get_short	clap_builder/src/builder/arg.rs:5390	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	get_visible_short_aliases	clap_builder/src/builder/arg.rs:5406	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	get_all_short_aliases	clap_builder/src/builder/arg.rs:5451	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	get_short_and_visible_aliases	clap_builder/src/builder/arg.rs:5481	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	get_long	clap_builder/src/builder/arg.rs:5505	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	get_visible_aliases	clap_builder/src/builder/arg.rs:5520	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	get_all_aliases	clap_builder/src/builder/arg.rs:5565	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	get_long_and_visible_aliases	clap_builder/src/builder/arg.rs:5595	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	get_aliases	clap_builder/src/builder/arg.rs:5614	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	get_possible_values	clap_builder/src/builder/arg.rs:5656	unverified	in an impl without #[verus_verify]; collects the `Box<dyn Iterator>` that `ValueParser::possible_values` returns: a trait object without a contract	ok
+builder::Arg	method	impl Arg	get_value_names	clap_builder/src/builder/arg.rs:5679	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	get_num_args	clap_builder/src/builder/arg.rs:5690	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	get_value_delimiter	clap_builder/src/builder/arg.rs:5708	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	get_value_terminator	clap_builder/src/builder/arg.rs:5723	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	get_index	clap_builder/src/builder/arg.rs:5730	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	get_value_hint	clap_builder/src/builder/arg.rs:5747	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	get_default_values	clap_builder/src/builder/arg.rs:5802	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	is_positional	clap_builder/src/builder/arg.rs:5820	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	is_required_set	clap_builder/src/builder/arg.rs:5826	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	is_allow_hyphen_values_set	clap_builder/src/builder/arg.rs:5856	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	is_allow_negative_numbers_set	clap_builder/src/builder/arg.rs:5862	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	get_action	clap_builder/src/builder/arg.rs:5874	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	get_value_parser	clap_builder/src/builder/arg.rs:5905	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	is_global_set	clap_builder/src/builder/arg.rs:5920	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	is_next_line_help_set	clap_builder/src/builder/arg.rs:5926	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	is_hide_set	clap_builder/src/builder/arg.rs:5932	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	is_hide_default_value_set	clap_builder/src/builder/arg.rs:5938	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	is_hide_possible_values_set	clap_builder/src/builder/arg.rs:5944	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	is_hide_short_help_set	clap_builder/src/builder/arg.rs:5964	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	is_hide_long_help_set	clap_builder/src/builder/arg.rs:5970	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	is_require_equals_set	clap_builder/src/builder/arg.rs:5976	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	is_exclusive_set	clap_builder/src/builder/arg.rs:5982	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	is_trailing_var_arg_set	clap_builder/src/builder/arg.rs:5988	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	is_last_set	clap_builder/src/builder/arg.rs:5994	verified-spec	#[verus_verify] impl	ok
+builder::Arg	method	impl Arg	is_ignore_case_set	clap_builder/src/builder/arg.rs:6000	verified-spec	#[verus_verify] impl	ok
+builder::Arg	trait-impl-method	impl From for Arg	from	clap_builder/src/builder/arg.rs:6280	verified-spec	#[verus_verify] impl	
+builder::Arg	trait-impl-method	impl PartialEq for Arg	eq	clap_builder/src/builder/arg.rs:6290	verified-spec	#[verus_verify] impl; spec: PartialEqSpecImpl for Arg	
+builder::Arg	trait-impl-method	impl PartialOrd for Arg	partial_cmp	clap_builder/src/builder/arg.rs:6297	verified-spec	#[verus_verify] impl; spec: PartialOrdSpecImpl for Arg	
+builder::Arg	trait-impl-method	impl Ord for Arg	cmp	clap_builder/src/builder/arg.rs:6304	verified-spec	#[verus_verify] impl; spec: OrdSpecImpl for Arg	
+builder::Arg	trait-impl-method	impl Display for Arg	fmt	clap_builder/src/builder/arg.rs:6313	unverified	in an impl without #[verus_verify]; std formatting: `core::fmt::Formatter` is not modelled by vstd	
+builder::Arg	trait-impl-method	impl Debug for Arg	fmt	clap_builder/src/builder/arg.rs:6320	unverified	in an impl without #[verus_verify]; std formatting: `core::fmt::Formatter` is not modelled by vstd	
+builder::ArgGroup	trait-impl-method	impl Debug for ArgGroup	fmt	clap_builder/src/builder/arg_group.rs:69	verified-nospec	derived Debug, verified as-is by Verus	
+builder::ArgGroup	trait-impl-method	impl PartialEq for ArgGroup	eq	clap_builder/src/builder/arg_group.rs:69	verified-nospec	derived PartialEq, verified as-is by Verus	
+builder::ArgGroup	trait-impl-method	impl Clone for ArgGroup	clone	clap_builder/src/builder/arg_group.rs:69	verified-nospec	derived Clone, verified as-is by Verus	
+builder::ArgGroup	trait-impl-method	impl Default for ArgGroup	default	clap_builder/src/builder/arg_group.rs:83	verified-spec	#[verus_verify] impl	
+builder::ArgGroup	method	impl ArgGroup	new	clap_builder/src/builder/arg_group.rs:185	verified-spec	#[verus_verify] impl	ok
+builder::ArgGroup	method	impl ArgGroup	id	clap_builder/src/builder/arg_group.rs:205	verified-spec	#[verus_verify] impl	ok
+builder::ArgGroup	method	impl ArgGroup	arg	clap_builder/src/builder/arg_group.rs:244	verified-spec	#[verus_verify] impl	ok
+builder::ArgGroup	method	impl ArgGroup	args	clap_builder/src/builder/arg_group.rs:288	verified-spec	#[verus_verify] impl	ok
+builder::ArgGroup	method	impl ArgGroup	get_args	clap_builder/src/builder/arg_group.rs:328	verified-nospec	#[verus_verify] impl	ok
+builder::ArgGroup	method	impl ArgGroup	multiple	clap_builder/src/builder/arg_group.rs:382	verified-spec	#[verus_verify] impl	ok
+builder::ArgGroup	method	impl ArgGroup	is_multiple	clap_builder/src/builder/arg_group.rs:402	verified-spec	#[verus_verify] impl	ok
+builder::ArgGroup	method	impl ArgGroup	required	clap_builder/src/builder/arg_group.rs:455	verified-spec	#[verus_verify] impl	ok
+builder::ArgGroup	method	impl ArgGroup	requires	clap_builder/src/builder/arg_group.rs:509	verified-spec	#[verus_verify] impl	ok
+builder::ArgGroup	method	impl ArgGroup	requires_all	clap_builder/src/builder/arg_group.rs:572	verified-spec	#[verus_verify] impl	ok
+builder::ArgGroup	method	impl ArgGroup	conflicts_with	clap_builder/src/builder/arg_group.rs:645	verified-spec	#[verus_verify] impl	ok
+builder::ArgGroup	method	impl ArgGroup	conflicts_with_all	clap_builder/src/builder/arg_group.rs:707	verified-spec	#[verus_verify] impl	ok
+builder::ArgGroup	method	impl ArgGroup	get_id	clap_builder/src/builder/arg_group.rs:737	verified-spec	#[verus_verify] impl	ok
+builder::ArgGroup	method	impl ArgGroup	is_required_set	clap_builder/src/builder/arg_group.rs:744	verified-spec	#[verus_verify] impl	ok
+builder::ArgGroup	trait-impl-method	impl From for ArgGroup	from	clap_builder/src/builder/arg_group.rs:752	verified-spec	#[verus_verify] impl	
+builder::ArgPredicate	trait-impl-method	impl Debug for ArgPredicate	fmt	clap_builder/src/builder/arg_predicate.rs:8	verified-nospec	derived Debug, verified as-is by Verus	
+builder::ArgPredicate	trait-impl-method	impl Clone for ArgPredicate	clone	clap_builder/src/builder/arg_predicate.rs:8	verified-nospec	derived Clone, verified as-is by Verus	
+builder::ArgPredicate	trait-impl-method	impl PartialEq for ArgPredicate	eq	clap_builder/src/builder/arg_predicate.rs:8	verified-nospec	derived PartialEq, verified as-is by Verus	
+builder::ArgPredicate	trait-impl-method	impl From for ArgPredicate	from	clap_builder/src/builder/arg_predicate.rs:26	verified-spec	#[verus_verify] impl	
+builder::Command	trait-impl-method	impl Clone for Command	clone	clap_builder/src/builder/command.rs:77	unverified	derived Clone excluded with external_derive(Clone); derived Clone of a recursive type (`subcommands: Vec<Command>`): Verus rejects it as possibly non-terminating, so it is excluded with `external_derive(Clone)`	
+builder::Command	trait-impl-method	impl Debug for Command	fmt	clap_builder/src/builder/command.rs:77	unverified	derived Debug excluded with external_derive(Debug); derived Debug of a recursive type (`subcommands: Vec<Command>`): excluded with `external_derive(Debug)` like Clone; it is also std formatting	
+builder::Command	method	impl Command	new	clap_builder/src/builder/command.rs:629	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	arg	clap_builder/src/builder/command.rs:678	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	args	clap_builder/src/builder/command.rs:780	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	mut_arg	clap_builder/src/builder/command.rs:879	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	mut_args	clap_builder/src/builder/command.rs:943	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	mut_group	clap_builder/src/builder/command.rs:999	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	mut_subcommand	clap_builder/src/builder/command.rs:1078	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	mut_subcommands	clap_builder/src/builder/command.rs:1158	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	group	clap_builder/src/builder/command.rs:1215	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	groups	clap_builder/src/builder/command.rs:1255	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	subcommand	clap_builder/src/builder/command.rs:1312	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	subcommands	clap_builder/src/builder/command.rs:1389	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	defer	clap_builder/src/builder/command.rs:1457	unverified	in an impl without #[verus_verify]; takes a function pointer `fn(Command) -> Command`: Verus does not support function-pointer types (stored as the opaque `Deferred`)	ok
+builder::Command	method	impl Command	debug_assert	clap_builder/src/builder/command.rs:1493	unverified	in an impl without #[verus_verify]; run the whole build process (`_build_self`): it calls the deferred function pointer, recurses over the subcommands and runs `debug_asserts`	ok
+builder::Command	method	impl Command	error	clap_builder/src/builder/command.rs:1514	unverified	in an impl without #[verus_verify]; renders the usage and formats the error (`Error::format`)	ok
+builder::Command	method	impl Command	get_matches	clap_builder/src/builder/command.rs:1536	unverified	in an impl without #[verus_verify]; the parser: `std::env::args_os`, `clap_lex`, `dyn` value parsers; the first ones print and exit the process on an error	ok
+builder::Command	method	impl Command	get_matches_mut	clap_builder/src/builder/command.rs:1560	unverified	in an impl without #[verus_verify]; the parser: `std::env::args_os`, `clap_lex`, `dyn` value parsers; the first ones print and exit the process on an error	ok
+builder::Command	method	impl Command	try_get_matches	clap_builder/src/builder/command.rs:1599	unverified	in an impl without #[verus_verify]; the parser: `std::env::args_os`, `clap_lex`, `dyn` value parsers; the first ones print and exit the process on an error	ok
+builder::Command	method	impl Command	get_matches_from	clap_builder/src/builder/command.rs:1631	unverified	in an impl without #[verus_verify]; the parser: `std::env::args_os`, `clap_lex`, `dyn` value parsers; the first ones print and exit the process on an error	ok
+builder::Command	method	impl Command	try_get_matches_from	clap_builder/src/builder/command.rs:1686	unverified	in an impl without #[verus_verify]; the parser: `std::env::args_os`, `clap_lex`, `dyn` value parsers; the first ones print and exit the process on an error	ok
+builder::Command	method	impl Command	try_get_matches_from_mut	clap_builder/src/builder/command.rs:1734	unverified	in an impl without #[verus_verify]; the parser: `std::env::args_os`, `clap_lex`, `dyn` value parsers; the first ones print and exit the process on an error	ok
+builder::Command	method	impl Command	print_help	clap_builder/src/builder/command.rs:1807	unverified	in an impl without #[verus_verify]; help, usage and version rendering: templates, text wrapping, formatting, output	ok
+builder::Command	method	impl Command	print_long_help	clap_builder/src/builder/command.rs:1841	unverified	in an impl without #[verus_verify]; help, usage and version rendering: templates, text wrapping, formatting, output	ok
+builder::Command	method	impl Command	render_help	clap_builder/src/builder/command.rs:1877	unverified	in an impl without #[verus_verify]; help, usage and version rendering: templates, text wrapping, formatting, output	ok
+builder::Command	method	impl Command	render_long_help	clap_builder/src/builder/command.rs:1910	unverified	in an impl without #[verus_verify]; help, usage and version rendering: templates, text wrapping, formatting, output	ok
+builder::Command	method	impl Command	render_version	clap_builder/src/builder/command.rs:1970	unverified	in an impl without #[verus_verify]; help, usage and version rendering: templates, text wrapping, formatting, output	ok
+builder::Command	method	impl Command	render_long_version	clap_builder/src/builder/command.rs:1995	unverified	in an impl without #[verus_verify]; help, usage and version rendering: templates, text wrapping, formatting, output	ok
+builder::Command	method	impl Command	render_usage	clap_builder/src/builder/command.rs:2016	unverified	in an impl without #[verus_verify]; help, usage and version rendering: templates, text wrapping, formatting, output	ok
+builder::Command	method	impl Command	no_binary_name	clap_builder/src/builder/command.rs:2071	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	ignore_errors	clap_builder/src/builder/command.rs:2115	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	args_override_self	clap_builder/src/builder/command.rs:2147	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	dont_delimit_trailing_values	clap_builder/src/builder/command.rs:2192	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	color	clap_builder/src/builder/command.rs:2247	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	styles	clap_builder/src/builder/command.rs:2299	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	term_width	clap_builder/src/builder/command.rs:2344	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	max_term_width	clap_builder/src/builder/command.rs:2388	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	disable_version_flag	clap_builder/src/builder/command.rs:2449	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	propagate_version	clap_builder/src/builder/command.rs:2491	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	next_line_help	clap_builder/src/builder/command.rs:2525	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	disable_help_flag	clap_builder/src/builder/command.rs:2592	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	disable_help_subcommand	clap_builder/src/builder/command.rs:2635	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	disable_colored_help	clap_builder/src/builder/command.rs:2669	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	help_expected	clap_builder/src/builder/command.rs:2731	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	hide_possible_values	clap_builder/src/builder/command.rs:2770	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	infer_long_args	clap_builder/src/builder/command.rs:2807	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	infer_subcommands	clap_builder/src/builder/command.rs:2869	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	name	clap_builder/src/builder/command.rs:2901	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	bin_name	clap_builder/src/builder/command.rs:2945	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	display_name	clap_builder/src/builder/command.rs:2971	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	author	clap_builder/src/builder/command.rs:3012	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	about	clap_builder/src/builder/command.rs:3042	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	long_about	clap_builder/src/builder/command.rs:3082	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	after_help	clap_builder/src/builder/command.rs:3114	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	after_long_help	clap_builder/src/builder/command.rs:3147	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	before_help	clap_builder/src/builder/command.rs:3177	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	before_long_help	clap_builder/src/builder/command.rs:3208	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	version	clap_builder/src/builder/command.rs:3244	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	long_version	clap_builder/src/builder/command.rs:3285	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	override_usage	clap_builder/src/builder/command.rs:3345	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	override_help	clap_builder/src/builder/command.rs:3396	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	help_template	clap_builder/src/builder/command.rs:3474	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	flatten_help	clap_builder/src/builder/command.rs:3548	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	next_help_heading	clap_builder/src/builder/command.rs:3578	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	next_display_order	clap_builder/src/builder/command.rs:3597	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	arg_required_else_help	clap_builder/src/builder/command.rs:3626	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	allow_missing_positional	clap_builder/src/builder/command.rs:3801	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	short_flag	clap_builder/src/builder/command.rs:3849	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	long_flag	clap_builder/src/builder/command.rs:3898	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	alias	clap_builder/src/builder/command.rs:3947	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	short_flag_alias	clap_builder/src/builder/command.rs:3987	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	long_flag_alias	clap_builder/src/builder/command.rs:4024	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	aliases	clap_builder/src/builder/command.rs:4085	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	short_flag_aliases	clap_builder/src/builder/command.rs:4133	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	long_flag_aliases	clap_builder/src/builder/command.rs:4188	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	visible_alias	clap_builder/src/builder/command.rs:4261	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	visible_short_flag_alias	clap_builder/src/builder/command.rs:4304	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	visible_long_flag_alias	clap_builder/src/builder/command.rs:4344	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	visible_aliases	clap_builder/src/builder/command.rs:4404	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	visible_short_flag_aliases	clap_builder/src/builder/command.rs:4448	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	visible_long_flag_aliases	clap_builder/src/builder/command.rs:4499	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	display_order	clap_builder/src/builder/command.rs:4585	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	hide	clap_builder/src/builder/command.rs:4610	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	subcommand_required	clap_builder/src/builder/command.rs:4641	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	allow_external_subcommands	clap_builder/src/builder/command.rs:4701	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	external_subcommand_value_parser	clap_builder/src/builder/command.rs:4781	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	args_conflicts_with_subcommands	clap_builder/src/builder/command.rs:4816	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	subcommand_precedence_over_arg	clap_builder/src/builder/command.rs:4880	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	subcommand_negates_reqs	clap_builder/src/builder/command.rs:4943	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	multicall	clap_builder/src/builder/command.rs:5085	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	subcommand_value_name	clap_builder/src/builder/command.rs:5163	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	subcommand_help_heading	clap_builder/src/builder/command.rs:5238	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_display_name	clap_builder/src/builder/command.rs:5300	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_bin_name	clap_builder/src/builder/command.rs:5314	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	set_bin_name	clap_builder/src/builder/command.rs:5338	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_name	clap_builder/src/builder/command.rs:5345	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_name_and_visible_aliases	clap_builder/src/builder/command.rs:5361	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_version	clap_builder/src/builder/command.rs:5383	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_long_version	clap_builder/src/builder/command.rs:5397	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_display_order	clap_builder/src/builder/command.rs:5410	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_author	clap_builder/src/builder/command.rs:5424	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_short_flag	clap_builder/src/builder/command.rs:5431	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_long_flag	clap_builder/src/builder/command.rs:5445	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_about	clap_builder/src/builder/command.rs:5461	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_long_about	clap_builder/src/builder/command.rs:5477	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_overridden_usage	clap_builder/src/builder/command.rs:5493	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	is_flatten_help_set	clap_builder/src/builder/command.rs:5500	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_next_help_heading	clap_builder/src/builder/command.rs:5514	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_visible_aliases	clap_builder/src/builder/command.rs:5527	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_visible_short_flag_aliases	clap_builder/src/builder/command.rs:5559	verified-nospec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_visible_long_flag_aliases	clap_builder/src/builder/command.rs:5568	verified-nospec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_all_aliases	clap_builder/src/builder/command.rs:5591	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_all_short_flag_aliases	clap_builder/src/builder/command.rs:5616	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_all_long_flag_aliases	clap_builder/src/builder/command.rs:5638	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_aliases	clap_builder/src/builder/command.rs:5649	verified-nospec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_color	clap_builder/src/builder/command.rs:5680	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_styles	clap_builder/src/builder/command.rs:5709	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_subcommands	clap_builder/src/builder/command.rs:5725	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_subcommands_mut	clap_builder/src/builder/command.rs:5740	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	has_subcommands	clap_builder/src/builder/command.rs:5747	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_subcommand_help_heading	clap_builder/src/builder/command.rs:5761	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_subcommand_value_name	clap_builder/src/builder/command.rs:5775	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_before_help	clap_builder/src/builder/command.rs:5789	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_before_long_help	clap_builder/src/builder/command.rs:5803	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_after_help	clap_builder/src/builder/command.rs:5817	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_after_long_help	clap_builder/src/builder/command.rs:5831	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	find_subcommand	clap_builder/src/builder/command.rs:5855	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	find_subcommand_mut	clap_builder/src/builder/command.rs:5898	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_groups	clap_builder/src/builder/command.rs:5937	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_arguments	clap_builder/src/builder/command.rs:5950	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_positionals	clap_builder/src/builder/command.rs:5970	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_opts	clap_builder/src/builder/command.rs:5994	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_arg_conflicts_with	clap_builder/src/builder/command.rs:6014	unverified	in an impl without #[verus_verify]; recursion over the subcommands and `Chain`/`flat_map` (in `get_global_arg_conflicts_with`), without contracts in vstd; it panics for a conflict with an unknown id	ok
+builder::Command	method	impl Command	is_no_binary_name_set	clap_builder/src/builder/command.rs:6103	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	is_dont_delimit_trailing_values_set	clap_builder/src/builder/command.rs:6115	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	is_disable_version_flag_set	clap_builder/src/builder/command.rs:6125	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	is_propagate_version_set	clap_builder/src/builder/command.rs:6132	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	is_next_line_help_set	clap_builder/src/builder/command.rs:6138	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	is_disable_help_flag_set	clap_builder/src/builder/command.rs:6144	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	is_disable_help_subcommand_set	clap_builder/src/builder/command.rs:6150	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	is_disable_colored_help_set	clap_builder/src/builder/command.rs:6156	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	is_arg_required_else_help_set	clap_builder/src/builder/command.rs:6191	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	is_allow_missing_positional_set	clap_builder/src/builder/command.rs:6233	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	is_hide_set	clap_builder/src/builder/command.rs:6239	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	is_subcommand_required_set	clap_builder/src/builder/command.rs:6245	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	is_allow_external_subcommands_set	clap_builder/src/builder/command.rs:6251	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	get_external_subcommand_value_parser	clap_builder/src/builder/command.rs:6277	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	is_args_conflicts_with_subcommands_set	clap_builder/src/builder/command.rs:6292	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	is_subcommand_precedence_over_arg_set	clap_builder/src/builder/command.rs:6304	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	is_subcommand_negates_reqs_set	clap_builder/src/builder/command.rs:6310	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	is_multicall_set	clap_builder/src/builder/command.rs:6316	verified-spec	#[verus_verify] impl	ok
+builder::Command	method	impl Command	build	clap_builder/src/builder/command.rs:6416	unverified	in an impl without #[verus_verify]; run the whole build process (`_build_self`): it calls the deferred function pointer, recurses over the subcommands and runs `debug_asserts`	ok
+builder::Command	trait-impl-method	impl Default for Command	default	clap_builder/src/builder/command.rs:7612	verified-spec	#[verus_verify] impl	
+builder::Command	trait-impl-method	impl Index for Command	index	clap_builder/src/builder/command.rs:7682	verified-spec	#[verus_verify] impl	
+builder::Command	trait-impl-method	impl From for Command	from	clap_builder/src/builder/command.rs:7688	unverified	in an impl without #[verus_verify]; `From<&Command>` clones, and `Command`'s Clone is excluded (recursive type, see `clone`)	
+builder::Command	trait-impl-method	impl Display for Command	fmt	clap_builder/src/builder/command.rs:7694	unverified	in an impl without #[verus_verify]; std formatting: `core::fmt::Formatter` is not modelled by vstd	
+builder::OsStr	trait-impl-method	impl PartialOrd for OsStr	partial_cmp	clap_builder/src/builder/os_str.rs:15	unverified	derived PartialOrd: Verus ignores this derive; derived Hash/Ord/PartialOrd: Verus ignores these derives, and vstd specifies neither string ordering nor hashing (`ValueSource`'s order is assumed in trusted.rs, because verified code compares sources)	
+builder::OsStr	trait-impl-method	impl Clone for OsStr	clone	clap_builder/src/builder/os_str.rs:15	verified-nospec	derived Clone, verified as-is by Verus	
+builder::OsStr	trait-impl-method	impl Default for OsStr	default	clap_builder/src/builder/os_str.rs:15	unverified	derived Default: Verus ignores this derive; derived Default: Verus ignores this derive, and no verified code calls it	
+builder::OsStr	trait-impl-method	impl Hash for OsStr	hash	clap_builder/src/builder/os_str.rs:15	unverified	derived Hash: Verus ignores this derive; derived Hash/Ord/PartialOrd: Verus ignores these derives, and vstd specifies neither string ordering nor hashing (`ValueSource`'s order is assumed in trusted.rs, because verified code compares sources)	
+builder::OsStr	trait-impl-method	impl PartialEq for OsStr	eq	clap_builder/src/builder/os_str.rs:15	verified-nospec	derived PartialEq, verified as-is by Verus	
+builder::OsStr	trait-impl-method	impl Ord for OsStr	cmp	clap_builder/src/builder/os_str.rs:15	unverified	derived Ord: Verus ignores this derive; derived Hash/Ord/PartialOrd: Verus ignores these derives, and vstd specifies neither string ordering nor hashing (`ValueSource`'s order is assumed in trusted.rs, because verified code compares sources)	
+builder::OsStr	method	impl OsStr	as_os_str	clap_builder/src/builder/os_str.rs:95	verified-spec	#[verus_verify] impl	ok
+builder::OsStr	method	impl OsStr	to_os_string	clap_builder/src/builder/os_str.rs:104	verified-spec	#[verus_verify] impl	ok
+builder::OsStr	trait-impl-method	impl From for OsStr	from	clap_builder/src/builder/os_str.rs:111	verified-spec	#[verus_verify] impl; spec: FromSpecImpl<&OsStr> for OsStr	
+builder::Str	trait-impl-method	impl From for OsStr	from	clap_builder/src/builder/os_str.rs:129	verified-spec	#[verus_verify] impl; spec: FromSpecImpl<Str> for OsStr	
+builder::Str	trait-impl-method	impl From for OsStr	from	clap_builder/src/builder/os_str.rs:136	verified-spec	#[verus_verify] impl; spec: FromSpecImpl<&Str> for OsStr	
+builder::OsStr	trait-impl-method	impl From for OsStr	from	clap_builder/src/builder/os_str.rs:174	verified-spec	#[verus_verify] impl; spec: FromSpecImpl<&OsStr> for OsStr	
+builder::OsStr	trait-impl-method	impl From for OsStr	from	clap_builder/src/builder/os_str.rs:181	verified-spec	#[verus_verify] impl; spec: FromSpecImpl<&&'static std::ffi::OsStr> for OsStr	
+builder::OsStr	trait-impl-method	impl From for OsStr	from	clap_builder/src/builder/os_str.rs:188	verified-spec	#[verus_verify] impl; spec: FromSpecImpl<&'static str> for OsStr	
+builder::OsStr	trait-impl-method	impl From for OsStr	from	clap_builder/src/builder/os_str.rs:195	verified-spec	#[verus_verify] impl; spec: FromSpecImpl<&&'static str> for OsStr	
+builder::OsStr	trait-impl-method	impl From for std::ffi::OsString	from	clap_builder/src/builder/os_str.rs:213	verified-spec	#[verus_verify] impl	
+builder::OsStr	trait-impl-method	impl From for std::path::PathBuf	from	clap_builder/src/builder/os_str.rs:219	unverified	in an impl without #[verus_verify]; `PathBuf` is opaque (only its conversion from `OsString` is declared, without promises): there is nothing to state about the result	
+builder::OsStr	trait-impl-method	impl Debug for OsStr	fmt	clap_builder/src/builder/os_str.rs:226	unverified	in an impl without #[verus_verify]; std formatting: `core::fmt::Formatter` is not modelled by vstd	
+builder::OsStr	trait-impl-method	impl Deref for OsStr	deref	clap_builder/src/builder/os_str.rs:237	verified-spec	#[verus_verify] impl	
+builder::OsStr	trait-impl-method	impl AsRef for OsStr	as_ref	clap_builder/src/builder/os_str.rs:245	verified-spec	#[verus_verify] impl; spec: AsRefSpecImpl<std::ffi::OsStr> for OsStr	
+builder::OsStr	trait-impl-method	impl AsRef for OsStr	as_ref	clap_builder/src/builder/os_str.rs:252	unverified	in an impl without #[verus_verify]; `AsRef<Path>` (`Path::new`: `Path` is opaque) and, for `Str`, `AsRef<std::ffi::OsStr>`: not attempted (`(**self).as_ref()` could be verified like `OsStr: AsRef<std::ffi::OsStr>`)	
+builder::OsStr	trait-impl-method	impl Borrow for OsStr	borrow	clap_builder/src/builder/os_str.rs:260	verified-spec	#[verus_verify] impl; spec: BorrowSpecImpl<std::ffi::OsStr> for OsStr	
+builder::OsStr	trait-impl-method	impl PartialEq for OsStr	eq	clap_builder/src/builder/os_str.rs:268	verified-spec	#[verus_verify] impl; spec: PartialEqSpecImpl<str> for OsStr	
+builder::OsStr	trait-impl-method	impl PartialEq for str	eq	clap_builder/src/builder/os_str.rs:278	verified-spec	#[verus_verify] impl; spec: PartialEqSpecImpl<OsStr> for str	
+builder::OsStr	trait-impl-method	impl PartialEq for OsStr	eq	clap_builder/src/builder/os_str.rs:289	verified-spec	#[verus_verify] impl; spec: PartialEqSpecImpl<&str> for OsStr	
+builder::OsStr	trait-impl-method	impl PartialEq for &str	eq	clap_builder/src/builder/os_str.rs:299	verified-spec	#[verus_verify] impl; spec: PartialEqSpecImpl<OsStr> for &str	
+builder::OsStr	trait-impl-method	impl PartialEq for OsStr	eq	clap_builder/src/builder/os_str.rs:310	verified-spec	#[verus_verify] impl; spec: PartialEqSpecImpl<&std::ffi::OsStr> for OsStr	
+builder::OsStr	trait-impl-method	impl PartialEq for &std::ffi::OsStr	eq	clap_builder/src/builder/os_str.rs:320	verified-spec	#[verus_verify] impl; spec: PartialEqSpecImpl<OsStr> for &std::ffi::OsStr	
+builder::OsStr	trait-impl-method	impl PartialEq for OsStr	eq	clap_builder/src/builder/os_str.rs:360	verified-spec	#[verus_verify] impl; spec: PartialEqSpecImpl<String> for OsStr	
+builder::OsStr	trait-impl-method	impl PartialEq for String	eq	clap_builder/src/builder/os_str.rs:370	verified-spec	#[verus_verify] impl; spec: PartialEqSpecImpl<OsStr> for String	
+builder::OsStr	trait-impl-method	impl PartialEq for OsStr	eq	clap_builder/src/builder/os_str.rs:381	verified-spec	#[verus_verify] impl; spec: PartialEqSpecImpl<std::ffi::OsString> for OsStr	
+builder::OsStr	trait-impl-method	impl PartialEq for std::ffi::OsString	eq	clap_builder/src/builder/os_str.rs:391	verified-spec	#[verus_verify] impl; spec: PartialEqSpecImpl<OsStr> for std::ffi::OsString	
+builder::PossibleValue	trait-impl-method	impl Clone for PossibleValue	clone	clap_builder/src/builder/possible_value.rs:45	verified-nospec	derived Clone, verified as-is by Verus	
+builder::PossibleValue	trait-impl-method	impl Debug for PossibleValue	fmt	clap_builder/src/builder/possible_value.rs:45	verified-nospec	derived Debug, verified as-is by Verus	
+builder::PossibleValue	trait-impl-method	impl PartialEq for PossibleValue	eq	clap_builder/src/builder/possible_value.rs:45	verified-nospec	derived PartialEq, verified as-is by Verus	
+builder::PossibleValue	trait-impl-method	impl Default for PossibleValue	default	clap_builder/src/builder/possible_value.rs:62	verified-spec	#[verus_verify] impl	
+builder::PossibleValue	method	impl PossibleValue	new	clap_builder/src/builder/possible_value.rs:149	verified-spec	#[verus_verify] impl	ok
+builder::PossibleValue	method	impl PossibleValue	help	clap_builder/src/builder/possible_value.rs:183	verified-spec	#[verus_verify] impl	ok
+builder::PossibleValue	method	impl PossibleValue	hide	clap_builder/src/builder/possible_value.rs:212	verified-spec	#[verus_verify] impl	ok
+builder::PossibleValue	method	impl PossibleValue	alias	clap_builder/src/builder/possible_value.rs:241	verified-spec	#[verus_verify] impl	ok
+builder::PossibleValue	method	impl PossibleValue	aliases	clap_builder/src/builder/possible_value.rs:281	verified-spec	#[verus_verify] impl	ok
+builder::PossibleValue	method	impl PossibleValue	get_name	clap_builder/src/builder/possible_value.rs:302	verified-spec	#[verus_verify] impl	ok
+builder::PossibleValue	method	impl PossibleValue	get_help	clap_builder/src/builder/possible_value.rs:316	verified-spec	#[verus_verify] impl	ok
+builder::PossibleValue	method	impl PossibleValue	is_hide_set	clap_builder/src/builder/possible_value.rs:323	verified-spec	#[verus_verify] impl	ok
+builder::PossibleValue	method	impl PossibleValue	get_name_and_aliases	clap_builder/src/builder/possible_value.rs:355	unverified	in an impl without #[verus_verify]; returns `iter::once(..).chain(..)`: `Chain` has no contract in vstd (`matches`, its only caller here, is verified with a loop instead)	ok
+builder::PossibleValue	method	impl PossibleValue	matches	clap_builder/src/builder/possible_value.rs:380	verified-spec	#[verus_verify] impl	ok
+builder::PossibleValue	trait-impl-method	impl From for PossibleValue	from	clap_builder/src/builder/possible_value.rs:426	verified-spec	#[verus_verify] impl	
+builder::ValueRange	trait-impl-method	impl Hash for ValueRange	hash	clap_builder/src/builder/range.rs:5	unverified	derived Hash: Verus ignores this derive; derived Hash/Ord/PartialOrd: Verus ignores these derives, and vstd specifies neither string ordering nor hashing (`ValueSource`'s order is assumed in trusted.rs, because verified code compares sources)	
+builder::ValueRange	trait-impl-method	impl Clone for ValueRange	clone	clap_builder/src/builder/range.rs:5	verified-nospec	derived Clone, verified as-is by Verus	
+builder::ValueRange	trait-impl-method	impl PartialEq for ValueRange	eq	clap_builder/src/builder/range.rs:5	verified-nospec	derived PartialEq, verified as-is by Verus	
+builder::ValueRange	method	impl ValueRange	new	clap_builder/src/builder/range.rs:116	verified-spec	#[verus_verify] impl	ok
+builder::ValueRange	method	impl ValueRange	min_values	clap_builder/src/builder/range.rs:136	verified-spec	#[verus_verify] impl	ok
+builder::ValueRange	method	impl ValueRange	max_values	clap_builder/src/builder/range.rs:142	verified-spec	#[verus_verify] impl	ok
+builder::ValueRange	method	impl ValueRange	takes_values	clap_builder/src/builder/range.rs:160	verified-spec	#[verus_verify] impl	ok
+builder::ValueRange	trait-impl-method	impl RangeBounds for ValueRange	start_bound	clap_builder/src/builder/range.rs:278	verified-spec	#[verus_verify] impl; spec: RangeBoundsSpecImpl<usize> for ValueRange	
+builder::ValueRange	trait-impl-method	impl RangeBounds for ValueRange	end_bound	clap_builder/src/builder/range.rs:282	verified-spec	#[verus_verify] impl; spec: RangeBoundsSpecImpl<usize> for ValueRange	
+builder::ValueRange	trait-impl-method	impl Default for ValueRange	default	clap_builder/src/builder/range.rs:291	verified-spec	#[verus_verify] impl	
+builder::ValueRange	trait-impl-method	impl From for ValueRange	from	clap_builder/src/builder/range.rs:298	verified-spec	#[verus_verify] impl; spec: FromSpecImpl<usize> for ValueRange	
+builder::ValueRange	trait-impl-method	impl From for ValueRange	from	clap_builder/src/builder/range.rs:304	trusted	assume_specification[<crate::builder::ValueRange as From< core::ops::Range<usize>, >>::from]	
+builder::ValueRange	trait-impl-method	impl From for ValueRange	from	clap_builder/src/builder/range.rs:313	verified-spec	#[verus_verify] impl; spec: FromSpecImpl<std::ops::RangeFull> for ValueRange	
+builder::ValueRange	trait-impl-method	impl From for ValueRange	from	clap_builder/src/builder/range.rs:320	verified-spec	#[verus_verify] impl; spec: FromSpecImpl<std::ops::RangeFrom<usize>> for ValueRange	
+builder::ValueRange	trait-impl-method	impl From for ValueRange	from	clap_builder/src/builder/range.rs:329	verified-spec	#[verus_verify] impl; spec: FromSpecImpl<std::ops::RangeTo<usize>> for ValueRange	
+builder::ValueRange	trait-impl-method	impl From for ValueRange	from	clap_builder/src/builder/range.rs:337	trusted	assume_specification[<crate::builder::ValueRange as From< core::ops::RangeInclusive<usize>, >>::from]	
+builder::ValueRange	trait-impl-method	impl From for ValueRange	from	clap_builder/src/builder/range.rs:346	verified-spec	#[verus_verify] impl; spec: FromSpecImpl<std::ops::RangeToInclusive<usize>> for ValueRange	
+builder::ValueRange	trait-impl-method	impl Display for ValueRange	fmt	clap_builder/src/builder/range.rs:354	unverified	in an impl without #[verus_verify]; std formatting: `core::fmt::Formatter` is not modelled by vstd	
+builder::ValueRange	trait-impl-method	impl Debug for ValueRange	fmt	clap_builder/src/builder/range.rs:368	unverified	in an impl without #[verus_verify]; std formatting: `core::fmt::Formatter` is not modelled by vstd	
+builder::Resettable	trait-impl-method	impl PartialEq for Resettable	eq	clap_builder/src/builder/resettable.rs:34	verified-nospec	derived PartialEq, verified as-is by Verus	
+builder::Resettable	trait-impl-method	impl Debug for Resettable	fmt	clap_builder/src/builder/resettable.rs:34	verified-nospec	derived Debug, verified as-is by Verus	
+builder::Resettable	trait-impl-method	impl Clone for Resettable	clone	clap_builder/src/builder/resettable.rs:34	verified-nospec	derived Clone, verified as-is by Verus	
+builder::Resettable	trait-impl-method	impl PartialOrd for Resettable	partial_cmp	clap_builder/src/builder/resettable.rs:34	unverified	derived PartialOrd: Verus ignores this derive; derived Hash/Ord/PartialOrd: Verus ignores these derives, and vstd specifies neither string ordering nor hashing (`ValueSource`'s order is assumed in trusted.rs, because verified code compares sources)	
+builder::Resettable	trait-impl-method	impl Hash for Resettable	hash	clap_builder/src/builder/resettable.rs:34	unverified	derived Hash: Verus ignores this derive; derived Hash/Ord/PartialOrd: Verus ignores these derives, and vstd specifies neither string ordering nor hashing (`ValueSource`'s order is assumed in trusted.rs, because verified code compares sources)	
+builder::Resettable	trait-impl-method	impl Ord for Resettable	cmp	clap_builder/src/builder/resettable.rs:34	unverified	derived Ord: Verus ignores this derive; derived Hash/Ord/PartialOrd: Verus ignores these derives, and vstd specifies neither string ordering nor hashing (`ValueSource`'s order is assumed in trusted.rs, because verified code compares sources)	
+builder::Resettable	trait-impl-method	impl From for Resettable	from	clap_builder/src/builder/resettable.rs:69	verified-spec	#[verus_verify] impl; spec: FromSpecImpl<T> for Resettable<T>	
+builder::Resettable	trait-impl-method	impl From for Resettable	from	clap_builder/src/builder/resettable.rs:76	verified-spec	#[verus_verify] impl; spec: FromSpecImpl<Option<T>> for Resettable<T>	
+builder::IntoResettable	trait-method (required)	trait IntoResettable	into_resettable	clap_builder/src/builder/resettable.rs:88	verified-nospec	#[verus_verify] impl	
+Option	trait-impl-method	impl IntoResettable for Option	into_resettable	clap_builder/src/builder/resettable.rs:94	verified-spec	#[verus_verify] impl	
+Option	trait-impl-method	impl IntoResettable for Option	into_resettable	clap_builder/src/builder/resettable.rs:105	verified-spec	#[verus_verify] impl	
+builder::ArgAction	trait-impl-method	impl IntoResettable for Option	into_resettable	clap_builder/src/builder/resettable.rs:116	verified-spec	#[verus_verify] impl	
+Option	trait-impl-method	impl IntoResettable for Option	into_resettable	clap_builder/src/builder/resettable.rs:127	verified-spec	#[verus_verify] impl	
+Option	trait-impl-method	impl IntoResettable for Option	into_resettable	clap_builder/src/builder/resettable.rs:138	verified-spec	#[verus_verify] impl	
+Option	trait-impl-method	impl IntoResettable for Option	into_resettable	clap_builder/src/builder/resettable.rs:156	verified-spec	#[verus_verify] impl	
+builder::OsStr	trait-impl-method	impl IntoResettable for Option	into_resettable	clap_builder/src/builder/resettable.rs:173	verified-spec	#[verus_verify] impl	
+builder::Str	trait-impl-method	impl IntoResettable for Option	into_resettable	clap_builder/src/builder/resettable.rs:190	verified-spec	#[verus_verify] impl	
+Resettable	trait-impl-method	impl IntoResettable for Resettable	into_resettable	clap_builder/src/builder/resettable.rs:201	verified-spec	#[verus_verify] impl	
+char	trait-impl-method	impl IntoResettable for char	into_resettable	clap_builder/src/builder/resettable.rs:209	verified-spec	#[verus_verify] impl	
+usize	trait-impl-method	impl IntoResettable for usize	into_resettable	clap_builder/src/builder/resettable.rs:217	verified-spec	#[verus_verify] impl	
+builder::ArgAction	trait-impl-method	impl IntoResettable for crate::builder::ArgAction	into_resettable	clap_builder/src/builder/resettable.rs:225	verified-spec	#[verus_verify] impl	
+crate::builder::ValueHint	trait-impl-method	impl IntoResettable for crate::builder::ValueHint	into_resettable	clap_builder/src/builder/resettable.rs:233	verified-spec	#[verus_verify] impl	
+I	trait-impl-method	impl IntoResettable for I	into_resettable	clap_builder/src/builder/resettable.rs:247	verified-spec	#[verus_verify] impl	
+I	trait-impl-method	impl IntoResettable for I	into_resettable	clap_builder/src/builder/resettable.rs:261	verified-spec	#[verus_verify] impl	
+I	trait-impl-method	impl IntoResettable for I	into_resettable	clap_builder/src/builder/resettable.rs:275	verified-spec	#[verus_verify] impl	
+I	trait-impl-method	impl IntoResettable for I	into_resettable	clap_builder/src/builder/resettable.rs:289	verified-spec	#[verus_verify] impl	
+I	trait-impl-method	impl IntoResettable for I	into_resettable	clap_builder/src/builder/resettable.rs:303	verified-spec	#[verus_verify] impl	
+I	trait-impl-method	impl IntoResettable for I	into_resettable	clap_builder/src/builder/resettable.rs:317	verified-spec	#[verus_verify] impl	
+I	trait-impl-method	impl IntoResettable for I	into_resettable	clap_builder/src/builder/resettable.rs:331	verified-spec	#[verus_verify] impl	
+builder::Str	trait-impl-method	impl Ord for Str	cmp	clap_builder/src/builder/str.rs:15	unverified	derived Ord: Verus ignores this derive; derived Hash/Ord/PartialOrd: Verus ignores these derives, and vstd specifies neither string ordering nor hashing (`ValueSource`'s order is assumed in trusted.rs, because verified code compares sources)	
+builder::Str	trait-impl-method	impl PartialOrd for Str	partial_cmp	clap_builder/src/builder/str.rs:15	unverified	derived PartialOrd: Verus ignores this derive; derived Hash/Ord/PartialOrd: Verus ignores these derives, and vstd specifies neither string ordering nor hashing (`ValueSource`'s order is assumed in trusted.rs, because verified code compares sources)	
+builder::Str	trait-impl-method	impl Hash for Str	hash	clap_builder/src/builder/str.rs:15	unverified	derived Hash: Verus ignores this derive; derived Hash/Ord/PartialOrd: Verus ignores these derives, and vstd specifies neither string ordering nor hashing (`ValueSource`'s order is assumed in trusted.rs, because verified code compares sources)	
+builder::Str	trait-impl-method	impl PartialEq for Str	eq	clap_builder/src/builder/str.rs:15	verified-nospec	derived PartialEq, verified as-is by Verus	
+builder::Str	trait-impl-method	impl Clone for Str	clone	clap_builder/src/builder/str.rs:15	verified-nospec	derived Clone, verified as-is by Verus	
+builder::Str	trait-impl-method	impl Default for Str	default	clap_builder/src/builder/str.rs:24	verified-spec	#[verus_verify] impl	
+builder::Str	method	impl Str	as_str	clap_builder/src/builder/str.rs:104	verified-spec	#[verus_verify] impl	ok
+builder::Str	trait-impl-method	impl From for Str	from	clap_builder/src/builder/str.rs:111	verified-spec	#[verus_verify] impl; spec: FromSpecImpl<&Str> for Str	
+builder::Str	trait-impl-method	impl From for Str	from	clap_builder/src/builder/str.rs:132	verified-spec	#[verus_verify] impl; spec: FromSpecImpl<&'static str> for Str	
+builder::Str	trait-impl-method	impl From for Str	from	clap_builder/src/builder/str.rs:139	verified-spec	#[verus_verify] impl; spec: FromSpecImpl<&&'static str> for Str	
+builder::Str	trait-impl-method	impl From for String	from	clap_builder/src/builder/str.rs:157	verified-spec	#[verus_verify] impl	
+builder::Str	trait-impl-method	impl From for Vec	from	clap_builder/src/builder/str.rs:165	verified-spec	#[verus_verify] impl	
+builder::Str	trait-impl-method	impl From for std::ffi::OsString	from	clap_builder/src/builder/str.rs:173	verified-spec	#[verus_verify] impl	
+builder::Str	trait-impl-method	impl From for std::path::PathBuf	from	clap_builder/src/builder/str.rs:179	unverified	in an impl without #[verus_verify]; `PathBuf` is opaque (only its conversion from `OsString` is declared, without promises): there is nothing to state about the result	
+builder::Str	trait-impl-method	impl Display for Str	fmt	clap_builder/src/builder/str.rs:186	unverified	in an impl without #[verus_verify]; std formatting: `core::fmt::Formatter` is not modelled by vstd	
+builder::Str	trait-impl-method	impl Debug for Str	fmt	clap_builder/src/builder/str.rs:193	unverified	in an impl without #[verus_verify]; std formatting: `core::fmt::Formatter` is not modelled by vstd	
+builder::Str	trait-impl-method	impl Deref for Str	deref	clap_builder/src/builder/str.rs:204	verified-spec	#[verus_verify] impl	
+builder::Str	trait-impl-method	impl AsRef for Str	as_ref	clap_builder/src/builder/str.rs:214	verified-spec	#[verus_verify] impl; spec: AsRefSpecImpl<str> for Str	
+builder::Str	trait-impl-method	impl AsRef for Str	as_ref	clap_builder/src/builder/str.rs:222	verified-spec	#[verus_verify] impl; spec: AsRefSpecImpl<[u8]> for Str	
+builder::Str	trait-impl-method	impl AsRef for Str	as_ref	clap_builder/src/builder/str.rs:229	unverified	in an impl without #[verus_verify]; `AsRef<Path>` (`Path::new`: `Path` is opaque) and, for `Str`, `AsRef<std::ffi::OsStr>`: not attempted (`(**self).as_ref()` could be verified like `OsStr: AsRef<std::ffi::OsStr>`)	
+builder::Str	trait-impl-method	impl AsRef for Str	as_ref	clap_builder/src/builder/str.rs:236	unverified	in an impl without #[verus_verify]; `AsRef<Path>` (`Path::new`: `Path` is opaque) and, for `Str`, `AsRef<std::ffi::OsStr>`: not attempted (`(**self).as_ref()` could be verified like `OsStr: AsRef<std::ffi::OsStr>`)	
+builder::Str	trait-impl-method	impl Borrow for Str	borrow	clap_builder/src/builder/str.rs:244	verified-spec	#[verus_verify] impl; spec: BorrowSpecImpl<str> for Str	
+builder::Str	trait-impl-method	impl PartialEq for Str	eq	clap_builder/src/builder/str.rs:252	verified-spec	#[verus_verify] impl; spec: PartialEqSpecImpl<str> for Str	
+builder::Str	trait-impl-method	impl PartialEq for str	eq	clap_builder/src/builder/str.rs:259	verified-spec	#[verus_verify] impl; spec: PartialEqSpecImpl<Str> for str	
+builder::Str	trait-impl-method	impl PartialEq for Str	eq	clap_builder/src/builder/str.rs:267	verified-spec	#[verus_verify] impl; spec: PartialEqSpecImpl<&str> for Str	
+builder::Str	trait-impl-method	impl PartialEq for &str	eq	clap_builder/src/builder/str.rs:274	verified-spec	#[verus_verify] impl; spec: PartialEqSpecImpl<Str> for &str	
+builder::Str	trait-impl-method	impl PartialEq for Str	eq	clap_builder/src/builder/str.rs:282	verified-spec	#[verus_verify] impl; spec: PartialEqSpecImpl<std::ffi::OsStr> for Str	
+builder::Str	trait-impl-method	impl PartialEq for std::ffi::OsStr	eq	clap_builder/src/builder/str.rs:292	verified-spec	#[verus_verify] impl; spec: PartialEqSpecImpl<Str> for std::ffi::OsStr	
+builder::Str	trait-impl-method	impl PartialEq for Str	eq	clap_builder/src/builder/str.rs:303	verified-spec	#[verus_verify] impl; spec: PartialEqSpecImpl<&std::ffi::OsStr> for Str	
+builder::Str	trait-impl-method	impl PartialEq for &std::ffi::OsStr	eq	clap_builder/src/builder/str.rs:313	verified-spec	#[verus_verify] impl; spec: PartialEqSpecImpl<Str> for &std::ffi::OsStr	
+builder::Str	trait-impl-method	impl PartialEq for Str	eq	clap_builder/src/builder/str.rs:324	verified-spec	#[verus_verify] impl; spec: PartialEqSpecImpl<String> for Str	
+builder::Str	trait-impl-method	impl PartialEq for String	eq	clap_builder/src/builder/str.rs:331	verified-spec	#[verus_verify] impl; spec: PartialEqSpecImpl<Str> for String	
+builder::StyledStr	trait-impl-method	impl Debug for StyledStr	fmt	clap_builder/src/builder/styled_str.rs:26	verified-nospec	derived Debug, verified as-is by Verus	
+builder::StyledStr	trait-impl-method	impl Ord for StyledStr	cmp	clap_builder/src/builder/styled_str.rs:26	unverified	derived Ord: Verus ignores this derive; derived Hash/Ord/PartialOrd: Verus ignores these derives, and vstd specifies neither string ordering nor hashing (`ValueSource`'s order is assumed in trusted.rs, because verified code compares sources)	
+builder::StyledStr	trait-impl-method	impl PartialOrd for StyledStr	partial_cmp	clap_builder/src/builder/styled_str.rs:26	unverified	derived PartialOrd: Verus ignores this derive; derived Hash/Ord/PartialOrd: Verus ignores these derives, and vstd specifies neither string ordering nor hashing (`ValueSource`'s order is assumed in trusted.rs, because verified code compares sources)	
+builder::StyledStr	trait-impl-method	impl PartialEq for StyledStr	eq	clap_builder/src/builder/styled_str.rs:26	verified-nospec	derived PartialEq, verified as-is by Verus	
+builder::StyledStr	trait-impl-method	impl Clone for StyledStr	clone	clap_builder/src/builder/styled_str.rs:26	verified-nospec	derived Clone, verified as-is by Verus	
+builder::StyledStr	trait-impl-method	impl Default for StyledStr	default	clap_builder/src/builder/styled_str.rs:33	verified-spec	#[verus_verify] impl	
+builder::StyledStr	method	impl StyledStr	new	clap_builder/src/builder/styled_str.rs:160	verified-spec	#[verus_verify] impl	ok
+builder::StyledStr	method	impl StyledStr	ansi	clap_builder/src/builder/styled_str.rs:166	verified-nospec	#[verus_verify] impl	ok
+builder::StyledStr	method	impl StyledStr	push_str	clap_builder/src/builder/styled_str.rs:179	verified-spec	#[verus_verify] impl	ok
+builder::StyledStr	trait-impl-method	impl Default for &StyledStr	default	clap_builder/src/builder/styled_str.rs:343	verified-spec	#[verus_verify] impl	
+builder::StyledStr	trait-impl-method	impl From for StyledStr	from	clap_builder/src/builder/styled_str.rs:370	verified-spec	#[verus_verify] impl	
+builder::StyledStr	trait-impl-method	impl From for StyledStr	from	clap_builder/src/builder/styled_str.rs:378	verified-spec	#[verus_verify] impl	
+builder::StyledStr	trait-impl-method	impl From for StyledStr	from	clap_builder/src/builder/styled_str.rs:388	verified-spec	#[verus_verify] impl	
+builder::StyledStr	trait-impl-method	impl From for StyledStr	from	clap_builder/src/builder/styled_str.rs:398	verified-spec	#[verus_verify] impl	
+builder::StyledStr	trait-impl-method	impl From for StyledStr	from	clap_builder/src/builder/styled_str.rs:404	unverified	in an impl without #[verus_verify]; `From<Cow<'static, str>>`: vstd does not model `Cow`	
+builder::StyledStr	trait-impl-method	impl Write for StyledStr	write_str	clap_builder/src/builder/styled_str.rs:416	verified-spec	#[verus_verify] impl	
+builder::StyledStr	trait-impl-method	impl Write for StyledStr	write_char	clap_builder/src/builder/styled_str.rs:423	verified-spec	#[verus_verify] impl	
+builder::StyledStr	trait-impl-method	impl Display for StyledStr	fmt	clap_builder/src/builder/styled_str.rs:431	unverified	in an impl without #[verus_verify]; std formatting: `core::fmt::Formatter` is not modelled by vstd	
+builder::styling::Styles	trait-impl-method	impl Clone for Styles	clone	clap_builder/src/builder/styling.rs:24	verified-nospec	derived Clone, verified as-is by Verus	
+builder::styling::Styles	trait-impl-method	impl Debug for Styles	fmt	clap_builder/src/builder/styling.rs:24	verified-nospec	derived Debug, verified as-is by Verus	
+builder::styling::Styles	method	impl Styles	plain	clap_builder/src/builder/styling.rs:143	verified-spec	#[verus_verify] impl	ok
+builder::styling::Styles	method	impl Styles	styled	clap_builder/src/builder/styling.rs:159	verified-spec	#[verus_verify] impl	ok
+builder::styling::Styles	method	impl Styles	header	clap_builder/src/builder/styling.rs:188	verified-spec	#[verus_verify] impl	ok
+builder::styling::Styles	method	impl Styles	error	clap_builder/src/builder/styling.rs:196	verified-spec	#[verus_verify] impl	ok
+builder::styling::Styles	method	impl Styles	usage	clap_builder/src/builder/styling.rs:204	verified-spec	#[verus_verify] impl	ok
+builder::styling::Styles	method	impl Styles	literal	clap_builder/src/builder/styling.rs:212	verified-spec	#[verus_verify] impl	ok
+builder::styling::Styles	method	impl Styles	placeholder	clap_builder/src/builder/styling.rs:220	verified-spec	#[verus_verify] impl	ok
+builder::styling::Styles	method	impl Styles	valid	clap_builder/src/builder/styling.rs:228	verified-spec	#[verus_verify] impl	ok
+builder::styling::Styles	method	impl Styles	invalid	clap_builder/src/builder/styling.rs:236	verified-spec	#[verus_verify] impl	ok
+builder::styling::Styles	method	impl Styles	context	clap_builder/src/builder/styling.rs:246	verified-spec	#[verus_verify] impl	ok
+builder::styling::Styles	method	impl Styles	context_value	clap_builder/src/builder/styling.rs:256	verified-spec	#[verus_verify] impl	ok
+builder::styling::Styles	method	impl Styles	get_header	clap_builder/src/builder/styling.rs:268	verified-spec	#[verus_verify] impl	ok
+builder::styling::Styles	method	impl Styles	get_error	clap_builder/src/builder/styling.rs:275	verified-spec	#[verus_verify] impl	ok
+builder::styling::Styles	method	impl Styles	get_usage	clap_builder/src/builder/styling.rs:282	verified-spec	#[verus_verify] impl	ok
+builder::styling::Styles	method	impl Styles	get_literal	clap_builder/src/builder/styling.rs:289	verified-spec	#[verus_verify] impl	ok
+builder::styling::Styles	method	impl Styles	get_placeholder	clap_builder/src/builder/styling.rs:296	verified-spec	#[verus_verify] impl	ok
+builder::styling::Styles	method	impl Styles	get_valid	clap_builder/src/builder/styling.rs:303	verified-spec	#[verus_verify] impl	ok
+builder::styling::Styles	method	impl Styles	get_invalid	clap_builder/src/builder/styling.rs:310	verified-spec	#[verus_verify] impl	ok
+builder::styling::Styles	method	impl Styles	get_context	clap_builder/src/builder/styling.rs:319	verified-spec	#[verus_verify] impl	ok
+builder::styling::Styles	method	impl Styles	get_context_value	clap_builder/src/builder/styling.rs:334	verified-spec	#[verus_verify] impl	ok
+builder::styling::Styles	trait-impl-method	impl Default for Styles	default	clap_builder/src/builder/styling.rs:347	verified-spec	#[verus_verify] impl	
+builder::styling::Styles	trait-impl-method	impl Default for &Styles	default	clap_builder/src/builder/styling.rs:355	verified-spec	#[verus_verify] impl	
+builder::ValueHint	trait-impl-method	impl Debug for ValueHint	fmt	clap_builder/src/builder/value_hint.rs:29	verified-nospec	derived Debug, verified as-is by Verus	
+builder::ValueHint	trait-impl-method	impl PartialEq for ValueHint	eq	clap_builder/src/builder/value_hint.rs:29	verified-nospec	derived PartialEq, verified as-is by Verus	
+builder::ValueHint	trait-impl-method	impl Clone for ValueHint	clone	clap_builder/src/builder/value_hint.rs:29	verified-nospec	derived Clone, verified as-is by Verus	
+builder::ValueHint	trait-impl-method	impl Hash for ValueHint	hash	clap_builder/src/builder/value_hint.rs:29	unverified	derived Hash: Verus ignores this derive; derived Hash/Ord/PartialOrd: Verus ignores these derives, and vstd specifies neither string ordering nor hashing (`ValueSource`'s order is assumed in trusted.rs, because verified code compares sources)	
+builder::ValueHint	trait-impl-method	impl Default for ValueHint	default	clap_builder/src/builder/value_hint.rs:75	verified-spec	#[verus_verify] impl	
+builder::ValueHint	trait-impl-method	impl FromStr for ValueHint	from_str	clap_builder/src/builder/value_hint.rs:120	verified-spec	#[verus_verify] impl	
+builder::ValueParser	method	impl ValueParser	new	clap_builder/src/builder/value_parser.rs:184	verified-spec	#[verus_verify] impl	ok
+builder::ValueParser	method	impl ValueParser	bool	clap_builder/src/builder/value_parser.rs:216	verified-spec	#[verus_verify] impl	ok
+builder::ValueParser	method	impl ValueParser	string	clap_builder/src/builder/value_parser.rs:242	verified-spec	#[verus_verify] impl	ok
+builder::ValueParser	method	impl ValueParser	os_string	clap_builder/src/builder/value_parser.rs:275	verified-spec	#[verus_verify] impl	ok
+builder::ValueParser	method	impl ValueParser	path_buf	clap_builder/src/builder/value_parser.rs:302	verified-spec	#[verus_verify] impl	ok
+builder::ValueParser	method	impl ValueParser	type_id	clap_builder/src/builder/value_parser.rs:336	verified-spec	#[verus_verify] impl	ok
+builder::ValueParser	method	impl ValueParser	possible_values	clap_builder/src/builder/value_parser.rs:355	unverified	in an impl without #[verus_verify]; returns a `Box<dyn Iterator>`: a trait object without a contract	ok
+builder::ValueParser	trait-impl-method	impl From for ValueParser	from	clap_builder/src/builder/value_parser.rs:404	verified-spec	#[verus_verify] impl	
+builder::ValueParser	trait-impl-method	impl From for ValueParser	from	clap_builder/src/builder/value_parser.rs:443	verified-spec	#[verus_verify] impl	
+builder::ValueParser	trait-impl-method	impl From for ValueParser	from	clap_builder/src/builder/value_parser.rs:476	verified-spec	#[verus_verify] impl	
+builder::ValueParser	trait-impl-method	impl From for ValueParser	from	clap_builder/src/builder/value_parser.rs:509	verified-spec	#[verus_verify] impl	
+builder::ValueParser	trait-impl-method	impl From for ValueParser	from	clap_builder/src/builder/value_parser.rs:542	verified-spec	#[verus_verify] impl	
+builder::ValueParser	trait-impl-method	impl From for ValueParser	from	clap_builder/src/builder/value_parser.rs:575	verified-spec	#[verus_verify] impl	
+builder::ValueParser	trait-impl-method	impl From for ValueParser	from	clap_builder/src/builder/value_parser.rs:608	verified-spec	#[verus_verify] impl	
+builder::ValueParser	trait-impl-method	impl From for ValueParser	from	clap_builder/src/builder/value_parser.rs:645	verified-spec	#[verus_verify] impl	
+builder::ValueParser	trait-impl-method	impl From for ValueParser	from	clap_builder/src/builder/value_parser.rs:683	verified-spec	#[verus_verify] impl	
+builder::ValueParser	trait-impl-method	impl Debug for ValueParser	fmt	clap_builder/src/builder/value_parser.rs:806	unverified	in an impl without #[verus_verify]; std formatting: `core::fmt::Formatter` is not modelled by vstd	
+builder::ValueParser	trait-impl-method	impl Clone for ValueParser	clone	clap_builder/src/builder/value_parser.rs:820	unverified	in an impl without #[verus_verify]; `AnyValueParser::clone_any` returns a `Box<dyn AnyValueParser>`: Verus rejects a trait whose methods mention its own trait object (cyclic)	
+builder::TypedValueParser	trait-method (required)	trait TypedValueParser	parse_ref	clap_builder/src/builder/value_parser.rs:959	unverified	in an impl without #[verus_verify]; a trait that users implement: no specification is imposed on them	
+builder::TypedValueParser	trait-method (provided)	trait TypedValueParser	parse_ref_	clap_builder/src/builder/value_parser.rs:969	unverified	in an impl without #[verus_verify]; a trait that users implement: no specification is imposed on them	
+builder::TypedValueParser	trait-method (provided)	trait TypedValueParser	parse	clap_builder/src/builder/value_parser.rs:982	unverified	in an impl without #[verus_verify]; a trait that users implement: no specification is imposed on them	
+builder::TypedValueParser	trait-method (provided)	trait TypedValueParser	parse_	clap_builder/src/builder/value_parser.rs:994	unverified	in an impl without #[verus_verify]; a trait that users implement: no specification is imposed on them	
+builder::TypedValueParser	trait-method (provided)	trait TypedValueParser	possible_values	clap_builder/src/builder/value_parser.rs:1008	unverified	in an impl without #[verus_verify]; a trait that users implement: no specification is imposed on them	
+builder::TypedValueParser	trait-method (provided)	trait TypedValueParser	map	clap_builder/src/builder/value_parser.rs:1051	unverified	in an impl without #[verus_verify]; a trait that users implement: no specification is imposed on them	
+builder::TypedValueParser	trait-method (provided)	trait TypedValueParser	try_map	clap_builder/src/builder/value_parser.rs:1101	unverified	in an impl without #[verus_verify]; a trait that users implement: no specification is imposed on them	
+F	trait-impl-method	impl TypedValueParser for F	parse_ref	clap_builder/src/builder/value_parser.rs:1119	unverified	in an impl without #[verus_verify]; parsing: `OsStr::to_str`, `str::parse`, errors with rendered usage (`Usage`, `ToString`), or a user's closure or parser	
+builder::StringValueParser	trait-impl-method	impl Clone for StringValueParser	clone	clap_builder/src/builder/value_parser.rs:1145	verified-nospec	derived Clone, verified as-is by Verus	
+builder::StringValueParser	trait-impl-method	impl Debug for StringValueParser	fmt	clap_builder/src/builder/value_parser.rs:1145	verified-nospec	derived Debug, verified as-is by Verus	
+builder::StringValueParser	method	impl StringValueParser	new	clap_builder/src/builder/value_parser.rs:1153	verified-spec	#[verus_verify] impl	ok
+builder::StringValueParser	trait-impl-method	impl TypedValueParser for StringValueParser	parse_ref	clap_builder/src/builder/value_parser.rs:1161	unverified	in an impl without #[verus_verify]; parsing: `OsStr::to_str`, `str::parse`, errors with rendered usage (`Usage`, `ToString`), or a user's closure or parser	
+builder::StringValueParser	trait-impl-method	impl TypedValueParser for StringValueParser	parse	clap_builder/src/builder/value_parser.rs:1170	unverified	in an impl without #[verus_verify]; parsing: `OsStr::to_str`, `str::parse`, errors with rendered usage (`Usage`, `ToString`), or a user's closure or parser	
+builder::StringValueParser	trait-impl-method	impl Default for StringValueParser	default	clap_builder/src/builder/value_parser.rs:1189	verified-spec	#[verus_verify] impl	
+builder::OsStringValueParser	trait-impl-method	impl Debug for OsStringValueParser	fmt	clap_builder/src/builder/value_parser.rs:1198	verified-nospec	derived Debug, verified as-is by Verus	
+builder::OsStringValueParser	trait-impl-method	impl Clone for OsStringValueParser	clone	clap_builder/src/builder/value_parser.rs:1198	verified-nospec	derived Clone, verified as-is by Verus	
+builder::OsStringValueParser	method	impl OsStringValueParser	new	clap_builder/src/builder/value_parser.rs:1206	verified-spec	#[verus_verify] impl	ok
+builder::OsStringValueParser	trait-impl-method	impl TypedValueParser for OsStringValueParser	parse_ref	clap_builder/src/builder/value_parser.rs:1215	verified-nospec	#[verus_verify] impl	
+builder::OsStringValueParser	trait-impl-method	impl TypedValueParser for OsStringValueParser	parse	clap_builder/src/builder/value_parser.rs:1225	verified-spec	#[verus_verify] impl	
+builder::OsStringValueParser	trait-impl-method	impl Default for OsStringValueParser	default	clap_builder/src/builder/value_parser.rs:1238	verified-spec	#[verus_verify] impl	
+builder::PathBufValueParser	trait-impl-method	impl Debug for PathBufValueParser	fmt	clap_builder/src/builder/value_parser.rs:1247	verified-nospec	derived Debug, verified as-is by Verus	
+builder::PathBufValueParser	trait-impl-method	impl Clone for PathBufValueParser	clone	clap_builder/src/builder/value_parser.rs:1247	verified-nospec	derived Clone, verified as-is by Verus	
+builder::PathBufValueParser	method	impl PathBufValueParser	new	clap_builder/src/builder/value_parser.rs:1255	verified-spec	#[verus_verify] impl	ok
+builder::PathBufValueParser	trait-impl-method	impl TypedValueParser for PathBufValueParser	parse_ref	clap_builder/src/builder/value_parser.rs:1264	verified-nospec	#[verus_verify] impl	
+builder::PathBufValueParser	trait-impl-method	impl TypedValueParser for PathBufValueParser	parse	clap_builder/src/builder/value_parser.rs:1279	verified-spec	#[verus_verify] impl	
+builder::PathBufValueParser	trait-impl-method	impl Default for PathBufValueParser	default	clap_builder/src/builder/value_parser.rs:1301	verified-spec	#[verus_verify] impl	
+builder::EnumValueParser	trait-impl-method	impl Clone for EnumValueParser	clone	clap_builder/src/builder/value_parser.rs:1344	unverified	derived Clone on a type without #[verus_verify]; derived for a type that is generic over a user's type or closure, or holds `Bound`s (vstd specifies neither): excluded from verification	
+builder::EnumValueParser	trait-impl-method	impl Debug for EnumValueParser	fmt	clap_builder/src/builder/value_parser.rs:1344	unverified	derived Debug on a type without #[verus_verify]; std formatting: `core::fmt::Formatter` is not modelled by vstd	
+builder::EnumValueParser	method	impl EnumValueParser	new	clap_builder/src/builder/value_parser.rs:1351	unverified	in an impl without #[verus_verify]; the type is a `PhantomData` over a user's `ValueEnum`; not attempted: its other methods are all outside	ok
+builder::EnumValueParser	trait-impl-method	impl TypedValueParser for EnumValueParser	parse_ref	clap_builder/src/builder/value_parser.rs:1360	unverified	in an impl without #[verus_verify]; parsing: `OsStr::to_str`, `str::parse`, errors with rendered usage (`Usage`, `ToString`), or a user's closure or parser	
+builder::EnumValueParser	trait-impl-method	impl TypedValueParser for EnumValueParser	possible_values	clap_builder/src/builder/value_parser.rs:1405	unverified	in an impl without #[verus_verify]; returns a `Box<dyn Iterator>`: a trait object without a contract	
+builder::EnumValueParser	trait-impl-method	impl Default for EnumValueParser	default	clap_builder/src/builder/value_parser.rs:1417	unverified	in an impl without #[verus_verify]; derived for a type that is generic over a user's type or closure, or holds `Bound`s (vstd specifies neither): excluded from verification	
+builder::PossibleValuesParser	trait-impl-method	impl Debug for PossibleValuesParser	fmt	clap_builder/src/builder/value_parser.rs:1462	verified-nospec	derived Debug, verified as-is by Verus	
+builder::PossibleValuesParser	trait-impl-method	impl Clone for PossibleValuesParser	clone	clap_builder/src/builder/value_parser.rs:1462	verified-nospec	derived Clone, verified as-is by Verus	
+builder::PossibleValuesParser	method	impl PossibleValuesParser	new	clap_builder/src/builder/value_parser.rs:1496	verified-spec	#[verus_verify] impl	ok
+builder::PossibleValuesParser	trait-impl-method	impl TypedValueParser for PossibleValuesParser	parse_ref	clap_builder/src/builder/value_parser.rs:1504	unverified	in an impl without #[verus_verify]; parsing: `OsStr::to_str`, `str::parse`, errors with rendered usage (`Usage`, `ToString`), or a user's closure or parser	
+builder::PossibleValuesParser	trait-impl-method	impl TypedValueParser for PossibleValuesParser	parse	clap_builder/src/builder/value_parser.rs:1513	unverified	in an impl without #[verus_verify]; parsing: `OsStr::to_str`, `str::parse`, errors with rendered usage (`Usage`, `ToString`), or a user's closure or parser	
+builder::PossibleValuesParser	trait-impl-method	impl TypedValueParser for PossibleValuesParser	possible_values	clap_builder/src/builder/value_parser.rs:1547	unverified	in an impl without #[verus_verify]; returns a `Box<dyn Iterator>`: a trait object without a contract	
+builder::PossibleValuesParser	trait-impl-method	impl From for PossibleValuesParser	from	clap_builder/src/builder/value_parser.rs:1572	verified-spec	#[verus_verify] impl	
+builder::RangedI64ValueParser	trait-impl-method	impl Clone for RangedI64ValueParser	clone	clap_builder/src/builder/value_parser.rs:1631	unverified	derived Clone excluded with external_derive(Clone); derived for a type that is generic over a user's type or closure, or holds `Bound`s (vstd specifies neither): excluded from verification	
+builder::RangedI64ValueParser	trait-impl-method	impl Debug for RangedI64ValueParser	fmt	clap_builder/src/builder/value_parser.rs:1631	unverified	derived Debug excluded with external_derive(Debug); std formatting: `core::fmt::Formatter` is not modelled by vstd	
+builder::RangedI64ValueParser	method	impl RangedI64ValueParser	new	clap_builder/src/builder/value_parser.rs:1743	verified-spec	#[verus_verify] impl	ok
+builder::RangedI64ValueParser	method	impl RangedI64ValueParser	range	clap_builder/src/builder/value_parser.rs:1757	verified-spec	#[verus_verify] impl	ok
+builder::RangedI64ValueParser	trait-impl-method	impl TypedValueParser for RangedI64ValueParser	parse_ref	clap_builder/src/builder/value_parser.rs:1839	unverified	in an impl without #[verus_verify]; parsing: `OsStr::to_str`, `str::parse`, errors with rendered usage (`Usage`, `ToString`), or a user's closure or parser	
+builder::RangedI64ValueParser	trait-impl-method	impl From for RangedI64ValueParser	from	clap_builder/src/builder/value_parser.rs:1920	verified-spec	#[verus_verify] impl	
+builder::RangedI64ValueParser	trait-impl-method	impl Default for RangedI64ValueParser	default	clap_builder/src/builder/value_parser.rs:1931	verified-spec	#[verus_verify] impl	
+builder::RangedU64ValueParser	trait-impl-method	impl Clone for RangedU64ValueParser	clone	clap_builder/src/builder/value_parser.rs:1975	unverified	derived Clone excluded with external_derive(Clone); derived for a type that is generic over a user's type or closure, or holds `Bound`s (vstd specifies neither): excluded from verification	
+builder::RangedU64ValueParser	trait-impl-method	impl Debug for RangedU64ValueParser	fmt	clap_builder/src/builder/value_parser.rs:1975	unverified	derived Debug excluded with external_derive(Debug); std formatting: `core::fmt::Formatter` is not modelled by vstd	
+builder::RangedU64ValueParser	method	impl RangedU64ValueParser	new	clap_builder/src/builder/value_parser.rs:2016	verified-spec	#[verus_verify] impl	ok
+builder::RangedU64ValueParser	method	impl RangedU64ValueParser	range	clap_builder/src/builder/value_parser.rs:2030	verified-spec	#[verus_verify] impl	ok
+builder::RangedU64ValueParser	trait-impl-method	impl TypedValueParser for RangedU64ValueParser	parse_ref	clap_builder/src/builder/value_parser.rs:2112	unverified	in an impl without #[verus_verify]; parsing: `OsStr::to_str`, `str::parse`, errors with rendered usage (`Usage`, `ToString`), or a user's closure or parser	
+builder::RangedU64ValueParser	trait-impl-method	impl From for RangedU64ValueParser	from	clap_builder/src/builder/value_parser.rs:2191	verified-spec	#[verus_verify] impl	
+builder::RangedU64ValueParser	trait-impl-method	impl Default for RangedU64ValueParser	default	clap_builder/src/builder/value_parser.rs:2202	verified-spec	#[verus_verify] impl	
+builder::BoolValueParser	trait-impl-method	impl Clone for BoolValueParser	clone	clap_builder/src/builder/value_parser.rs:2211	verified-nospec	derived Clone, verified as-is by Verus	
+builder::BoolValueParser	trait-impl-method	impl Debug for BoolValueParser	fmt	clap_builder/src/builder/value_parser.rs:2211	verified-nospec	derived Debug, verified as-is by Verus	
+builder::BoolValueParser	method	impl BoolValueParser	new	clap_builder/src/builder/value_parser.rs:2219	verified-spec	#[verus_verify] impl	ok
+builder::BoolValueParser	trait-impl-method	impl TypedValueParser for BoolValueParser	parse_ref	clap_builder/src/builder/value_parser.rs:2237	unverified	in an impl without #[verus_verify]; parsing: `OsStr::to_str`, `str::parse`, errors with rendered usage (`Usage`, `ToString`), or a user's closure or parser	
+builder::BoolValueParser	trait-impl-method	impl TypedValueParser for BoolValueParser	possible_values	clap_builder/src/builder/value_parser.rs:2264	unverified	in an impl without #[verus_verify]; returns a `Box<dyn Iterator>`: a trait object without a contract	
+builder::BoolValueParser	trait-impl-method	impl Default for BoolValueParser	default	clap_builder/src/builder/value_parser.rs:2274	verified-spec	#[verus_verify] impl	
+builder::FalseyValueParser	trait-impl-method	impl Clone for FalseyValueParser	clone	clap_builder/src/builder/value_parser.rs:2320	verified-nospec	derived Clone, verified as-is by Verus	
+builder::FalseyValueParser	trait-impl-method	impl Debug for FalseyValueParser	fmt	clap_builder/src/builder/value_parser.rs:2320	verified-nospec	derived Debug, verified as-is by Verus	
+builder::FalseyValueParser	method	impl FalseyValueParser	new	clap_builder/src/builder/value_parser.rs:2328	verified-spec	#[verus_verify] impl	ok
+builder::FalseyValueParser	trait-impl-method	impl TypedValueParser for FalseyValueParser	parse_ref	clap_builder/src/builder/value_parser.rs:2347	unverified	in an impl without #[verus_verify]; parsing: `OsStr::to_str`, `str::parse`, errors with rendered usage (`Usage`, `ToString`), or a user's closure or parser	
+builder::FalseyValueParser	trait-impl-method	impl TypedValueParser for FalseyValueParser	possible_values	clap_builder/src/builder/value_parser.rs:2367	unverified	in an impl without #[verus_verify]; returns a `Box<dyn Iterator>`: a trait object without a contract	
+builder::FalseyValueParser	trait-impl-method	impl Default for FalseyValueParser	default	clap_builder/src/builder/value_parser.rs:2377	verified-spec	#[verus_verify] impl	
+builder::BoolishValueParser	trait-impl-method	impl Clone for BoolishValueParser	clone	clap_builder/src/builder/value_parser.rs:2427	verified-nospec	derived Clone, verified as-is by Verus	
+builder::BoolishValueParser	trait-impl-method	impl Debug for BoolishValueParser	fmt	clap_builder/src/builder/value_parser.rs:2427	verified-nospec	derived Debug, verified as-is by Verus	
+builder::BoolishValueParser	method	impl BoolishValueParser	new	clap_builder/src/builder/value_parser.rs:2435	verified-spec	#[verus_verify] impl	ok
+builder::BoolishValueParser	trait-impl-method	impl TypedValueParser for BoolishValueParser	parse_ref	clap_builder/src/builder/value_parser.rs:2454	unverified	in an impl without #[verus_verify]; parsing: `OsStr::to_str`, `str::parse`, errors with rendered usage (`Usage`, `ToString`), or a user's closure or parser	
+builder::BoolishValueParser	trait-impl-method	impl TypedValueParser for BoolishValueParser	possible_values	clap_builder/src/builder/value_parser.rs:2476	unverified	in an impl without #[verus_verify]; returns a `Box<dyn Iterator>`: a trait object without a contract	
+builder::BoolishValueParser	trait-impl-method	impl Default for BoolishValueParser	default	clap_builder/src/builder/value_parser.rs:2486	verified-spec	#[verus_verify] impl	
+builder::NonEmptyStringValueParser	trait-impl-method	impl Clone for NonEmptyStringValueParser	clone	clap_builder/src/builder/value_parser.rs:2526	verified-nospec	derived Clone, verified as-is by Verus	
+builder::NonEmptyStringValueParser	trait-impl-method	impl Debug for NonEmptyStringValueParser	fmt	clap_builder/src/builder/value_parser.rs:2526	verified-nospec	derived Debug, verified as-is by Verus	
+builder::NonEmptyStringValueParser	method	impl NonEmptyStringValueParser	new	clap_builder/src/builder/value_parser.rs:2534	verified-spec	#[verus_verify] impl	ok
+builder::NonEmptyStringValueParser	trait-impl-method	impl TypedValueParser for NonEmptyStringValueParser	parse_ref	clap_builder/src/builder/value_parser.rs:2542	unverified	in an impl without #[verus_verify]; parsing: `OsStr::to_str`, `str::parse`, errors with rendered usage (`Usage`, `ToString`), or a user's closure or parser	
+builder::NonEmptyStringValueParser	trait-impl-method	impl Default for NonEmptyStringValueParser	default	clap_builder/src/builder/value_parser.rs:2569	verified-spec	#[verus_verify] impl	
+builder::MapValueParser	trait-impl-method	impl Clone for MapValueParser	clone	clap_builder/src/builder/value_parser.rs:2578	verified-nospec	derived Clone, verified as-is by Verus	
+builder::MapValueParser	trait-impl-method	impl Debug for MapValueParser	fmt	clap_builder/src/builder/value_parser.rs:2578	verified-nospec	derived Debug, verified as-is by Verus	
+builder::MapValueParser	trait-impl-method	impl TypedValueParser for MapValueParser	parse_ref	clap_builder/src/builder/value_parser.rs:2623	unverified	in an impl without #[verus_verify]; parsing: `OsStr::to_str`, `str::parse`, errors with rendered usage (`Usage`, `ToString`), or a user's closure or parser	
+builder::MapValueParser	trait-impl-method	impl TypedValueParser for MapValueParser	parse	clap_builder/src/builder/value_parser.rs:2634	unverified	in an impl without #[verus_verify]; parsing: `OsStr::to_str`, `str::parse`, errors with rendered usage (`Usage`, `ToString`), or a user's closure or parser	
+builder::MapValueParser	trait-impl-method	impl TypedValueParser for MapValueParser	possible_values	clap_builder/src/builder/value_parser.rs:2645	unverified	in an impl without #[verus_verify]; returns a `Box<dyn Iterator>`: a trait object without a contract	
+builder::TryMapValueParser	trait-impl-method	impl Clone for TryMapValueParser	clone	clap_builder/src/builder/value_parser.rs:2655	unverified	derived Clone on a type without #[verus_verify]; derived for a type that is generic over a user's type or closure, or holds `Bound`s (vstd specifies neither): excluded from verification	
+builder::TryMapValueParser	trait-impl-method	impl Debug for TryMapValueParser	fmt	clap_builder/src/builder/value_parser.rs:2655	unverified	derived Debug on a type without #[verus_verify]; std formatting: `core::fmt::Formatter` is not modelled by vstd	
+builder::TryMapValueParser	trait-impl-method	impl TypedValueParser for TryMapValueParser	parse_ref	clap_builder/src/builder/value_parser.rs:2684	unverified	in an impl without #[verus_verify]; parsing: `OsStr::to_str`, `str::parse`, errors with rendered usage (`Usage`, `ToString`), or a user's closure or parser	
+builder::TryMapValueParser	trait-impl-method	impl TypedValueParser for TryMapValueParser	possible_values	clap_builder/src/builder/value_parser.rs:2701	unverified	in an impl without #[verus_verify]; returns a `Box<dyn Iterator>`: a trait object without a contract	
+builder::UnknownArgumentValueParser	trait-impl-method	impl Clone for UnknownArgumentValueParser	clone	clap_builder/src/builder/value_parser.rs:2742	verified-nospec	derived Clone, verified as-is by Verus	
+builder::UnknownArgumentValueParser	trait-impl-method	impl Debug for UnknownArgumentValueParser	fmt	clap_builder/src/builder/value_parser.rs:2742	verified-nospec	derived Debug, verified as-is by Verus	
+builder::UnknownArgumentValueParser	method	impl UnknownArgumentValueParser	suggest_arg	clap_builder/src/builder/value_parser.rs:2772	verified-spec	#[verus_verify] impl	ok
+builder::UnknownArgumentValueParser	method	impl UnknownArgumentValueParser	suggest	clap_builder/src/builder/value_parser.rs:2786	verified-spec	#[verus_verify] impl	ok
+builder::UnknownArgumentValueParser	method	impl UnknownArgumentValueParser	and_suggest	clap_builder/src/builder/value_parser.rs:2800	verified-spec	#[verus_verify] impl	ok
+UnknownArgumentValueParser	trait-impl-method	impl TypedValueParser for UnknownArgumentValueParser	parse_ref	clap_builder/src/builder/value_parser.rs:2809	unverified	in an impl without #[verus_verify]; parsing: `OsStr::to_str`, `str::parse`, errors with rendered usage (`Usage`, `ToString`), or a user's closure or parser	
+UnknownArgumentValueParser	trait-impl-method	impl TypedValueParser for UnknownArgumentValueParser	parse_ref_	clap_builder/src/builder/value_parser.rs:2818	unverified	in an impl without #[verus_verify]; parsing: `OsStr::to_str`, `str::parse`, errors with rendered usage (`Usage`, `ToString`), or a user's closure or parser	
+builder::ValueParserFactory	trait-method (required)	trait ValueParserFactory	value_parser	clap_builder/src/builder/value_parser.rs:2903	verified-nospec	#[verus_verify] impl	
+String	trait-impl-method	impl ValueParserFactory for String	value_parser	clap_builder/src/builder/value_parser.rs:2909	verified-spec	#[verus_verify] impl	
+Box	trait-impl-method	impl ValueParserFactory for Box	value_parser	clap_builder/src/builder/value_parser.rs:2915	unverified	in an impl without #[verus_verify]; `Box`/`Arc`/`Wrapping`/`Saturating` map the inner type's parser through a function pointer (`MapValueParser<_, fn(T) -> Self>`): Verus does not support function-pointer types	
+std::ffi::OsString	trait-impl-method	impl ValueParserFactory for std::ffi::OsString	value_parser	clap_builder/src/builder/value_parser.rs:2923	verified-spec	#[verus_verify] impl	
+Box	trait-impl-method	impl ValueParserFactory for Box	value_parser	clap_builder/src/builder/value_parser.rs:2929	unverified	in an impl without #[verus_verify]; `Box`/`Arc`/`Wrapping`/`Saturating` map the inner type's parser through a function pointer (`MapValueParser<_, fn(T) -> Self>`): Verus does not support function-pointer types	
+std::path::PathBuf	trait-impl-method	impl ValueParserFactory for std::path::PathBuf	value_parser	clap_builder/src/builder/value_parser.rs:2937	verified-spec	#[verus_verify] impl	
+Box	trait-impl-method	impl ValueParserFactory for Box	value_parser	clap_builder/src/builder/value_parser.rs:2943	unverified	in an impl without #[verus_verify]; `Box`/`Arc`/`Wrapping`/`Saturating` map the inner type's parser through a function pointer (`MapValueParser<_, fn(T) -> Self>`): Verus does not support function-pointer types	
+bool	trait-impl-method	impl ValueParserFactory for bool	value_parser	clap_builder/src/builder/value_parser.rs:2951	verified-spec	#[verus_verify] impl	
+u8	trait-impl-method	impl ValueParserFactory for u8	value_parser	clap_builder/src/builder/value_parser.rs:2965	verified-spec	#[verus_verify] impl	
+i8	trait-impl-method	impl ValueParserFactory for i8	value_parser	clap_builder/src/builder/value_parser.rs:2981	verified-spec	#[verus_verify] impl	
+u16	trait-impl-method	impl ValueParserFactory for u16	value_parser	clap_builder/src/builder/value_parser.rs:2997	verified-spec	#[verus_verify] impl	
+i16	trait-impl-method	impl ValueParserFactory for i16	value_parser	clap_builder/src/builder/value_parser.rs:3013	verified-spec	#[verus_verify] impl	
+u32	trait-impl-method	impl ValueParserFactory for u32	value_parser	clap_builder/src/builder/value_parser.rs:3029	verified-spec	#[verus_verify] impl	
+i32	trait-impl-method	impl ValueParserFactory for i32	value_parser	clap_builder/src/builder/value_parser.rs:3045	verified-spec	#[verus_verify] impl	
+u64	trait-impl-method	impl ValueParserFactory for u64	value_parser	clap_builder/src/builder/value_parser.rs:3055	verified-spec	#[verus_verify] impl	
+i64	trait-impl-method	impl ValueParserFactory for i64	value_parser	clap_builder/src/builder/value_parser.rs:3063	verified-spec	#[verus_verify] impl	
+std::num::Saturating	trait-impl-method	impl ValueParserFactory for std::num::Saturating	value_parser	clap_builder/src/builder/value_parser.rs:3074	unverified	in an impl without #[verus_verify]; `Box`/`Arc`/`Wrapping`/`Saturating` map the inner type's parser through a function pointer (`MapValueParser<_, fn(T) -> Self>`): Verus does not support function-pointer types	
+std::num::Wrapping	trait-impl-method	impl ValueParserFactory for std::num::Wrapping	value_parser	clap_builder/src/builder/value_parser.rs:3085	unverified	in an impl without #[verus_verify]; `Box`/`Arc`/`Wrapping`/`Saturating` map the inner type's parser through a function pointer (`MapValueParser<_, fn(T) -> Self>`): Verus does not support function-pointer types	
+Box	trait-impl-method	impl ValueParserFactory for Box	value_parser	clap_builder/src/builder/value_parser.rs:3096	unverified	in an impl without #[verus_verify]; `Box`/`Arc`/`Wrapping`/`Saturating` map the inner type's parser through a function pointer (`MapValueParser<_, fn(T) -> Self>`): Verus does not support function-pointer types	
+std::sync::Arc	trait-impl-method	impl ValueParserFactory for std::sync::Arc	value_parser	clap_builder/src/builder/value_parser.rs:3107	unverified	in an impl without #[verus_verify]; `Box`/`Arc`/`Wrapping`/`Saturating` map the inner type's parser through a function pointer (`MapValueParser<_, fn(T) -> Self>`): Verus does not support function-pointer types	
+Parser	trait-method (provided)	trait Parser	parse	clap_builder/src/derive.rs:33	unverified	in an impl without #[verus_verify]; a trait that the derive macros implement for user types: required methods have no body, provided methods parse the command line or exit the process	
+Parser	trait-method (provided)	trait Parser	try_parse	clap_builder/src/derive.rs:48	unverified	in an impl without #[verus_verify]; a trait that the derive macros implement for user types: required methods have no body, provided methods parse the command line or exit the process	
+Parser	trait-method (provided)	trait Parser	parse_from	clap_builder/src/derive.rs:54	unverified	in an impl without #[verus_verify]; a trait that the derive macros implement for user types: required methods have no body, provided methods parse the command line or exit the process	
+Parser	trait-method (provided)	trait Parser	try_parse_from	clap_builder/src/derive.rs:73	unverified	in an impl without #[verus_verify]; a trait that the derive macros implement for user types: required methods have no body, provided methods parse the command line or exit the process	
+Parser	trait-method (provided)	trait Parser	update_from	clap_builder/src/derive.rs:87	unverified	in an impl without #[verus_verify]; a trait that the derive macros implement for user types: required methods have no body, provided methods parse the command line or exit the process	
+Parser	trait-method (provided)	trait Parser	try_update_from	clap_builder/src/derive.rs:103	unverified	in an impl without #[verus_verify]; a trait that the derive macros implement for user types: required methods have no body, provided methods parse the command line or exit the process	
+CommandFactory	trait-method (required)	trait CommandFactory	command	clap_builder/src/derive.rs:122	unverified	in an impl without #[verus_verify]; a trait that the derive macros implement for user types: required methods have no body, provided methods parse the command line or exit the process	
+CommandFactory	trait-method (required)	trait CommandFactory	command_for_update	clap_builder/src/derive.rs:126	unverified	in an impl without #[verus_verify]; a trait that the derive macros implement for user types: required methods have no body, provided methods parse the command line or exit the process	
+FromArgMatches	trait-method (required)	trait FromArgMatches	from_arg_matches	clap_builder/src/derive.rs:167	unverified	in an impl without #[verus_verify]; a trait that the derive macros implement for user types: required methods have no body, provided methods parse the command line or exit the process	
+FromArgMatches	trait-method (provided)	trait FromArgMatches	from_arg_matches_mut	clap_builder/src/derive.rs:203	unverified	in an impl without #[verus_verify]; a trait that the derive macros implement for user types: required methods have no body, provided methods parse the command line or exit the process	
+FromArgMatches	trait-method (required)	trait FromArgMatches	update_from_arg_matches	clap_builder/src/derive.rs:208	unverified	in an impl without #[verus_verify]; a trait that the derive macros implement for user types: required methods have no body, provided methods parse the command line or exit the process	
+FromArgMatches	trait-method (provided)	trait FromArgMatches	update_from_arg_matches_mut	clap_builder/src/derive.rs:211	unverified	in an impl without #[verus_verify]; a trait that the derive macros implement for user types: required methods have no body, provided methods parse the command line or exit the process	
+Args	trait-method (provided)	trait Args	group_id	clap_builder/src/derive.rs:231	unverified	in an impl without #[verus_verify]; a trait that the derive macros implement for user types: required methods have no body, provided methods parse the command line or exit the process	
+Args	trait-method (required)	trait Args	augment_args	clap_builder/src/derive.rs:240	unverified	in an impl without #[verus_verify]; a trait that the derive macros implement for user types: required methods have no body, provided methods parse the command line or exit the process	
+Args	trait-method (required)	trait Args	augment_args_for_update	clap_builder/src/derive.rs:247	unverified	in an impl without #[verus_verify]; a trait that the derive macros implement for user types: required methods have no body, provided methods parse the command line or exit the process	
+Subcommand	trait-method (required)	trait Subcommand	augment_subcommands	clap_builder/src/derive.rs:271	unverified	in an impl without #[verus_verify]; a trait that the derive macros implement for user types: required methods have no body, provided methods parse the command line or exit the process	
+Subcommand	trait-method (required)	trait Subcommand	augment_subcommands_for_update	clap_builder/src/derive.rs:278	unverified	in an impl without #[verus_verify]; a trait that the derive macros implement for user types: required methods have no body, provided methods parse the command line or exit the process	
+Subcommand	trait-method (required)	trait Subcommand	has_subcommand	clap_builder/src/derive.rs:280	unverified	in an impl without #[verus_verify]; a trait that the derive macros implement for user types: required methods have no body, provided methods parse the command line or exit the process	
+ValueEnum	trait-method (required)	trait ValueEnum	value_variants	clap_builder/src/derive.rs:297	unverified	in an impl without #[verus_verify]; a trait that the derive macros implement for user types: required methods have no body, provided methods parse the command line or exit the process	
+ValueEnum	trait-method (provided)	trait ValueEnum	from_str	clap_builder/src/derive.rs:300	unverified	in an impl without #[verus_verify]; a trait that the derive macros implement for user types: required methods have no body, provided methods parse the command line or exit the process	
+ValueEnum	trait-method (required)	trait ValueEnum	to_possible_value	clap_builder/src/derive.rs:315	unverified	in an impl without #[verus_verify]; a trait that the derive macros implement for user types: required methods have no body, provided methods parse the command line or exit the process	
+Box	trait-impl-method	impl Parser for Box	parse	clap_builder/src/derive.rs:319	unverified	in an impl without #[verus_verify]; forwards to the wrapped type's trait method (implemented by users, no contract)	
+Box	trait-impl-method	impl Parser for Box	try_parse	clap_builder/src/derive.rs:323	unverified	in an impl without #[verus_verify]; forwards to the wrapped type's trait method (implemented by users, no contract)	
+Box	trait-impl-method	impl Parser for Box	parse_from	clap_builder/src/derive.rs:327	unverified	in an impl without #[verus_verify]; forwards to the wrapped type's trait method (implemented by users, no contract)	
+Box	trait-impl-method	impl Parser for Box	try_parse_from	clap_builder/src/derive.rs:335	unverified	in an impl without #[verus_verify]; forwards to the wrapped type's trait method (implemented by users, no contract)	
+Box	trait-impl-method	impl CommandFactory for Box	command	clap_builder/src/derive.rs:345	unverified	in an impl without #[verus_verify]; forwards to the wrapped type's trait method (implemented by users, no contract)	
+Box	trait-impl-method	impl CommandFactory for Box	command_for_update	clap_builder/src/derive.rs:348	unverified	in an impl without #[verus_verify]; forwards to the wrapped type's trait method (implemented by users, no contract)	
+Box	trait-impl-method	impl FromArgMatches for Box	from_arg_matches	clap_builder/src/derive.rs:354	unverified	in an impl without #[verus_verify]; forwards to the wrapped type's trait method (implemented by users, no contract)	
+Box	trait-impl-method	impl FromArgMatches for Box	from_arg_matches_mut	clap_builder/src/derive.rs:357	unverified	in an impl without #[verus_verify]; forwards to the wrapped type's trait method (implemented by users, no contract)	
+Box	trait-impl-method	impl FromArgMatches for Box	update_from_arg_matches	clap_builder/src/derive.rs:360	unverified	in an impl without #[verus_verify]; forwards to the wrapped type's trait method (implemented by users, no contract)	
+Box	trait-impl-method	impl FromArgMatches for Box	update_from_arg_matches_mut	clap_builder/src/derive.rs:363	unverified	in an impl without #[verus_verify]; forwards to the wrapped type's trait method (implemented by users, no contract)	
+Box	trait-impl-method	impl Args for Box	augment_args	clap_builder/src/derive.rs:369	unverified	in an impl without #[verus_verify]; forwards to the wrapped type's trait method (implemented by users, no contract)	
+Box	trait-impl-method	impl Args for Box	augment_args_for_update	clap_builder/src/derive.rs:372	unverified	in an impl without #[verus_verify]; forwards to the wrapped type's trait method (implemented by users, no contract)	
+Box	trait-impl-method	impl Subcommand for Box	augment_subcommands	clap_builder/src/derive.rs:378	unverified	in an impl without #[verus_verify]; forwards to the wrapped type's trait method (implemented by users, no contract)	
+Box	trait-impl-method	impl Subcommand for Box	augment_subcommands_for_update	clap_builder/src/derive.rs:381	unverified	in an impl without #[verus_verify]; forwards to the wrapped type's trait method (implemented by users, no contract)	
+Box	trait-impl-method	impl Subcommand for Box	has_subcommand	clap_builder/src/derive.rs:384	unverified	in an impl without #[verus_verify]; forwards to the wrapped type's trait method (implemented by users, no contract)	
+()	trait-impl-method	impl FromArgMatches for ()	from_arg_matches	clap_builder/src/derive.rs:397	verified-spec	#[verus_verify] impl	
+()	trait-impl-method	impl FromArgMatches for ()	update_from_arg_matches	clap_builder/src/derive.rs:402	verified-spec	#[verus_verify] impl	
+()	trait-impl-method	impl Args for ()	augment_args	clap_builder/src/derive.rs:410	verified-spec	#[verus_verify] impl	
+()	trait-impl-method	impl Args for ()	augment_args_for_update	clap_builder/src/derive.rs:415	verified-spec	#[verus_verify] impl	
+()	trait-impl-method	impl Subcommand for ()	augment_subcommands	clap_builder/src/derive.rs:423	verified-spec	#[verus_verify] impl	
+()	trait-impl-method	impl Subcommand for ()	augment_subcommands_for_update	clap_builder/src/derive.rs:428	verified-spec	#[verus_verify] impl	
+()	trait-impl-method	impl Subcommand for ()	has_subcommand	clap_builder/src/derive.rs:433	verified-spec	#[verus_verify] impl	
+std::convert::Infallible	trait-impl-method	impl FromArgMatches for std::convert::Infallible	from_arg_matches	clap_builder/src/derive.rs:441	verified-spec	#[verus_verify] impl	
+std::convert::Infallible	trait-impl-method	impl FromArgMatches for std::convert::Infallible	update_from_arg_matches	clap_builder/src/derive.rs:450	verified-spec	#[verus_verify] impl	
+std::convert::Infallible	trait-impl-method	impl Subcommand for std::convert::Infallible	augment_subcommands	clap_builder/src/derive.rs:463	verified-spec	#[verus_verify] impl	
+std::convert::Infallible	trait-impl-method	impl Subcommand for std::convert::Infallible	augment_subcommands_for_update	clap_builder/src/derive.rs:468	verified-spec	#[verus_verify] impl	
+std::convert::Infallible	trait-impl-method	impl Subcommand for std::convert::Infallible	has_subcommand	clap_builder/src/derive.rs:473	verified-spec	#[verus_verify] impl	
+error::ContextKind	trait-impl-method	impl Clone for ContextKind	clone	clap_builder/src/error/context.rs:6	verified-nospec	derived Clone, verified as-is by Verus	
+error::ContextKind	trait-impl-method	impl Hash for ContextKind	hash	clap_builder/src/error/context.rs:6	unverified	derived Hash: Verus ignores this derive; derived Hash/Ord/PartialOrd: Verus ignores these derives, and vstd specifies neither string ordering nor hashing (`ValueSource`'s order is assumed in trusted.rs, because verified code compares sources)	
+error::ContextKind	trait-impl-method	impl PartialEq for ContextKind	eq	clap_builder/src/error/context.rs:6	verified-nospec	derived PartialEq, verified as-is by Verus	
+error::ContextKind	trait-impl-method	impl Debug for ContextKind	fmt	clap_builder/src/error/context.rs:6	verified-nospec	derived Debug, verified as-is by Verus	
+error::ContextKind	method	impl ContextKind	as_str	clap_builder/src/error/context.rs:54	verified-spec	#[verus_verify] impl	ok
+error::ContextKind	trait-impl-method	impl Display for ContextKind	fmt	clap_builder/src/error/context.rs:95	unverified	in an impl without #[verus_verify]; std formatting: `core::fmt::Formatter` is not modelled by vstd	
+error::ContextValue	trait-impl-method	impl Debug for ContextValue	fmt	clap_builder/src/error/context.rs:102	verified-nospec	derived Debug, verified as-is by Verus	
+error::ContextValue	trait-impl-method	impl PartialEq for ContextValue	eq	clap_builder/src/error/context.rs:102	verified-nospec	derived PartialEq, verified as-is by Verus	
+error::ContextValue	trait-impl-method	impl Clone for ContextValue	clone	clap_builder/src/error/context.rs:102	verified-nospec	derived Clone, verified as-is by Verus	
+error::ContextValue	trait-impl-method	impl Display for ContextValue	fmt	clap_builder/src/error/context.rs:123	unverified	in an impl without #[verus_verify]; std formatting: `core::fmt::Formatter` is not modelled by vstd	
+error::ErrorFormatter	trait-method (required)	trait ErrorFormatter	format_error	clap_builder/src/error/format.rs:25	unverified	in an impl without #[verus_verify]; formats the message: styles, `write!`, suggestions; the trait method takes an `Error<Self>`, which Verus rejects as a cycle (the functions it calls to write the context are verified)	
+KindFormatter	trait-impl-method	impl ErrorFormatter for KindFormatter	format_error	clap_builder/src/error/format.rs:43	unverified	in an impl without #[verus_verify]; formats the message: styles, `write!`, suggestions; the trait method takes an `Error<Self>`, which Verus rejects as a cycle (the functions it calls to write the context are verified)	
+RichFormatter	trait-impl-method	impl ErrorFormatter for RichFormatter	format_error	clap_builder/src/error/format.rs:71	unverified	in an impl without #[verus_verify]; formats the message: styles, `write!`, suggestions; the trait method takes an `Error<Self>`, which Verus rejects as a cycle (the functions it calls to write the context are verified)	
+error::ErrorKind	trait-impl-method	impl Debug for ErrorKind	fmt	clap_builder/src/error/kind.rs:6	verified-nospec	derived Debug, verified as-is by Verus	
+error::ErrorKind	trait-impl-method	impl Hash for ErrorKind	hash	clap_builder/src/error/kind.rs:6	unverified	derived Hash: Verus ignores this derive; derived Hash/Ord/PartialOrd: Verus ignores these derives, and vstd specifies neither string ordering nor hashing (`ValueSource`'s order is assumed in trusted.rs, because verified code compares sources)	
+error::ErrorKind	trait-impl-method	impl Clone for ErrorKind	clone	clap_builder/src/error/kind.rs:6	verified-nospec	derived Clone, verified as-is by Verus	
+error::ErrorKind	trait-impl-method	impl PartialEq for ErrorKind	eq	clap_builder/src/error/kind.rs:6	verified-nospec	derived PartialEq, verified as-is by Verus	
+error::ErrorKind	method	impl ErrorKind	as_str	clap_builder/src/error/kind.rs:345	verified-spec	#[verus_verify] impl	ok
+error::ErrorKind	trait-impl-method	impl Display for ErrorKind	fmt	clap_builder/src/error/kind.rs:387	unverified	in an impl without #[verus_verify]; std formatting: `core::fmt::Formatter` is not modelled by vstd	
+error::Error	method	impl Error	raw	clap_builder/src/error/mod.rs:206	verified-spec	#[verus_verify] impl	ok
+error::Error	method	impl Error	format	clap_builder/src/error/mod.rs:215	unverified	in an impl without #[verus_verify]; builds the command and renders its usage (`Command::_build_self`, `render_usage_`)	ok
+error::Error	method	impl Error	new	clap_builder/src/error/mod.rs:257	verified-spec	#[verus_verify] impl	ok
+error::Error	method	impl Error	with_cmd	clap_builder/src/error/mod.rs:284	verified-spec	#[verus_verify] impl	ok
+error::Error	method	impl Error	apply	clap_builder/src/error/mod.rs:313	verified-spec	#[verus_verify] impl	ok
+error::Error	method	impl Error	kind	clap_builder/src/error/mod.rs:325	verified-spec	#[verus_verify] impl	ok
+error::Error	method	impl Error	context	clap_builder/src/error/mod.rs:334	unverified	in an impl without #[verus_verify]; an iterator over `FlatMap::iter`, whose type implements `Iterator` in this crate without a contract	ok
+error::Error	method	impl Error	get	clap_builder/src/error/mod.rs:353	verified-spec	#[verus_verify] impl	ok
+error::Error	method	impl Error	insert	clap_builder/src/error/mod.rs:383	verified-spec	#[verus_verify] impl	ok
+error::Error	method	impl Error	remove	clap_builder/src/error/mod.rs:427	verified-spec	#[verus_verify] impl	ok
+error::Error	method	impl Error	use_stderr	clap_builder/src/error/mod.rs:451	verified-spec	#[verus_verify] impl	ok
+error::Error	method	impl Error	exit_code	clap_builder/src/error/mod.rs:474	verified-spec	#[verus_verify] impl	ok
+error::Error	method	impl Error	exit	clap_builder/src/error/mod.rs:489	unverified	in an impl without #[verus_verify]; printing and rendering (`exit` ends the process); `render` calls the formatter, whose trait method takes an `Error<Self>` (Verus rejects the cycle)	ok
+error::Error	method	impl Error	print	clap_builder/src/error/mod.rs:512	unverified	in an impl without #[verus_verify]; printing and rendering (`exit` ends the process); `render` calls the formatter, whose trait method takes an `Error<Self>` (Verus rejects the cycle)	ok
+error::Error	method	impl Error	render	clap_builder/src/error/mod.rs:544	unverified	in an impl without #[verus_verify]; printing and rendering (`exit` ends the process); `render` calls the formatter, whose trait method takes an `Error<Self>` (Verus rejects the cycle)	ok
+error::Error	trait-impl-method	impl From for Error	from	clap_builder/src/error/mod.rs:1223	verified-spec	#[verus_verify] impl	
+error::Error	trait-impl-method	impl From for Error	from	clap_builder/src/error/mod.rs:1231	verified-spec	#[verus_verify] impl	
+error::Error	trait-impl-method	impl Debug for Error	fmt	clap_builder/src/error/mod.rs:1237	unverified	in an impl without #[verus_verify]; std formatting: `core::fmt::Formatter` is not modelled by vstd	
+error::Error	trait-impl-method	impl Error for Error	source	clap_builder/src/error/mod.rs:1244	unverified	in an impl without #[verus_verify]; returns the source as `&dyn std::error::Error`: a trait object	
+error::Error	trait-impl-method	impl Display for Error	fmt	clap_builder/src/error/mod.rs:1250	unverified	in an impl without #[verus_verify]; std formatting: `core::fmt::Formatter` is not modelled by vstd	
+parser::MatchesError	trait-impl-method	impl Debug for MatchesError	fmt	clap_builder/src/parser/error.rs:6	verified-nospec	derived Debug, verified as-is by Verus	
+parser::MatchesError	trait-impl-method	impl Clone for MatchesError	clone	clap_builder/src/parser/error.rs:6	verified-nospec	derived Clone, verified as-is by Verus	
+parser::MatchesError	trait-impl-method	impl Display for MatchesError	fmt	clap_builder/src/parser/error.rs:43	unverified	in an impl without #[verus_verify]; std formatting: `core::fmt::Formatter` is not modelled by vstd	
+parser::ArgMatches	trait-impl-method	impl Default for ArgMatches	default	clap_builder/src/parser/matches/arg_matches.rs:74	unverified	derived Default: Verus ignores this derive; derived Default: Verus ignores this derive, and no verified code calls it	
+parser::ArgMatches	trait-impl-method	impl PartialEq for ArgMatches	eq	clap_builder/src/parser/matches/arg_matches.rs:74	verified-nospec	derived PartialEq, verified as-is by Verus	
+parser::ArgMatches	trait-impl-method	impl Clone for ArgMatches	clone	clap_builder/src/parser/matches/arg_matches.rs:74	verified-nospec	derived Clone, verified as-is by Verus	
+parser::ArgMatches	trait-impl-method	impl Debug for ArgMatches	fmt	clap_builder/src/parser/matches/arg_matches.rs:74	verified-nospec	derived Debug, verified as-is by Verus	
+parser::ArgMatches	method	impl ArgMatches	get_one	clap_builder/src/parser/matches/arg_matches.rs:502	verified-spec	#[verus_verify] impl	ok
+parser::ArgMatches	method	impl ArgMatches	get_count	clap_builder/src/parser/matches/arg_matches.rs:547	verified-spec	#[verus_verify] impl	ok
+parser::ArgMatches	method	impl ArgMatches	get_flag	clap_builder/src/parser/matches/arg_matches.rs:595	verified-spec	#[verus_verify] impl	ok
+parser::ArgMatches	method	impl ArgMatches	get_many	clap_builder/src/parser/matches/arg_matches.rs:641	unverified	in an impl without #[verus_verify]; returns one of this crate's iterator types over `Flatten`, `Cloned` or `Map` with a function pointer, without contracts in vstd	ok
+parser::ArgMatches	method	impl ArgMatches	get_occurrences	clap_builder/src/parser/matches/arg_matches.rs:679	unverified	in an impl without #[verus_verify]; returns one of this crate's iterator types over `Flatten`, `Cloned` or `Map` with a function pointer, without contracts in vstd	ok
+parser::ArgMatches	method	impl ArgMatches	get_raw	clap_builder/src/parser/matches/arg_matches.rs:729	unverified	in an impl without #[verus_verify]; returns one of this crate's iterator types over `Flatten`, `Cloned` or `Map` with a function pointer, without contracts in vstd	ok
+parser::ArgMatches	method	impl ArgMatches	get_raw_occurrences	clap_builder/src/parser/matches/arg_matches.rs:783	unverified	in an impl without #[verus_verify]; returns one of this crate's iterator types over `Flatten`, `Cloned` or `Map` with a function pointer, without contracts in vstd	ok
+parser::ArgMatches	method	impl ArgMatches	remove_one	clap_builder/src/parser/matches/arg_matches.rs:845	verified-spec	#[verus_verify] impl	ok
+parser::ArgMatches	method	impl ArgMatches	remove_many	clap_builder/src/parser/matches/arg_matches.rs:883	unverified	in an impl without #[verus_verify]; returns one of this crate's iterator types over `Flatten`, `Cloned` or `Map` with a function pointer, without contracts in vstd	ok
+parser::ArgMatches	method	impl ArgMatches	remove_occurrences	clap_builder/src/parser/matches/arg_matches.rs:922	unverified	in an impl without #[verus_verify]; returns one of this crate's iterator types over `Flatten`, `Cloned` or `Map` with a function pointer, without contracts in vstd	ok
+parser::ArgMatches	method	impl ArgMatches	contains_id	clap_builder/src/parser/matches/arg_matches.rs:970	verified-spec	#[verus_verify] impl	ok
+parser::ArgMatches	method	impl ArgMatches	ids	clap_builder/src/parser/matches/arg_matches.rs:999	unverified	in an impl without #[verus_verify]; returns one of this crate's iterator types over `Flatten`, `Cloned` or `Map` with a function pointer, without contracts in vstd	ok
+parser::ArgMatches	method	impl ArgMatches	args_present	clap_builder/src/parser/matches/arg_matches.rs:1032	verified-spec	#[verus_verify] impl	ok
+parser::ArgMatches	method	impl ArgMatches	value_source	clap_builder/src/parser/matches/arg_matches.rs:1096	verified-spec	#[verus_verify] impl	ok
+parser::ArgMatches	method	impl ArgMatches	index_of	clap_builder/src/parser/matches/arg_matches.rs:1265	verified-spec	#[verus_verify] impl	ok
+parser::ArgMatches	method	impl ArgMatches	indices_of	clap_builder/src/parser/matches/arg_matches.rs:1356	unverified	in an impl without #[verus_verify]; returns one of this crate's iterator types over `Flatten`, `Cloned` or `Map` with a function pointer, without contracts in vstd	ok
+parser::ArgMatches	method	impl ArgMatches	subcommand	clap_builder/src/parser/matches/arg_matches.rs:1431	verified-spec	#[verus_verify] impl	ok
+parser::ArgMatches	method	impl ArgMatches	remove_subcommand	clap_builder/src/parser/matches/arg_matches.rs:1503	verified-spec	#[verus_verify] impl	ok
+parser::ArgMatches	method	impl ArgMatches	subcommand_matches	clap_builder/src/parser/matches/arg_matches.rs:1559	verified-spec	#[verus_verify] impl	ok
+parser::ArgMatches	method	impl ArgMatches	subcommand_name	clap_builder/src/parser/matches/arg_matches.rs:1597	verified-spec	#[verus_verify] impl	ok
+parser::ArgMatches	method	impl ArgMatches	try_get_one	clap_builder/src/parser/matches/arg_matches.rs:1640	verified-spec	#[verus_verify] impl	ok
+parser::ArgMatches	method	impl ArgMatches	try_get_many	clap_builder/src/parser/matches/arg_matches.rs:1671	unverified	in an impl without #[verus_verify]; returns one of this crate's iterator types over `Flatten`, `Cloned` or `Map` with a function pointer, without contracts in vstd	ok
+parser::ArgMatches	method	impl ArgMatches	try_get_occurrences	clap_builder/src/parser/matches/arg_matches.rs:1690	unverified	in an impl without #[verus_verify]; returns one of this crate's iterator types over `Flatten`, `Cloned` or `Map` with a function pointer, without contracts in vstd	ok
+parser::ArgMatches	method	impl ArgMatches	try_get_raw	clap_builder/src/parser/matches/arg_matches.rs:1707	unverified	in an impl without #[verus_verify]; returns one of this crate's iterator types over `Flatten`, `Cloned` or `Map` with a function pointer, without contracts in vstd	ok
+parser::ArgMatches	method	impl ArgMatches	try_get_raw_occurrences	clap_builder/src/parser/matches/arg_matches.rs:1722	unverified	in an impl without #[verus_verify]; returns one of this crate's iterator types over `Flatten`, `Cloned` or `Map` with a function pointer, without contracts in vstd	ok
+parser::ArgMatches	method	impl ArgMatches	try_remove_one	clap_builder/src/parser/matches/arg_matches.rs:1758	verified-spec	#[verus_verify] impl	ok
+parser::ArgMatches	method	impl ArgMatches	try_remove_many	clap_builder/src/parser/matches/arg_matches.rs:1781	unverified	in an impl without #[verus_verify]; returns one of this crate's iterator types over `Flatten`, `Cloned` or `Map` with a function pointer, without contracts in vstd	ok
+parser::ArgMatches	method	impl ArgMatches	try_remove_occurrences	clap_builder/src/parser/matches/arg_matches.rs:1800	unverified	in an impl without #[verus_verify]; returns one of this crate's iterator types over `Flatten`, `Cloned` or `Map` with a function pointer, without contracts in vstd	ok
+parser::ArgMatches	method	impl ArgMatches	try_contains_id	clap_builder/src/parser/matches/arg_matches.rs:1828	verified-spec	#[verus_verify] impl	ok
+parser::ArgMatches	method	impl ArgMatches	try_clear_id	clap_builder/src/parser/matches/arg_matches.rs:1863	verified-spec	#[verus_verify] impl	ok
+parser::IdsRef	trait-impl-method	impl Clone for IdsRef	clone	clap_builder/src/parser/matches/arg_matches.rs:2116	unverified	derived Clone on a type without #[verus_verify]; not attempted: iterators that only `ids` and `indices_of` create, which are outside too; `Cloned`, `size_hint` and `next_back` have no contract in vstd	
+parser::IdsRef	trait-impl-method	impl Debug for IdsRef	fmt	clap_builder/src/parser/matches/arg_matches.rs:2116	unverified	derived Debug on a type without #[verus_verify]; std formatting: `core::fmt::Formatter` is not modelled by vstd	
+parser::IdsRef	trait-impl-method	impl Iterator for IdsRef	next	clap_builder/src/parser/matches/arg_matches.rs:2124	unverified	in an impl without #[verus_verify]; not attempted: iterators that only `ids` and `indices_of` create, which are outside too; `Cloned`, `size_hint` and `next_back` have no contract in vstd	
+parser::IdsRef	trait-impl-method	impl Iterator for IdsRef	size_hint	clap_builder/src/parser/matches/arg_matches.rs:2127	unverified	in an impl without #[verus_verify]; not attempted: iterators that only `ids` and `indices_of` create, which are outside too; `Cloned`, `size_hint` and `next_back` have no contract in vstd	
+parser::IdsRef	trait-impl-method	impl DoubleEndedIterator for IdsRef	next_back	clap_builder/src/parser/matches/arg_matches.rs:2133	unverified	in an impl without #[verus_verify]; not attempted: iterators that only `ids` and `indices_of` create, which are outside too; `Cloned`, `size_hint` and `next_back` have no contract in vstd	
+parser::Values	trait-impl-method	impl Clone for Values	clone	clap_builder/src/parser/matches/arg_matches.rs:2160	unverified	derived Clone on a type without #[verus_verify]; an iterator type over `Map<Flatten<..>, fn(..) -> ..>`: Verus does not support function-pointer types	
+parser::Values	trait-impl-method	impl Debug for Values	fmt	clap_builder/src/parser/matches/arg_matches.rs:2160	unverified	derived Debug on a type without #[verus_verify]; std formatting: `core::fmt::Formatter` is not modelled by vstd	
+parser::Values	trait-impl-method	impl Iterator for Values	next	clap_builder/src/parser/matches/arg_matches.rs:2170	unverified	in an impl without #[verus_verify]; an iterator type over `Map<Flatten<..>, fn(..) -> ..>`: Verus does not support function-pointer types	
+parser::Values	trait-impl-method	impl Iterator for Values	size_hint	clap_builder/src/parser/matches/arg_matches.rs:2178	unverified	in an impl without #[verus_verify]; an iterator type over `Map<Flatten<..>, fn(..) -> ..>`: Verus does not support function-pointer types	
+parser::Values	trait-impl-method	impl DoubleEndedIterator for Values	next_back	clap_builder/src/parser/matches/arg_matches.rs:2184	unverified	in an impl without #[verus_verify]; an iterator type over `Map<Flatten<..>, fn(..) -> ..>`: Verus does not support function-pointer types	
+parser::Values	trait-impl-method	impl Default for Values	default	clap_builder/src/parser/matches/arg_matches.rs:2198	unverified	in an impl without #[verus_verify]; an iterator type over `Map<Flatten<..>, fn(..) -> ..>`: Verus does not support function-pointer types	
+parser::ValuesRef	trait-impl-method	impl Debug for ValuesRef	fmt	clap_builder/src/parser/matches/arg_matches.rs:2228	unverified	derived Debug on a type without #[verus_verify]; std formatting: `core::fmt::Formatter` is not modelled by vstd	
+parser::ValuesRef	trait-impl-method	impl Clone for ValuesRef	clone	clap_builder/src/parser/matches/arg_matches.rs:2228	unverified	derived Clone on a type without #[verus_verify]; an iterator type over `Map<Flatten<..>, fn(..) -> ..>`: Verus does not support function-pointer types	
+parser::ValuesRef	trait-impl-method	impl Iterator for ValuesRef	next	clap_builder/src/parser/matches/arg_matches.rs:2238	unverified	in an impl without #[verus_verify]; an iterator type over `Map<Flatten<..>, fn(..) -> ..>`: Verus does not support function-pointer types	
+parser::ValuesRef	trait-impl-method	impl Iterator for ValuesRef	size_hint	clap_builder/src/parser/matches/arg_matches.rs:2246	unverified	in an impl without #[verus_verify]; an iterator type over `Map<Flatten<..>, fn(..) -> ..>`: Verus does not support function-pointer types	
+parser::ValuesRef	trait-impl-method	impl DoubleEndedIterator for ValuesRef	next_back	clap_builder/src/parser/matches/arg_matches.rs:2252	unverified	in an impl without #[verus_verify]; an iterator type over `Map<Flatten<..>, fn(..) -> ..>`: Verus does not support function-pointer types	
+parser::ValuesRef	trait-impl-method	impl Default for ValuesRef	default	clap_builder/src/parser/matches/arg_matches.rs:2266	unverified	in an impl without #[verus_verify]; an iterator type over `Map<Flatten<..>, fn(..) -> ..>`: Verus does not support function-pointer types	
+parser::RawValues	trait-impl-method	impl Debug for RawValues	fmt	clap_builder/src/parser/matches/arg_matches.rs:2301	unverified	derived Debug on a type without #[verus_verify]; std formatting: `core::fmt::Formatter` is not modelled by vstd	
+parser::RawValues	trait-impl-method	impl Clone for RawValues	clone	clap_builder/src/parser/matches/arg_matches.rs:2301	unverified	derived Clone on a type without #[verus_verify]; an iterator type over `Map<Flatten<..>, fn(..) -> ..>`: Verus does not support function-pointer types	
+parser::RawValues	trait-impl-method	impl Iterator for RawValues	next	clap_builder/src/parser/matches/arg_matches.rs:2311	unverified	in an impl without #[verus_verify]; an iterator type over `Map<Flatten<..>, fn(..) -> ..>`: Verus does not support function-pointer types	
+parser::RawValues	trait-impl-method	impl Iterator for RawValues	size_hint	clap_builder/src/parser/matches/arg_matches.rs:2319	unverified	in an impl without #[verus_verify]; an iterator type over `Map<Flatten<..>, fn(..) -> ..>`: Verus does not support function-pointer types	
+parser::RawValues	trait-impl-method	impl DoubleEndedIterator for RawValues	next_back	clap_builder/src/parser/matches/arg_matches.rs:2325	unverified	in an impl without #[verus_verify]; an iterator type over `Map<Flatten<..>, fn(..) -> ..>`: Verus does not support function-pointer types	
+parser::RawValues	trait-impl-method	impl Default for RawValues	default	clap_builder/src/parser/matches/arg_matches.rs:2339	unverified	in an impl without #[verus_verify]; an iterator type over `Map<Flatten<..>, fn(..) -> ..>`: Verus does not support function-pointer types	
+parser::Indices	trait-impl-method	impl Clone for Indices	clone	clap_builder/src/parser/matches/arg_matches.rs:2574	unverified	derived Clone on a type without #[verus_verify]; not attempted: iterators that only `ids` and `indices_of` create, which are outside too; `Cloned`, `size_hint` and `next_back` have no contract in vstd	
+parser::Indices	trait-impl-method	impl Debug for Indices	fmt	clap_builder/src/parser/matches/arg_matches.rs:2574	unverified	derived Debug on a type without #[verus_verify]; std formatting: `core::fmt::Formatter` is not modelled by vstd	
+parser::Indices	trait-impl-method	impl Iterator for Indices	next	clap_builder/src/parser/matches/arg_matches.rs:2583	unverified	in an impl without #[verus_verify]; not attempted: iterators that only `ids` and `indices_of` create, which are outside too; `Cloned`, `size_hint` and `next_back` have no contract in vstd	
+parser::Indices	trait-impl-method	impl Iterator for Indices	size_hint	clap_builder/src/parser/matches/arg_matches.rs:2591	unverified	in an impl without #[verus_verify]; not attempted: iterators that only `ids` and `indices_of` create, which are outside too; `Cloned`, `size_hint` and `next_back` have no contract in vstd	
+parser::Indices	trait-impl-method	impl DoubleEndedIterator for Indices	next_back	clap_builder/src/parser/matches/arg_matches.rs:2597	unverified	in an impl without #[verus_verify]; not attempted: iterators that only `ids` and `indices_of` create, which are outside too; `Cloned`, `size_hint` and `next_back` have no contract in vstd	
+parser::Indices	trait-impl-method	impl Default for Indices	default	clap_builder/src/parser/matches/arg_matches.rs:2611	unverified	in an impl without #[verus_verify]; not attempted: iterators that only `ids` and `indices_of` create, which are outside too; `Cloned`, `size_hint` and `next_back` have no contract in vstd	
+parser::ValueSource	trait-impl-method	impl PartialOrd for ValueSource	partial_cmp	clap_builder/src/parser/matches/value_source.rs:5	unverified	derived PartialOrd: Verus ignores this derive; derived Hash/Ord/PartialOrd: Verus ignores these derives, and vstd specifies neither string ordering nor hashing (`ValueSource`'s order is assumed in trusted.rs, because verified code compares sources)	
+parser::ValueSource	trait-impl-method	impl Ord for ValueSource	cmp	clap_builder/src/parser/matches/value_source.rs:5	unverified	derived Ord: Verus ignores this derive; derived Hash/Ord/PartialOrd: Verus ignores these derives, and vstd specifies neither string ordering nor hashing (`ValueSource`'s order is assumed in trusted.rs, because verified code compares sources)	
+parser::ValueSource	trait-impl-method	impl Debug for ValueSource	fmt	clap_builder/src/parser/matches/value_source.rs:5	verified-nospec	derived Debug, verified as-is by Verus	
+parser::ValueSource	trait-impl-method	impl PartialEq for ValueSource	eq	clap_builder/src/parser/matches/value_source.rs:5	verified-nospec	derived PartialEq, verified as-is by Verus	
+parser::ValueSource	trait-impl-method	impl Clone for ValueSource	clone	clap_builder/src/parser/matches/value_source.rs:5	verified-nospec	derived Clone, verified as-is by Verus	
+ColorChoice	trait-impl-method	impl Debug for ColorChoice	fmt	clap_builder/src/util/color.rs:7	verified-nospec	derived Debug, verified as-is by Verus	
+ColorChoice	trait-impl-method	impl Default for ColorChoice	default	clap_builder/src/util/color.rs:7	unverified	derived Default: Verus ignores this derive; derived Default: Verus ignores this derive, and no verified code calls it	
+ColorChoice	trait-impl-method	impl Clone for ColorChoice	clone	clap_builder/src/util/color.rs:7	verified-nospec	derived Clone, verified as-is by Verus	
+ColorChoice	trait-impl-method	impl PartialEq for ColorChoice	eq	clap_builder/src/util/color.rs:7	verified-nospec	derived PartialEq, verified as-is by Verus	
+ColorChoice	method	impl ColorChoice	possible_values	clap_builder/src/util/color.rs:79	unverified	in an impl without #[verus_verify]; not attempted: `filter_map` over `ValueEnum::value_variants`, a trait users implement (no contract)	ok
+ColorChoice	trait-impl-method	impl Display for ColorChoice	fmt	clap_builder/src/util/color.rs:87	unverified	in an impl without #[verus_verify]; std formatting: `core::fmt::Formatter` is not modelled by vstd	
+ColorChoice	trait-impl-method	impl FromStr for ColorChoice	from_str	clap_builder/src/util/color.rs:98	unverified	in an impl without #[verus_verify]; a loop over `value_variants` (no contract, see `possible_values`) and `format!` for the error	
+ColorChoice	trait-impl-method	impl ValueEnum for ColorChoice	value_variants	clap_builder/src/util/color.rs:111	verified-spec	#[verus_verify] impl	
+ColorChoice	trait-impl-method	impl ValueEnum for ColorChoice	to_possible_value	clap_builder/src/util/color.rs:123	verified-spec	#[verus_verify] impl	
+Id	trait-impl-method	impl Hash for Id	hash	clap_builder/src/util/id.rs:12	unverified	derived Hash: Verus ignores this derive; derived Hash/Ord/PartialOrd: Verus ignores these derives, and vstd specifies neither string ordering nor hashing (`ValueSource`'s order is assumed in trusted.rs, because verified code compares sources)	
+Id	trait-impl-method	impl PartialOrd for Id	partial_cmp	clap_builder/src/util/id.rs:12	unverified	derived PartialOrd: Verus ignores this derive; derived Hash/Ord/PartialOrd: Verus ignores these derives, and vstd specifies neither string ordering nor hashing (`ValueSource`'s order is assumed in trusted.rs, because verified code compares sources)	
+Id	trait-impl-method	impl Clone for Id	clone	clap_builder/src/util/id.rs:12	verified-nospec	derived Clone, verified as-is by Verus	
+Id	trait-impl-method	impl Ord for Id	cmp	clap_builder/src/util/id.rs:12	unverified	derived Ord: Verus ignores this derive; derived Hash/Ord/PartialOrd: Verus ignores these derives, and vstd specifies neither string ordering nor hashing (`ValueSource`'s order is assumed in trusted.rs, because verified code compares sources)	
+Id	trait-impl-method	impl PartialEq for Id	eq	clap_builder/src/util/id.rs:12	verified-nospec	derived PartialEq, verified as-is by Verus	
+Id	trait-impl-method	impl Default for Id	default	clap_builder/src/util/id.rs:19	verified-spec	#[verus_verify] impl	
+Id	method	impl Id	as_str	clap_builder/src/util/id.rs:82	verified-spec	#[verus_verify] impl	ok
+Id	trait-impl-method	impl From for Id	from	clap_builder/src/util/id.rs:94	verified-spec	#[verus_verify] impl; spec: FromSpecImpl<&Id> for Id	
+builder::Str	trait-impl-method	impl From for Id	from	clap_builder/src/util/id.rs:104	verified-spec	#[verus_verify] impl; spec: FromSpecImpl<Str> for Id	
+builder::Str	trait-impl-method	impl From for Id	from	clap_builder/src/util/id.rs:111	verified-spec	#[verus_verify] impl; spec: FromSpecImpl<&Str> for Id	
+Id	trait-impl-method	impl From for Id	from	clap_builder/src/util/id.rs:132	verified-spec	#[verus_verify] impl; spec: FromSpecImpl<&'static str> for Id	
+Id	trait-impl-method	impl From for Id	from	clap_builder/src/util/id.rs:139	verified-spec	#[verus_verify] impl; spec: FromSpecImpl<&&'static str> for Id	
+builder::Str	trait-impl-method	impl From for crate::builder::Str	from	clap_builder/src/util/id.rs:146	verified-spec	#[verus_verify] impl; spec: FromSpecImpl<Id> for Str	
+Id	trait-impl-method	impl From for String	from	clap_builder/src/util/id.rs:161	verified-spec	#[verus_verify] impl	
+Id	trait-impl-method	impl Display for Id	fmt	clap_builder/src/util/id.rs:168	unverified	in an impl without #[verus_verify]; std formatting: `core::fmt::Formatter` is not modelled by vstd	
+Id	trait-impl-method	impl Debug for Id	fmt	clap_builder/src/util/id.rs:175	unverified	in an impl without #[verus_verify]; std formatting: `core::fmt::Formatter` is not modelled by vstd	
+Id	trait-impl-method	impl AsRef for Id	as_ref	clap_builder/src/util/id.rs:184	verified-spec	#[verus_verify] impl	
+Id	trait-impl-method	impl Borrow for Id	borrow	clap_builder/src/util/id.rs:192	verified-spec	#[verus_verify] impl; spec: BorrowSpecImpl<str> for Id	
+Id	trait-impl-method	impl PartialEq for Id	eq	clap_builder/src/util/id.rs:200	verified-spec	#[verus_verify] impl; spec: PartialEqSpecImpl<str> for Id	
+Id	trait-impl-method	impl PartialEq for str	eq	clap_builder/src/util/id.rs:207	verified-spec	#[verus_verify] impl; spec: PartialEqSpecImpl<Id> for str	
+Id	trait-impl-method	impl PartialEq for Id	eq	clap_builder/src/util/id.rs:215	verified-spec	#[verus_verify] impl; spec: PartialEqSpecImpl<&str> for Id	
+Id	trait-impl-method	impl PartialEq for &str	eq	clap_builder/src/util/id.rs:222	verified-spec	#[verus_verify] impl; spec: PartialEqSpecImpl<Id> for &str	
+builder::Str	trait-impl-method	impl PartialEq for Id	eq	clap_builder/src/util/id.rs:230	verified-spec	#[verus_verify] impl; spec: PartialEqSpecImpl<Str> for Id	
+builder::Str	trait-impl-method	impl PartialEq for crate::builder::Str	eq	clap_builder/src/util/id.rs:237	verified-spec	#[verus_verify] impl; spec: PartialEqSpecImpl<Id> for Str	
+Id	trait-impl-method	impl PartialEq for Id	eq	clap_builder/src/util/id.rs:245	verified-spec	#[verus_verify] impl; spec: PartialEqSpecImpl<String> for Id	
+Id	trait-impl-method	impl PartialEq for String	eq	clap_builder/src/util/id.rs:252	verified-spec	#[verus_verify] impl; spec: PartialEqSpecImpl<Id> for String	

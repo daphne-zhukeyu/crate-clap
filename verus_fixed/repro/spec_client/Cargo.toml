@@ -1,0 +1,21 @@
+# Client-side checks of clap_builder's Verus specifications: code that uses only the public
+# specs (as a downstream crate would) and asserts what they should let it conclude. Verified with
+# `cargo verus focus`; `--cfg spec_client_negative` adds assertions that must FAIL (a spec that
+# proves them would be wrong). Not part of the clap workspace and not a dependency of anything.
+[package]
+name = "spec_client"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+clap_builder = { path = "../../clap_builder", default-features = false, features = ["std"] }
+vstd = { version = "=0.0.0-2026-12-06-0432", default-features = false, features = ["std"] }
+
+[package.metadata.verus]
+verify = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(verus_keep_ghost)', 'cfg(spec_client_negative)'] }
+
+[workspace]

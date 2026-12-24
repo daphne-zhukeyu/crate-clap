@@ -1,0 +1,33 @@
+    Checking vstd v0.0.0-2026-12-06-0432
+    Checking clap_builder v4.6.10 (<workspace>/clap_builder)
+error: `external_type_specification` cannot be used with `external_body` in untrusted code
+  --> clap_builder/src/trusted.rs:92:1
+   |
+92 | pub struct ExClapOsStr(crate::builder::OsStr);
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `external_type_specification` cannot be used with `external_body` in untrusted code
+   --> clap_builder/src/trusted.rs:100:1
+    |
+100 | pub struct ExValueParser(crate::builder::ValueParser);
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `external_type_specification` cannot be used with `external_body` in untrusted code
+   --> clap_builder/src/trusted.rs:107:1
+    |
+107 | pub(crate) struct ExExtensions(crate::builder::Extensions);
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `external_type_specification` cannot be used with `external_body` in untrusted code
+   --> clap_builder/src/trusted.rs:114:1
+    |
+114 | pub(crate) struct ExDeferred(crate::builder::Deferred);
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `external_type_specification` cannot be used with `external_body` in untrusted code
+   --> clap_builder/src/trusted.rs:122:1
+    |
+122 | pub struct ExStyle(anstyle::Style);
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: could not compile `clap_builder` (lib) due to 5 previous errors

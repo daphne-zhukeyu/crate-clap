@@ -1,0 +1,28 @@
+# Output of the final runs (cargo run; cargo run -- --default-config), debug profile
+difftest (--no-default-features --features std, seed 0x00c1a9b00001):
+  10000 generated command definitions, 160000 argument vectors
+  build          10000 observations
+  construct      10000 observations
+  debug          16156 observations
+  getters        16156 observations
+  input          10000 observations
+  parse          98496 observations
+  render         30780 observations
+  total         191588 observations compared
+result: all observations identical
+
+difftest (default features, seed 0x00c1a9b00001):
+  10000 generated command definitions, 160000 argument vectors
+  build          10000 observations
+  construct      10000 observations
+  debug          16156 observations
+  getters        16156 observations
+  input          10000 observations
+  parse          98496 observations
+  render         30780 observations
+  total         191588 observations compared
+result: all observations identical
+
+# Sanity check (mutation test, reverted afterwards): changing Arg::get_display_order's
+# default 999 -> 998 in the annotated crate: 239 of 300 commands reported as differing (std);
+# changing "[OPTIONS]" -> "[OPTION]" in output/usage.rs: 54 of 100 differing (default features).
